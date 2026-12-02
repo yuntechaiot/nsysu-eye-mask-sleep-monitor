@@ -42,3 +42,11 @@ Exact-index scanning before final additions found 133 candidate paths and 93 ori
 The original-workspace staged whitespace check passed. Candidate whole-index whitespace checking returned exit 2: 41 raw evidence files contain retained line endings/EOF formatting, and DEVELOPMENT_HANDOFF.md plus the existing tools/preview_research_ux.py have trailing blank EOF lines. This is recorded as FAILED for that formatting check, not a passed check. Raw evidence is preserved rather than rewritten to clear diagnostics; this does not indicate an execution or credential-safety failure. Narrow Git attributes preserve evidence bytes so SHA-256 verification survives Windows checkout. These attributes do not change application behavior.
 
 All source commits remain local. Post-commit verification/receipt is written after actual Git commit success; a small audit-only follow-up commit may close the Skill run without changing website source.
+
+## Actual source checkpoints
+
+- Candidate source checkpoint: `b5718c57f9053704aa475381345e744a1556ae4c` on `codex/handoff-20261202-acceptance`.
+- Original-workspace checkpoint: `765158496918732f3f1e28eb6c0ff23085cc2e62` on `codex/handoff-20261202-root`.
+- Final source index scan covered 137 candidate paths and 93 original-workspace paths; zero unresolved matches and zero excluded staged files. Raw scan is retained as index-scan-source.json.
+- Both commits succeeded locally. Main remains at 7e2deb8; publishing worktree remains clean at faa25f5. The candidate audit-only follow-up saves this completion record and the closed Skill run; its final hash is available via branch HEAD and the local receipt.
+- Final isolated health again reports line_calls=0. No production database access, real LINE message, remote push or deployment occurred in this task.

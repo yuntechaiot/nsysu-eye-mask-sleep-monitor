@@ -1,0 +1,16 @@
+{
+  "provenance": "Actual local Git HEADs verified after successful commits; not remote publication",
+  "source_checkpoints": {
+    "NSYSU_apple_design": {
+      "branch": "codex/handoff-20261202-root",
+      "commit": "765158496918732f3f1e28eb6c0ff23085cc2e62"
+    },
+    "NSYSU_line_acceptance": {
+      "branch": "codex/handoff-20261202-acceptance",
+      "commit": "b5718c57f9053704aa475381345e744a1556ae4c"
+    }
+  },
+  "publication_worktree_unchanged": true,
+  "main_unchanged": true,
+  "index_scan": "index-scan-source.json; 137 candidate / 93 original paths, zero unresolved or excluded staged paths"
+}

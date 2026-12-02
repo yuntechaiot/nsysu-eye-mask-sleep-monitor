@@ -69,7 +69,7 @@
       },
       {
         "path": "artifacts/skill-usage/SKILL_USAGE_REPORT.md",
-        "sha256": "6ff93341d5127628b487eadaf9fb39191145338e56f8f657fd97140a170e6eec"
+        "sha256": "a8b6f178161efea44224884a7b9e68be591b660094f4d37708af225bb25ffc92"
       },
       {
         "path": "artifacts/skill-usage/host-catalog-20261202.json",
@@ -157,7 +157,7 @@
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/SKILL_USAGE_REPORT.md",
-        "sha256": "6ff93341d5127628b487eadaf9fb39191145338e56f8f657fd97140a170e6eec"
+        "sha256": "a8b6f178161efea44224884a7b9e68be591b660094f4d37708af225bb25ffc92"
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/browser-smoke.txt",
@@ -192,6 +192,10 @@
         "sha256": "e3926b1a3b366bcf1d97c307f95d78c1749f6c5a3dc1d9fea711d1951f2b4e56"
       },
       {
+        "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/index-scan-source.json",
+        "sha256": "e5fe552d1e97262adab1b59309d958f541b2d61afad0f3a0d9ffddb73b758913"
+      },
+      {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/legacy-pytest.txt",
         "sha256": "18acce606617d5a1aedb4b66785d03b88cefbe78732e87e8109fc795eafed1d5"
       },
@@ -204,12 +208,20 @@
         "sha256": "b4f8fdc74f95acb8a013f924c89a7f494a97c10b8cb4bf3c45e5230ea24eec9a"
       },
       {
+        "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/service-health-final.json",
+        "sha256": "50efae7ccdc2bd809c15810628dd8ed203c861ccedf249ad11d4a5233328f0f0"
+      },
+      {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/service-health.json",
         "sha256": "50efae7ccdc2bd809c15810628dd8ed203c861ccedf249ad11d4a5233328f0f0"
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/skill_execution.jsonl",
-        "sha256": "1a0b6eda05a08c55c685bd13d66e5ab3548a0fd522772ea51a786e33de789c81"
+        "sha256": "189fb7cc163715447dfda3b41b6118b7937b5ce012d76a02aea479d3c1efcacc"
+      },
+      {
+        "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/source-checkpoints.json",
+        "sha256": "963e3fce552750e886cc7e23052260009847dec28968e46b3a1f2e47d00254b7"
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/test-results.json",
@@ -217,7 +229,7 @@
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/working-tree-scan.json",
-        "sha256": "9b78e9d04ad6c6aa77bbfddc8ce60793fe7ba09fe2467501c3ce0ad14a7d48d5"
+        "sha256": "3c00519aebb2c68b16ce9d450f6a57dacc419adf8d1e5d8cf2ae67d2c423624d"
       },
       {
         "path": "artifacts/skill-usage/runs/20261202T032409Z-7098df236c/wrapper-check.txt",
@@ -225,7 +237,7 @@
       },
       {
         "path": "artifacts/skill-usage/skill_execution.jsonl",
-        "sha256": "f5930e53dfa3b0d7dfc1ffc38c37a115861ab11825933b566cde4385660c1b54"
+        "sha256": "25ef2e18e88126fd233405cb131b1ce0a48e918b7b1f85f1ff9cf45502fa04e5"
       },
       {
         "path": "artifacts/web-design/after/handoff-20261202/matrix.json",
@@ -445,7 +457,7 @@
       },
       {
         "path": "docs/HANDOFF_CHECKPOINT_REPORT.md",
-        "sha256": "decd527ec0e2fb2120a29333d0299d932efab28511028cbb211d1088f5dd83cd"
+        "sha256": "8902120336520d10c11c29a71f35dea323ccfce809e1d94c83cb1327c0ee0d80"
       },
       {
         "path": "docs/LINE_ADMIN_MANAGEMENT.md",
