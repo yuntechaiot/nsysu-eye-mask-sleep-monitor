@@ -1,0 +1,54 @@
+{
+  "provenance": "actual subprocess output captured by agent runner; not native transcript",
+  "results": [
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit init --task \"isolated first run\" --catalog C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\catalog.json",
+      "exit_code": 0,
+      "output": "C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc\n"
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit event --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc --stage \"01 Fixture\" --phase decision --skill fixture --status LOADED --work \"Read synthetic fixture only\"",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit event --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc --stage \"01 Fixture\" --phase start --skill fixture --status RUNNING --work \"Exercise CLI start\"",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit event --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc --stage \"01 Fixture\" --phase end --skill fixture --status SKIPPED --work \"No research/UI skill applied in synthetic smoke test\"",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit report --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc",
+      "exit_code": 0,
+      "output": "C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc\\SKILL_USAGE_REPORT.md\n"
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit report --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc",
+      "exit_code": 0,
+      "output": "C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc\\SKILL_USAGE_REPORT.md\n"
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit init --task \"isolated second run\" --catalog C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\catalog.json",
+      "exit_code": 0,
+      "output": "C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-c449d87331\n"
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit report --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-c449d87331",
+      "exit_code": 0,
+      "output": "C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-c449d87331\\SKILL_USAGE_REPORT.md\n"
+    },
+    {
+      "command": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design\\.venv\\Scripts\\python.exe C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\tools\\skill_audit.py --base C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit validate --run C:\\Users\\User\\AppData\\Local\\Temp\\nsysu-skill-cli-exfwjhg_\\audit\\runs\\20261201T181850Z-8c974feecc",
+      "exit_code": 0,
+      "output": "[]\n"
+    },
+    {
+      "assertions": "unique Run IDs; CLI stage start/end; repeated report no duplicate; earlier report unchanged; global history prefix preserved; validation exits 0",
+      "status": "passed"
+    }
+  ]
+}

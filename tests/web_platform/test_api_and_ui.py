@@ -53,11 +53,11 @@ def test_participant_directory_only_public_codes_and_authorized_names(monkeypatc
                 else [{'member_id': 'ycc00000051', 'display_name': 'SYNTHETIC name'}])
     monkeypatch.setattr(Store, 'rows', rows)
     monkeypatch.setattr(Store, 'user', lambda self: {'app_metadata': {'participant_admin': True}})
+    monkeypatch.setattr(Store, 'request', lambda *a, **kw: True)
     client = create_app().test_client()
     response = client.get('/api/participants')
-    assert response.status_code == 200
-    assert [p['display_name'] for p in response.json['participants']] == [None, None]
-    assert response.json['can_manage'] is False
+    assert response.status_code == 401
+    assert queries == []
     assert all(table != 'research_participants' for table, _ in queries)
     response = client.get('/api/participants', headers={'Authorization': 'Bearer SYNTHETIC'})
     assert response.json['can_manage'] is True
@@ -91,7 +91,9 @@ def test_participant_directory_failure_is_not_fake_success(monkeypatch):
         raise ValueError('not available')
     monkeypatch.setattr(Store, 'rows', fail)
     client = create_app().test_client()
-    assert client.get('/api/participants').status_code == 503
+    monkeypatch.setattr(Store, 'user', lambda self: {})
+    monkeypatch.setattr(Store, 'request', lambda *a, **kw: True)
+    assert client.get('/api/participants', headers={'Authorization': 'Bearer SYNTHETIC'}).status_code == 503
     monkeypatch.setattr(Store, 'user', fail)
     assert client.get('/api/participants', headers={'Authorization': 'Bearer INVALID'}).status_code == 401
 
@@ -110,7 +112,7 @@ def test_streamlit_empty_dashboard_runs():
     assert len(app.exception) == 0
     assert len(app.tabs) == 0
     assert [x.label for x in app.text_input] == ['管理者帳號', '管理者密碼']
-    next(x for x in app.radio if x.label == '我要查看').set_value('睡眠日誌與研究資料').run()
+    assert not app.radio
     assert [x.label for x in app.text_input] == ['管理者帳號', '管理者密碼']
     assert not app.exception
 
@@ -125,12 +127,12 @@ def test_query_is_explicit_and_changed_dates_do_not_show_stale_data(monkeypatch)
     app = AppTest.from_file(DASHBOARD, default_timeout=30)
     app.session_state['supabase_session'] = {'access_token': 'SYNTHETIC', 'expires_at': datetime(2030, 1, 1, tzinfo=TZ).timestamp()}
     app.run()
-    assert 'sleep_logs' not in requested
-    next(x for x in app.button if x.label == '查看資料').click().run()
+    assert 'sleep_logs' in requested
+    next(x for x in app.button if x.label == '重新載入資料').click().run()
     assert 'sleep_logs' in requested and len(app.tabs) == 8
     next(x for x in app.radio if x.label == '日期範圍').set_value('近 30 天').run()
-    assert len(app.tabs) == 0
-    assert any('選項已變更' in x.value for x in app.info)
+    assert len(app.tabs) == 8
+    assert app.session_state['dashboard_data']['start'] == app.session_state['_research_context']['start']
     next(x for x in app.button if x.label == '登出管理者帳號').click().run()
     assert 'dashboard_data' not in app.session_state
     assert len(app.tabs) == 0 and not app.exception
@@ -149,9 +151,8 @@ def test_data_management_opens_without_fetching_clinical_data(monkeypatch):
     monkeypatch.setattr(Store, 'rows', rows)
     app = AppTest.from_file(DASHBOARD, default_timeout=30)
     app.session_state['supabase_session'] = {'access_token': 'SYNTHETIC', 'expires_at': datetime(2030, 1, 1, tzinfo=TZ).timestamp()}
+    app.session_state['workspace_page'] = '資料管理'
     app.run()
-    next(x for x in app.radio if x.label == '功能').set_value('資料管理').run()
-    next(x for x in app.button if x.label == '開啟資料管理').click().run()
     assert not any(table in requested for table in ['sleep_logs', 'sleep_sessions', 'physiological_metrics'])
     next(x for x in app.radio if x.label == '資料取得方式').set_value('匯入已授權檔案').run()
     assert next(x for x in app.button if x.label == '核對並匯入').disabled
@@ -170,8 +171,8 @@ def test_streamlit_authorized_data_and_all_three_chart_modes(monkeypatch):
     app.session_state['supabase_session'] = {'access_token': 'SYNTHETIC', 'expires_at': datetime(2030, 1, 1, tzinfo=TZ).timestamp()}
     app.run()
     assert len(app.exception) == 0
-    assert not app.tabs
-    next(x for x in app.button if x.label == '查看資料').click().run()
+    assert len(app.tabs) == 8
+    next(x for x in app.button if x.label == '重新載入資料').click().run()
     assert len(app.tabs) == 8
     assert app.tabs[3].label == '睡眠參數'
     assert any(m.label == '入睡所需時間（客觀 SOL）' and m.value == '15 分鐘' for m in app.metric)

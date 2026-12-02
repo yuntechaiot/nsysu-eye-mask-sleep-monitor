@@ -1,6 +1,8 @@
 'use strict';
 let config, session=null;
-try{session=JSON.parse(sessionStorage.getItem('vtca-session')||'null');if(session&&(!session.access_token||session.user?.app_metadata?.diary_staff!==true))session=null;}catch{sessionStorage.removeItem('vtca-session');}
+// Management authentication lives in the Streamlit server session, never Web Storage.
+try{sessionStorage.removeItem('vtca-session');}catch{}
+
 let currentMember=null, editingId=null, records=[], allSummary={}, exportData=[];
 let currentStep=0, entryPurpose='diary', dirty=false, saving=false, postAuthAction=null, authGeneration=0;
 const el=id=>document.getElementById(id), val=id=>el(id).value;
@@ -9,9 +11,10 @@ const previousDay=day=>new Date(Date.parse(day+'T12:00:00+08:00')-86400000).toLo
 const text=v=>VTCA.esc(v);
 async function authHeaders() {
   if(session && session.expires_at*1000 < Date.now()+30000){
+    if(window.NSYSU_EMBED&&config.runtime_session){setRoute('dashboard');throw Error('正在更新管理者工作階段，請稍後重試。');}
     const response=await fetch(config.supabase_url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:config.publishable_key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
     if(!response.ok){await signOut();throw Error('登入已到期，請重新登入');}
-    session=await response.json();if(session.user?.app_metadata?.diary_staff!==true){await signOut();throw Error('此帳號沒有日誌管理權限');}sessionStorage.setItem('vtca-session',JSON.stringify(session));notifyResearchSession();
+    session=await response.json();if(session.user?.app_metadata?.diary_staff!==true){await signOut();throw Error('此帳號沒有日誌管理權限');}notifyResearchSession();
   }
   return {apikey:config.publishable_key,'Content-Type':'application/json',...(session?{Authorization:'Bearer '+session.access_token}:{})};
 }
@@ -31,7 +34,7 @@ async function signIn(event){
     const r=await fetch('/api/staff/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({account:val('auth-email').trim(),password:val('auth-password')})});
     if(!r.ok)throw Error(r.status===429?'嘗試次數較多，請 15 分鐘後再試。':'管理者登入未成功，請核對 DocterCloud 帳密、研究授權與連線。');
     const signed=await r.json();if(signed.user?.app_metadata?.diary_staff!==true)throw Error('此帳號沒有日誌管理權限');
-    session=signed;authGeneration++;sessionStorage.setItem('vtca-session',JSON.stringify(session));notifyResearchSession();el('auth-password').value='';
+    session=signed;authGeneration++;notifyResearchSession();el('auth-password').value='';
     const action=postAuthAction;updateAccount();closeAuth();await loadParticipants();
     if(el('admin-page').classList.contains('active'))await refreshSummary();
     if(el('history-page').classList.contains('active')){await loadHistoryParticipants();await loadHistory();}
@@ -47,6 +50,7 @@ async function signIn(event){
   }catch(e){el('auth-status').textContent=e.message;}finally{button.disabled=false;}
 }
 async function signOut(localOnly=false){
+  if(typeof window!=='undefined'&&window.NSYSU_EMBED&&config?.runtime_session){setRoute('logout');return;}
   if(typeof closeParticipantQR==='function')closeParticipantQR();
   if(!localOnly)notifyResearchLogout();
   if(session&&!localOnly)void fetch(config.supabase_url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:config.publishable_key,Authorization:'Bearer '+session.access_token}}).catch(()=>{});
@@ -54,12 +58,9 @@ async function signOut(localOnly=false){
   postAuthAction=null;invitationCache.clear();fixedInvitationLoads.clear();clearParticipantNames();el('history-area').replaceChildren();el('qr-grid').replaceChildren();el('selected-qr').replaceChildren();el('selected-qr').removeAttribute('title');el('participant-link').value='';el('selected-member-label').textContent='';updateAccount();el('auth-password').value='';el('submission-receipt').textContent='';
   closeManagementDialog();clearHistoryDirectory();
   el('export-table-wrap').textContent='請先登入';closeExport();cancelEdit();
-  if(directoryLoaded)await loadParticipants();
-  if(el('admin-page').classList.contains('active'))await refreshSummary();
-  if(el('history-page').classList.contains('active'))await loadHistoryParticipants();
-  if(currentMember||el('history-page').classList.contains('active'))await loadHistory();
+  currentMember=null;showPage('home-page');
 }
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo(0,0);const heading=el(id)?.querySelector('h1');if(heading){heading.tabIndex=-1;heading.focus();}}
 function selectScale(id,value){el(id).querySelectorAll('.scale-btn').forEach(b=>{const active=+b.dataset.v===value;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});dirty=true;}
 function getScale(id){const b=el(id).querySelector('.selected');return b?+b.dataset.v:null;}
 function initChoiceGroups(){
@@ -124,7 +125,7 @@ async function submitRecord(){
   el('success-title').textContent=changed?'日誌已更新':'日誌已送出';
   el('success-description').textContent=`${currentMember} · ${row.date} 的睡眠紀錄已保存。`;
   el('submission-receipt').innerHTML=`<h2 class="card-title">這次的紀錄</h2>${reviewList([['上床',row.bedtime_at.slice(0,16).replace('T',' ')],['開始嘗試入睡',row.lights_out_at?.slice(0,16).replace('T',' ')||'未填'],['最後醒來',row.final_wake_at.slice(0,16).replace('T',' ')],['實際離床',row.out_of_bed_at.slice(0,16).replace('T',' ')],['主觀入睡時間',row.sleep_onset_min+' 分鐘'],['是否配戴手錶',boolLabel(row.wore_watch)]])}`;
-  showPage('success-page');setRoute('submitted',currentMember);showToast(changed?'日誌已更新':'日誌已送出');
+  showPage('success-page');setRoute('submitted',currentMember,row.date);showToast(changed?'日誌已更新':'日誌已送出');
  }catch(e){showFormError(e);}finally{btn.disabled=false;saving=false;el('signout-btn').disabled=false;btn.textContent=editingId?'確認儲存修改':'確認送出日誌';}
 }
 const boolLabel=v=>v===true?'是':v===false?'否':'未填／不確定';
@@ -136,7 +137,7 @@ function legacyClock(row){
 async function loadHistory(){
  const area=el('history-area'),request=++historyLoadRequest;records=[];
  el('history-login-button').hidden=!!session;
- if(!session){area.innerHTML='<div class="card empty"><h2>登入後，就能查看與修改</h2><p>歷史資料需要登入並取得此受試者授權。填寫新的日誌仍然無需登入。</p></div>';return;}
+ if(!session){area.innerHTML='<div class="card empty"><h2>登入後，就能查看與修改</h2><p>歷史資料需要登入並取得此受試者授權。填寫日誌請從官方 LINE 的個人日誌連結開啟。</p></div>';return;}
  if(!currentMember){area.innerHTML='<div class="card empty"><h2>請先選擇受試者</h2><p>選擇上方的受試者，即可載入對應的歷史日誌。</p></div>';return;}
  const requestedMember=currentMember, requestedGeneration=authGeneration;
  area.textContent='正在讀取歷史紀錄…';
@@ -176,8 +177,8 @@ let toastTimer;
 function showToast(msg,type='success'){el('toast').textContent=msg;el('toast').className='toast '+type+' show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').classList.remove('show'),6500);}
 async function init(){
  try{
-  const response=await fetch('/api/config');if(!response.ok)throw Error('無法連線');config=await response.json();await restoreResearchSession();initChoiceGroups();updateAccount();lineNotice();
-  ['dashboard-link','home-dashboard-link'].forEach(id=>{el(id).href='?view=workspace';});
+  const response=await fetch('/api/config');if(!response.ok)throw Error('無法連線');config=await response.json();session=config.runtime_session||null;initChoiceGroups();updateAccount();lineNotice();
+  el('dashboard-link').href='?view=dashboard';
   el('diary-form').addEventListener('input',()=>dirty=true);
   el('diary-form').addEventListener('change',()=>dirty=true);
   ['f-sleep-time','f-lights-out','f-morning-wake-time','f-wake-time'].forEach(id=>el(id).addEventListener('input',()=>{const raw=val(id);if(/^\d{4}$/.test(raw)){const clock=raw.slice(0,2)+':'+raw.slice(2);if(VTCA.validClock(clock))el(id).value=clock;}}));
@@ -188,19 +189,20 @@ async function init(){
   window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
   captureInvitation(new URLSearchParams(window.NSYSU_EMBED?window.NSYSU_EMBED.initial_query:location.search));
   el('auth-dialog').addEventListener('cancel',()=>{postAuthAction=null;el('auth-password').value='';});
-  route();
+  await route();
  }catch(e){showPage('home-page');showToast('無法連線，請重新整理；若仍無法使用，請聯絡研究團隊','error');}finally{el('loading-screen').hidden=true;}
 }
-function updateAccount(){el('member-entry-help').innerHTML=session?'目前顯示已授權的受試者。選定後會保留選擇，專屬 QR Code 可直接進入睡眠日誌。':'請使用研究團隊提供的專屬 QR Code；研究人員可登入管理工作區選擇受試者。';el('account-chip').textContent=session?'管理者已登入':'';el('signout-btn').hidden=!session;el('admin-login-button').hidden=!!session;el('archived-filter-row').hidden=!session;}
-function setRoute(view,member){const params=new URLSearchParams();if(view!=='home')params.set('view',view);if(member)params.set('member',member);if(member&&member===invitationMember&&invitationToken)params.set('invite',invitationToken);const target=new URLSearchParams(window.NSYSU_EMBED?window.NSYSU_EMBED.initial_query:location.search).get('date');if(target&&member)params.set('date',target);if(window.NSYSU_EMBED){window.NSYSU_EMBED.initial_query=params.toString();return;}const url=location.pathname+(params.size?'?'+params:'');if(location.pathname+location.search!==url)history.pushState({},'',url);}
+function updateAccount(){el('member-entry-help').textContent='選擇已授權的受試者，取得個人日誌連結。';el('main-navigation').hidden=!session;el('account-chip').textContent=session?'管理者已登入':'';el('signout-btn').hidden=!session;el('archived-filter-row').hidden=!session;document.querySelectorAll('.staff-only').forEach(node=>node.hidden=!session);}
+
+function setRoute(view,member,targetDate=null){const params=new URLSearchParams();if(view!=='home')params.set('view',view);if(member)params.set('member',member);if(member&&member===invitationMember&&invitationToken)params.set('invite',invitationToken);const target=targetDate||new URLSearchParams(window.NSYSU_EMBED?window.NSYSU_EMBED.initial_query:location.search).get('date');if(target&&member)params.set('date',target);if(window.NSYSU_EMBED){const query=params.toString();if(window.NSYSU_EMBED.initial_query!==query){window.NSYSU_EMBED.initial_query=query;window.NSYSUFeedback?.start('navigation');parent.postMessage({type:'nsysu:route',query,id:crypto.randomUUID()},new URL(document.baseURI).origin);}return;}const url=location.pathname+(params.size?'?'+params:'');if(location.pathname+location.search!==url)history.pushState({},'',url);}
 function goHome(event){event?.preventDefault();if(saving)return;showPage('home-page');setRoute('home');}
-function startDiary(){if(saving)return;if(session){showMemberEntry('diary');return;}postAuthAction='entry';setRoute('start');openAuth();}
-function showMemberEntry(purpose){entryPurpose=purpose;clearParticipantSelection();el('entry-purpose').textContent=purpose==='history'?'歷史紀錄':'填寫睡眠日誌';el('entry-submit').textContent=purpose==='history'?'查看歷史紀錄 →':'在這台裝置填寫 →';el('member-entry').value='';el('entry-error').hidden=true;showPage('entry-page');setRoute(purpose==='history'?'history':'start');el('member-entry').focus();if(!directoryLoaded)loadParticipants();}
+function startDiary(){if(saving)return;if(session){showMemberEntry('diary');return;}showLinkState();}
+function showMemberEntry(purpose){entryPurpose=purpose;clearParticipantSelection();el('entry-purpose').textContent=purpose==='history'?'歷史紀錄':'填寫睡眠日誌';el('entry-submit').textContent=purpose==='history'?'查看歷史紀錄 →':'在這台裝置填寫 →';el('member-entry').value='';el('entry-error').hidden=true;showPage('entry-page');setRoute(purpose==='history'?'history':'qr');el('member-entry').focus();if(!directoryLoaded)loadParticipants();}
 function enterMember(event){event.preventDefault();if(!selectedParticipant){const row=participants.find(p=>p.member_id===val('member-entry').trim().toLowerCase());if(row)selectParticipant(row.member_id);else{el('entry-error').textContent='請先從下拉清單選擇一位受試者，再繼續。';el('entry-error').hidden=false;return;}}const mid=selectedParticipant.member_id;closeParticipantOptions();if(entryPurpose==='history'){currentMember=mid;showHistory();}else openMember(mid);}
-function showHistory(event){event?.preventDefault();if(saving)return;showPage('history-page');setRoute('history',currentMember);renderHistoryParticipants();loadHistoryParticipants();loadHistory();}
+function showHistory(event){event?.preventDefault();if(saving)return;if(!session){goWorkspace();return;}showPage('history-page');setRoute('history',currentMember);renderHistoryParticipants();loadHistoryParticipants();loadHistory();}
 function openAuth(){if(!postAuthAction&&el('history-page').classList.contains('active'))postAuthAction='history';el('auth-status').textContent='';el('auth-title').textContent='管理者登入';el('auth-dialog').showModal();el('auth-email').focus();}
 function closeAuth(){el('auth-dialog').close();el('auth-password').value='';postAuthAction=null;}
-function startAnother(){if(saving)return;if(dirty&&!confirm('要清除尚未送出的內容，重新開始嗎？'))return;if(!currentMember){showMemberEntry('diary');return;}dirty=false;openMember(currentMember);}
+function startAnother(){if(saving)return;if(!session&&(!currentMember||!invitationToken)){showLinkState();return;}if(dirty&&!confirm('要清除尚未送出的內容，重新開始嗎？'))return;if(!currentMember){showMemberEntry('diary');return;}dirty=false;openMember(currentMember);}
 function resetDiary(){if(!dirty||confirm('要清除尚未送出的內容嗎？'))cancelEdit();}
 function setStep(step,focus=true){currentStep=step;document.querySelectorAll('[data-step]').forEach(panel=>panel.hidden=+panel.dataset.step!==step);document.querySelectorAll('[data-step-marker]').forEach(marker=>{const i=+marker.dataset.stepMarker;marker.classList.toggle('complete',i<step);if(i===step)marker.setAttribute('aria-current','step');else marker.removeAttribute('aria-current');});el('previous-step').hidden=step===0;el('next-step').hidden=step===3;el('submit-btn').hidden=step!==3;el('step-count').textContent=`第 ${step+1} 步，共 4 步`;el('form-error').hidden=true;document.querySelectorAll('[aria-invalid]').forEach(input=>input.removeAttribute('aria-invalid'));if(step===3)renderReview();window.scrollTo(0,0);if(focus)document.querySelector(`[data-step="${step}"] h2`).focus();}
 function validateStep(step){
@@ -214,4 +216,5 @@ function previousStep(){if(!saving&&currentStep>0)setStep(currentStep-1);}
 function handleDiarySubmit(event){event.preventDefault();if(currentStep<3)nextStep();else submitRecord();}
 function reviewList(pairs){return `<dl class="review-list">${pairs.map(([label,value])=>`<div><dt>${text(label)}</dt><dd>${text(value)}</dd></div>`).join('')}</dl>`;}
 function renderReview(){const fallback=document.querySelector('input[name=fallback]:checked')?.value||'未填';const groups=[['基本資料',0,[['姓名',val('f-name')],['最後醒來日期',val('f-date')],['耳機使用',val('f-headphone')+' 分鐘'],['配戴手錶',boolLabel(VTCA.tri(val('f-wore-watch')))],['助眠藥物',boolLabel(VTCA.tri(val('f-sleep-medication')))],['飲酒',boolLabel(VTCA.tri(val('f-drank-alcohol')))]]],['睡眠時間',1,[['上床',val('f-bed-date')+' '+val('f-sleep-time')],['開始嘗試入睡',val('f-lights-out')?val('f-lights-date')+' '+val('f-lights-out'):'未填'],['自覺入睡所需時間',val('f-sleep-onset')+' 分鐘'],['最後醒來',val('f-date')+' '+val('f-morning-wake-time')],['實際離床',val('f-out-date')+' '+val('f-wake-time')]]],['夜間狀況',2,[['夜醒次數',val('f-wakeups')+' 次'],['醒後狀況',fallback],['夜間清醒總時間',val('f-waso')===''?'未填':val('f-waso')+' 分鐘'],['干擾因素',[...document.querySelectorAll('#cg-disturbance input:checked')].map(i=>i.value).join('、')],['干擾程度',getScale('scale-disturbance')+'／5'],['睡眠品質',getScale('scale-quality')+'／5']]]];el('review-area').innerHTML=groups.map(([title,step,pairs])=>`<div class="review-block"><div class="review-heading"><h3>${title}</h3><button type="button" class="btn btn-text" onclick="setStep(${step})">修改${title}</button></div>${reviewList(pairs)}</div>`).join('');}
-function route(){const params=new URLSearchParams(window.NSYSU_EMBED?window.NSYSU_EMBED.initial_query:location.search),mid=params.get('member'),view=params.get('view');captureInvitation(params);const valid=mid&&/^ycc\d{8}$/.test(mid);if(valid)currentMember=mid;if(view==='workspace')goWorkspace();else if(view==='qr'){if(valid)currentMember=mid;goQR();}else if(view==='members'){if(session)goAdmin();else goWorkspace();}else if(view==='history'){currentMember=valid?mid:null;showHistory();}else if(valid&&view!=='submitted')openMember(mid);else if(view==='start')startDiary();else goHome();}
+async function route(){const params=new URLSearchParams(window.NSYSU_EMBED?window.NSYSU_EMBED.initial_query:location.search),mid=params.get('member'),view=params.get('view');captureInvitation(params);const valid=mid&&/^ycc\d{8}$/.test(mid);if(valid)currentMember=mid;if(['workspace','dashboard'].includes(view))await goWorkspace();else if(['qr','members','history'].includes(view)&&!session)await goWorkspace();else if(view==='qr')await goQR();else if(view==='members')await goAdmin();else if(view==='history')showHistory();else if(valid&&view==='submitted'){if(await ensureDiaryAccess(mid))showLinkState('本頁已重新載入，無法還原先前的送出收據。請以按下送出後顯示的成功訊息為準；若需查詢或修改，請聯絡研究團隊。','確認日誌送出結果');}else if(valid)await openMember(mid);else if(view==='start'||view==='diary'||mid||params.has('invite'))showLinkState();else goHome();}
+function showLinkState(message='請從官方 LINE 的個人日誌連結開啟。',title='請使用個人日誌連結'){el('link-state-title').textContent=title;el('link-state-description').textContent=message;showPage('link-state-page');}

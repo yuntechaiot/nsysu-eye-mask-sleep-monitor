@@ -24,9 +24,11 @@
  async function participants(options,includeArchived=false){
   const headers=new Headers(options.headers||{}),auth=headers.get('Authorization')||'';
   const token=auth.startsWith('Bearer ')?auth.slice(7):null;
-  const account=token?await user(token):{};
+  if(!token)return response(401,{error:'請先登入 DocterCloud 管理者帳號'});
+  const account=await user(token);
+  if(account.app_metadata?.diary_staff!==true)return response(403,{error:'此帳號沒有研究管理權限'});
   if((options.method||'GET').toUpperCase()==='GET'){
-   const codes=await rows('participant_invites','member_id',token);
+   const codes=[];
    const names=token?await rows('research_participants','member_id,display_name,archived_at',token):[];
    const labels=new Map(names.map(row=>[row.member_id,row.display_name]));
    const directory=token?names.filter(row=>includeArchived||!row.archived_at):codes.map(row=>({member_id:row.member_id,display_name:labels.get(row.member_id)||null}));

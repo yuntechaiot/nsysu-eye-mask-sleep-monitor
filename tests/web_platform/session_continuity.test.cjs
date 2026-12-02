@@ -5,10 +5,10 @@ const vm=require('node:vm');
 
 function fixture(){
  const nodes=new Map(),opened=[];
- const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',hidden:false,innerHTML:'',replaceChildren(){},removeAttribute(){},classList:{add(name){opened.push([id,name]);},remove(){},contains(){return false;}}});return nodes.get(id);};
+ const node=id=>{if(!nodes.has(id))nodes.set(id,{value:'',textContent:'',hidden:false,innerHTML:'',replaceChildren(){},removeAttribute(){},querySelector(){return null;},classList:{add(name){opened.push([id,name]);},remove(){},contains(){return false;}}});return nodes.get(id);};
  let resolve;
  const pending=new Promise(done=>resolve=done);
- const context=vm.createContext({sessionStorage:{getItem(){return null;},setItem(){},removeItem(){}},document:{getElementById:node},
+ const context=vm.createContext({sessionStorage:{getItem(){return null;},setItem(){},removeItem(){}},document:{getElementById:node,querySelectorAll:()=>[]},window:{scrollTo(){}},
   VTCA:{esc:String},Map,console,pending,invitationCache:new Map(),fixedInvitationLoads:new Map(),directoryLoaded:false,
   clearParticipantNames(){},clearHistoryDirectory(){},closeManagementDialog(){}});
  const code=fs.readFileSync('frontend/web/diary.js','utf8').replace(/\ninit\(\);\s*$/,'');

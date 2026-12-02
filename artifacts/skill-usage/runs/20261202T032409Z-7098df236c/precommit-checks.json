@@ -1,0 +1,14 @@
+{
+  "NSYSU_line_acceptance": {
+    "staged_files": 133,
+    "required_docs_present": true,
+    "whitespace_exit": 2,
+    "active_default_hooks": []
+  },
+  "NSYSU_apple_design": {
+    "staged_files": 93,
+    "required_docs_present": true,
+    "whitespace_exit": 0,
+    "active_default_hooks": []
+  }
+}

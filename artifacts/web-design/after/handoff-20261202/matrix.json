@@ -1,0 +1,133 @@
+{
+  "phase": "after",
+  "started_at": "2026-12-02T03:27:21.605499+00:00",
+  "arguments": {
+    "phase": "after",
+    "browsers": "chromium",
+    "sizes": "390x844,1440x900",
+    "axe": false,
+    "run_id": "handoff-20261202"
+  },
+  "python_playwright": "1.55.0",
+  "streamlit": "1.66.0",
+  "fixture": "private/research-ux (synthetic only)",
+  "source_sha256": {
+    "backend\\nsysu\\dashboard_summary.py": "775fd5e561f8a945a3b1b39b8264a4b6e9327946a08d1d814f904728ece1430c",
+    "frontend\\web\\academic-dashboard.css": "2c4d8031685b43652a38cca8338d77ea914f4a4e8a72d9e1f502f598377d42f4",
+    "frontend\\web\\academic-research.css": "4c9469cc920adc51e97085882f37b3732cbf30c9ca761e4f233c49d388a5c7ff"
+  },
+  "cases": [
+    {
+      "case_id": "chromium-390x844",
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "size": [
+        390,
+        844
+      ],
+      "artifacts": "artifacts\\web-design\\after\\handoff-20261202\\chromium-390",
+      "started_at": "2026-12-02T03:27:22.516620+00:00",
+      "status": "passed",
+      "functional_status": "passed",
+      "accessibility_status": "not_run",
+      "pages": [
+        {
+          "page": "home",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "login",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "research",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "line-members",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "diary",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "diary-times",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        }
+      ],
+      "blocked_external_requests": [],
+      "ended_at": "2026-12-02T03:27:29.851782+00:00"
+    },
+    {
+      "case_id": "chromium-1440x900",
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "size": [
+        1440,
+        900
+      ],
+      "artifacts": "artifacts\\web-design\\after\\handoff-20261202\\chromium-1440",
+      "started_at": "2026-12-02T03:27:29.852782+00:00",
+      "status": "passed",
+      "functional_status": "passed",
+      "accessibility_status": "not_run",
+      "pages": [
+        {
+          "page": "home",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "login",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "research",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "line-members",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "diary",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        },
+        {
+          "page": "diary-times",
+          "axe_ran": false,
+          "axe_violations": [],
+          "axe_incomplete": []
+        }
+      ],
+      "blocked_external_requests": [],
+      "ended_at": "2026-12-02T03:27:36.654616+00:00"
+    }
+  ],
+  "real_line_messages": 0,
+  "production_data_writes": false,
+  "ended_at": "2026-12-02T03:27:36.811503+00:00",
+  "exit_code": 0
+}

@@ -1,0 +1,5 @@
+# Preserve audit evidence bytes for SHA-256 checks across Windows checkout.
+artifacts/skill-usage/** -text
+artifacts/web-design/reports/skill-audit-*.md -text
+artifacts/web-design/reports/handoff-*.md -text
+artifacts/web-design/after/handoff-20261202/matrix.json -text

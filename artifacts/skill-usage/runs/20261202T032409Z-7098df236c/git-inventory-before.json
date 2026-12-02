@@ -1,0 +1,1534 @@
+{
+  "NSYSU_apple_design": {
+    "path": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_apple_design",
+    "branch": "main",
+    "head": "7e2deb8897a29e3cdd677b19ba41b88dbe704022",
+    "files": [
+      {
+        "path": ".env.example",
+        "kind": "tracked change",
+        "bytes": 1493,
+        "sha256": "20593459f468ba6957ffcff70612de1d185af46271c9d55aa014e307d2b36d2b"
+      },
+      {
+        "path": ".streamlit/secrets.toml.example",
+        "kind": "tracked change",
+        "bytes": 692,
+        "sha256": "c98b8a3616a8149cc53befe14725d003586910075f26dd71bbef4b83a3c6267a"
+      },
+      {
+        "path": "README.md",
+        "kind": "tracked change",
+        "bytes": 5402,
+        "sha256": "52a0eb6b0ef349557c699ecf37a0d1b269a8a02104bb88a4b08f5324cbc34aee"
+      },
+      {
+        "path": "backend/nsysu/cloud.py",
+        "kind": "tracked change",
+        "bytes": 5080,
+        "sha256": "2d63f7f8c9e4bdd241311eb014db228d1f66b23a03f1b77875581cdbda92c04b"
+      },
+      {
+        "path": "backend/nsysu/dashboard_flow.py",
+        "kind": "tracked change",
+        "bytes": 28440,
+        "sha256": "a16039b20c387016b90344b63014193f64d342de921b583150d2a46100722cc5"
+      },
+      {
+        "path": "backend/nsysu/server.py",
+        "kind": "tracked change",
+        "bytes": 10107,
+        "sha256": "5e68221943025523c899d0ef0a7617a9a8960b6b73898b9c8d59a19d711ddbf7"
+      },
+      {
+        "path": "backend/nsysu/store.py",
+        "kind": "tracked change",
+        "bytes": 3762,
+        "sha256": "ceefc119b0d424be5e50daf6aef716c93f7375191b392cf56d431b61ec4e534c"
+      },
+      {
+        "path": "docs/DOCTERCLOUD.md",
+        "kind": "tracked change",
+        "bytes": 4212,
+        "sha256": "54084ffefb7812760684bb9ff41adb97bf7825e3114cecfafb76f60c567a6755"
+      },
+      {
+        "path": "frontend/source/睡眠日誌表單.html",
+        "kind": "tracked change",
+        "bytes": 24206,
+        "sha256": "830e3ef75544fd6ff904de36749888fbe62d93d9c1efc6176d13e2e4fc3d48b0"
+      },
+      {
+        "path": "frontend/web/app.css",
+        "kind": "tracked change",
+        "bytes": 13065,
+        "sha256": "cf095ade6c026c162ea457cb9dcfb0c2301dac18004ffb39f825e83179b6f966"
+      },
+      {
+        "path": "frontend/web/diary.js",
+        "kind": "tracked change",
+        "bytes": 31177,
+        "sha256": "ce62b9b28ee4b399e11e30c524950a416f268e510871bbc0783e32f8604deea7"
+      },
+      {
+        "path": "frontend/web/invitations.js",
+        "kind": "tracked change",
+        "bytes": 3580,
+        "sha256": "b821554d5e7550474a134c03389887bf77f4cfbf147263321badda1d1acd2202"
+      },
+      {
+        "path": "frontend/web/management.js",
+        "kind": "tracked change",
+        "bytes": 3258,
+        "sha256": "31cd4f2790d44f5fd72db2dfa2df85b4b85f450b07a9b9366bf578706eccd6a8"
+      },
+      {
+        "path": "frontend/web/mobile-ui.js",
+        "kind": "tracked change",
+        "bytes": 1895,
+        "sha256": "742ac5aeecce5d900caf4c6f26d8e0902cf122e76b272a85227cb26aec57c55e"
+      },
+      {
+        "path": "frontend/web/participants.js",
+        "kind": "tracked change",
+        "bytes": 11817,
+        "sha256": "afe58d6629586516f212623ad72c99797989db3d4a31b4247d09fad6bde867cb"
+      },
+      {
+        "path": "frontend/web/research-link.js",
+        "kind": "tracked change",
+        "bytes": 38,
+        "sha256": "9646db28ede107fff5f2cf578fc4f489b4351289da1fa8f0026aabdceeb69a48"
+      },
+      {
+        "path": "frontend/web/research.html",
+        "kind": "tracked change",
+        "bytes": 772,
+        "sha256": "e1cc932dd50044534d4466b67bbab1711323fd7e920a7f2b49e34001fd6b4f27"
+      },
+      {
+        "path": "package.json",
+        "kind": "tracked change",
+        "bytes": 730,
+        "sha256": "7ee5628adf9b3a63ae6a17614136b237816871ec8acaeafa22f474e042e14b44"
+      },
+      {
+        "path": "tests/web_platform/test_api_and_ui.py",
+        "kind": "tracked change",
+        "bytes": 12275,
+        "sha256": "16a9f23691b88fa36defdbd77269d2cc7028b85ba2e202d12d19ab1afc9143ff"
+      },
+      {
+        "path": "tests/web_platform/test_cloud.py",
+        "kind": "tracked change",
+        "bytes": 4480,
+        "sha256": "0701af802c89d11a37e8f1564915151f8ab00dc2365c1811eb3bc59739a2e8b9"
+      },
+      {
+        "path": "tests/web_platform/test_launcher.py",
+        "kind": "tracked change",
+        "bytes": 4124,
+        "sha256": "0efb05038db71acd8e84c2c0ec7e7d649974deb9c93739e07a672b72ca43d27d"
+      },
+      {
+        "path": "tests/web_platform/test_platform_all_data.py",
+        "kind": "tracked change",
+        "bytes": 11576,
+        "sha256": "39e0a467fe428fd21a3b655c2e0f82040b636a652232dd1728d24b521db41bbf"
+      },
+      {
+        "path": "tools/build_web.mjs",
+        "kind": "tracked change",
+        "bytes": 875,
+        "sha256": "9c7fea2f28f1ee7a0c02c84e2a2c5dc3d2a6f218bc01accf34cf954611968c67"
+      },
+      {
+        "path": "tools/pg_integration.mjs",
+        "kind": "tracked change",
+        "bytes": 42172,
+        "sha256": "d297348b9cfe75bdad80e6b384a8c38d4041a698c8ad450932a724e991d464a4"
+      },
+      {
+        "path": ".agents/skills/frontend-design/LICENSE.txt",
+        "kind": "untracked",
+        "bytes": 10174,
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      },
+      {
+        "path": ".agents/skills/frontend-design/SKILL.md",
+        "kind": "untracked",
+        "bytes": 9390,
+        "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+      },
+      {
+        "path": ".agents/skills/nsysu-web-design-flow/SKILL.md",
+        "kind": "untracked",
+        "bytes": 1321,
+        "sha256": "db9261132eeaf973a45dd7ea1ea0adfef0baef6a944e5534eb48de75b00d3c33"
+      },
+      {
+        "path": ".agents/skills/web-design-guidelines/SKILL.md",
+        "kind": "untracked",
+        "bytes": 1231,
+        "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f"
+      },
+      {
+        "path": "AGENTS.md",
+        "kind": "untracked",
+        "bytes": 1286,
+        "sha256": "e018dc15aebc24c356360c43ff5b17fb1708d6cc139bc83e647a948f127ce7dc"
+      },
+      {
+        "path": "artifacts/acceptance/01-admin-login.png",
+        "kind": "untracked",
+        "bytes": 59090,
+        "sha256": "374340f2285ff72f6173f6d5195152d31ab0d61c38a63e9af96c999b3485198e"
+      },
+      {
+        "path": "artifacts/acceptance/02-workspace.png",
+        "kind": "untracked",
+        "bytes": 188998,
+        "sha256": "51eb66621c8b96682acda6d5714d0aca2a480b6bfd888e7f9b913d051f4f2c0b"
+      },
+      {
+        "path": "artifacts/acceptance/03-subject-selection.png",
+        "kind": "untracked",
+        "bytes": 198111,
+        "sha256": "02af999e226520392f6f5734ee6012631bde2121c2560d26741c1936331fb4d0"
+      },
+      {
+        "path": "artifacts/acceptance/04-qr-code.png",
+        "kind": "untracked",
+        "bytes": 239475,
+        "sha256": "fd4da3932f1af23be0441f450fd9d5e24da5433b3402328cab172c5237dcdd9a"
+      },
+      {
+        "path": "artifacts/acceptance/05-research-data.png",
+        "kind": "untracked",
+        "bytes": 87377,
+        "sha256": "02049926d27d66d5d3fa52c7a190a8197034587411b42635feeb042cea3cac7e"
+      },
+      {
+        "path": "artifacts/acceptance/06-line-demo-detail.png",
+        "kind": "untracked",
+        "bytes": 83486,
+        "sha256": "802233a8ca69d79f2e6a58bbd06fd8c8ad2554d53ceac24f9403f7ff0a12b0bb"
+      },
+      {
+        "path": "artifacts/acceptance/06-line-demo.png",
+        "kind": "untracked",
+        "bytes": 270477,
+        "sha256": "b9ff51f30422334d7561ef1ce428573bcf80df6349e1b917a344aff1f4d01c05"
+      },
+      {
+        "path": "artifacts/acceptance/07-subject-mobile.png",
+        "kind": "untracked",
+        "bytes": 82400,
+        "sha256": "e1747ab26ddf543cd82dad32aae6311d51feca9694411c111e840d61c3ff0b41"
+      },
+      {
+        "path": "artifacts/acceptance/08-workspace-mobile.png",
+        "kind": "untracked",
+        "bytes": 257645,
+        "sha256": "7bc97cc8a9bc87484a4d999bd7a05d8195e2d6f82f4d04d78d19bfa185513cb6"
+      },
+      {
+        "path": "artifacts/acceptance/09-workspace-tablet.png",
+        "kind": "untracked",
+        "bytes": 264161,
+        "sha256": "5bf427951d56d164a45b212ba05c11f0a01af4ba1343faa7bad532dafcb467f5"
+      },
+      {
+        "path": "artifacts/acceptance/10-workspace-small-mobile.png",
+        "kind": "untracked",
+        "bytes": 260453,
+        "sha256": "aee51862048c789e4f77597617b6d691f62c02d721481280ca36a9acb83f0729"
+      },
+      {
+        "path": "artifacts/acceptance/11-permission-denied.png",
+        "kind": "untracked",
+        "bytes": 35289,
+        "sha256": "eb901018bc7c40e6e38dbf037c46ad2645bc42ca05f14277a7544f61afc07447"
+      },
+      {
+        "path": "artifacts/acceptance/demo-diaries.csv",
+        "kind": "untracked",
+        "bytes": 703,
+        "sha256": "d8546df4e251fb147e7d949a1e401780bdf35dbc650019a8fe726f3a52e9fbe3"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/01-bound-mobile.png",
+        "kind": "untracked",
+        "bytes": 53351,
+        "sha256": "9b2f09c6c123d68f9bd6ad53add00d4abcd70f7b5397a25156f6fa4ea0b1cf7a"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/02-reminder-inbox.png",
+        "kind": "untracked",
+        "bytes": 57268,
+        "sha256": "abb5a23d3250edd59acc29cfeaf0bacfd8cf21680f9f2cf24b7eeb8373eb45e5"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/03-diary-saved.png",
+        "kind": "untracked",
+        "bytes": 81677,
+        "sha256": "f808de6d2422741b73e0aa1a22208b2972b06877acd51851055a11b77353b6bf"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/04-completed-no-reminder.png",
+        "kind": "untracked",
+        "bytes": 310069,
+        "sha256": "9b5531964639e78284d1ce1f4aab3f14251c88db35516e035c9515083bb83268"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/accounts-result.json",
+        "kind": "untracked",
+        "bytes": 297,
+        "sha256": "930c3eedeb6d28c93fcb15e7f9796c8812dd4f93eda0a66684efcc5a07389cd7"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/browser-result.json",
+        "kind": "untracked",
+        "bytes": 349,
+        "sha256": "c9f9f09d0578f8f0ad1b08a164ddac0a6cbcd603b6b190963b4caf96c9a0ffb3"
+      },
+      {
+        "path": "artifacts/acceptance/line-accounts/live-preview.jpg",
+        "kind": "untracked",
+        "bytes": 24332,
+        "sha256": "e7cc11d12700de48686b565b7628a42c3231e14ab2a4c21b626ff5558d1002a5"
+      },
+      {
+        "path": "artifacts/acceptance/line-auth-recovery/callback-resumed.png",
+        "kind": "untracked",
+        "bytes": 38049,
+        "sha256": "c1d84ee5d8dfe8091aed03b1c3364d4cce87f733ffe26eecf529fb9cc299fd5a"
+      },
+      {
+        "path": "artifacts/acceptance/line-auth-recovery/expired-token-recovery.png",
+        "kind": "untracked",
+        "bytes": 32377,
+        "sha256": "358091ea570d682e5d936f33389fa652d7f80cf1ae81310774d27074d2a8fa34"
+      },
+      {
+        "path": "artifacts/acceptance/line-auth-recovery/results.json",
+        "kind": "untracked",
+        "bytes": 428,
+        "sha256": "0cb99586afc85a8b1f3472aaf13e15baeab2ce2fd2d7e69dc29d880876bd8ad8"
+      },
+      {
+        "path": "artifacts/acceptance/line-cohort/browser-result.json",
+        "kind": "untracked",
+        "bytes": 272,
+        "sha256": "4212b94b403872aca86ed260809235ce88e9edbe037035c028ff23b11645b8dd"
+      },
+      {
+        "path": "artifacts/acceptance/line-cohort/direct-entry-01.png",
+        "kind": "untracked",
+        "bytes": 122098,
+        "sha256": "d0eaae64b8bccb3dba743fce9c9eab5f41f1648dd1976906836e099e81bb2ef1"
+      },
+      {
+        "path": "artifacts/acceptance/line-cohort/direct-entry-50.png",
+        "kind": "untracked",
+        "bytes": 122183,
+        "sha256": "e49cf98b5d7b2aea17d696cbe74ab6895874346a7a615a38ed850ef5e761eee9"
+      },
+      {
+        "path": "artifacts/acceptance/line-cohort/worker-result.json",
+        "kind": "untracked",
+        "bytes": 410,
+        "sha256": "07267384a8424d15522f58f499abe641789656e79489508cd895e265c14e7f8f"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/automatic-responses-disabled.jpg",
+        "kind": "untracked",
+        "bytes": 84728,
+        "sha256": "949225c0e6f9d2b2fca3ced9bbf49975d861a783e447c02c01cf5cb67be34b75"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/backend-recheck.json",
+        "kind": "untracked",
+        "bytes": 704,
+        "sha256": "f11364fd8ff569adc3fe4b8dfeb3501ad0a334588b695bee575719204fb28f31"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/completed-demo-recheck.jpg",
+        "kind": "untracked",
+        "bytes": 43909,
+        "sha256": "3fb902c82b7f2a4ad7ab9eca1e12f98212131dfa1c5947ccaab2e8ec3ed8db7e"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/completed-demo-recheck.json",
+        "kind": "untracked",
+        "bytes": 684,
+        "sha256": "9d1b00a8139a5e1e284420cca32e3f7cd9c090af2cc638c9256a9843fc040904"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/liff-settings.jpg",
+        "kind": "untracked",
+        "bytes": 22368,
+        "sha256": "e1698941f0e78313726e8572f20ebcea55b934d8cb2d1f12e7b310ee72c2bf5c"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/line-login-qr.jpg",
+        "kind": "untracked",
+        "bytes": 34370,
+        "sha256": "f45653b8ecb5e958f3ecede6a766e090282ec8207ee1bee8f110225fa7056f50"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/messaging-channel-ready.jpg",
+        "kind": "untracked",
+        "bytes": 54563,
+        "sha256": "d1a09889e1e43d53d80f9f5c3db06bd3adbe1a4ee91bbd23c619cabd9d08ada9"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal/real-push-result.json",
+        "kind": "untracked",
+        "bytes": 965,
+        "sha256": "0ba6d91bbba0952fc6faedbebafbaf402d6e31fb08c5e1d3474a11827faa8fb1"
+      },
+      {
+        "path": "artifacts/acceptance/line-personal50/result.json",
+        "kind": "untracked",
+        "bytes": 1223,
+        "sha256": "a02fe1be7873f9fe5fd78ffdf43c62506620f1ba1b1ad23f25924be9122a7c11"
+      },
+      {
+        "path": "artifacts/acceptance/line-portal-design/completed-mobile.png",
+        "kind": "untracked",
+        "bytes": 36028,
+        "sha256": "251e61f13062c1a16dbdcfc5fcd5a1f5ed440aecc426e1dd15626f479d2beb43"
+      },
+      {
+        "path": "artifacts/acceptance/line-portal-design/login-mobile.png",
+        "kind": "untracked",
+        "bytes": 32595,
+        "sha256": "61c9409ff22e0c354af464486136eb3af941b772674ab290d4a37176af65d42e"
+      },
+      {
+        "path": "artifacts/acceptance/line-portal-design/pending-desktop.png",
+        "kind": "untracked",
+        "bytes": 43560,
+        "sha256": "bfc206bff039a5457cdce13c3717f1b9885a0d1d79bee0fdc35077362b38d586"
+      },
+      {
+        "path": "artifacts/acceptance/line-portal-design/pending-mobile.png",
+        "kind": "untracked",
+        "bytes": 37996,
+        "sha256": "1bb361ffb36d3676e604cbfc27fd2c7eefe0785ea7334b816051c0680ed87d8b"
+      },
+      {
+        "path": "artifacts/acceptance/line-portal-design/results.json",
+        "kind": "untracked",
+        "bytes": 325,
+        "sha256": "3abf041c128df824f5a8e6739161f02497b44e95676daf2a16c0fe10002681e2"
+      },
+      {
+        "path": "artifacts/acceptance/line-recurring50/result.json",
+        "kind": "untracked",
+        "bytes": 1077,
+        "sha256": "b44db828be2b319fae51f7ff73fa31b349d4be87c93ea5a5534579b9fa9405a6"
+      },
+      {
+        "path": "artifacts/acceptance/results.json",
+        "kind": "untracked",
+        "bytes": 896,
+        "sha256": "feed39c0b10b5d989aba4f79aa610568fdf6ea3c31df4065361438df44b0ab44"
+      },
+      {
+        "path": "artifacts/acceptance/subject-entry-fix/01-clickable-entry.png",
+        "kind": "untracked",
+        "bytes": 64782,
+        "sha256": "3ed10ccdb85b50fd1917414df3a6fc3322a21028c7111c78e3633d7f286ff8dd"
+      },
+      {
+        "path": "artifacts/acceptance/subject-entry-fix/02-own-form-open.png",
+        "kind": "untracked",
+        "bytes": 130640,
+        "sha256": "c8e83308ea8d0da943f5a4be945531b19cc8b5ae4a486fbe0c7587d18247fc36"
+      },
+      {
+        "path": "artifacts/acceptance/subject-entry-fix/live-form-open.jpg",
+        "kind": "untracked",
+        "bytes": 32827,
+        "sha256": "603b32145775a1329c03641da11daf42b90d271fa6eea0df5b85749d357a3a41"
+      },
+      {
+        "path": "artifacts/acceptance/subject-entry-fix/live-form-verified-20261118.jpg",
+        "kind": "untracked",
+        "bytes": 32827,
+        "sha256": "603b32145775a1329c03641da11daf42b90d271fa6eea0df5b85749d357a3a41"
+      },
+      {
+        "path": "artifacts/acceptance/subject-entry-fix/result.json",
+        "kind": "untracked",
+        "bytes": 389,
+        "sha256": "7ef864e9194bdd3f8d374f80090287e3f26b25ede08a4d0c3f8c1a9166bb29da"
+      },
+      {
+        "path": "artifacts/acceptance/subject-qr.png",
+        "kind": "untracked",
+        "bytes": 13021,
+        "sha256": "77f733c2681ac4ab02071766e2e572e4cda69acaf73cd620d358319eb27b31da"
+      },
+      {
+        "path": "artifacts/acceptance/test02/after-diary-no-reminder.jpg",
+        "kind": "untracked",
+        "bytes": 43899,
+        "sha256": "6b709738ce8f6d54fc9f54b2243ca703fafdc4577b65b4b85db862d2ed103c04"
+      },
+      {
+        "path": "artifacts/acceptance/test02/before-diary-reminder.jpg",
+        "kind": "untracked",
+        "bytes": 44078,
+        "sha256": "0c41b71a00c02a72ee4043d310aa8050ca12027a3324b48674598bf50f26ce4b"
+      },
+      {
+        "path": "artifacts/acceptance/test02/diary-saved.jpg",
+        "kind": "untracked",
+        "bytes": 41040,
+        "sha256": "3ef247b8f56ea2b730dc7943c8ff4d38e6d260ed5cc7ad2c1411c39217ed97fb"
+      },
+      {
+        "path": "artifacts/acceptance/test02/period-completed.jpg",
+        "kind": "untracked",
+        "bytes": 47718,
+        "sha256": "27e52b605ba096166b7ae3af7a60875f59ebd2ac1326cf9da1883581caa3adc8"
+      },
+      {
+        "path": "artifacts/acceptance/test02/research-data.jpg",
+        "kind": "untracked",
+        "bytes": 30727,
+        "sha256": "18f8a928ae72f2c5ebd8e964c68ed6a2e44c652136f4457214e86b3d1c570bf8"
+      },
+      {
+        "path": "artifacts/acceptance/test02/result.json",
+        "kind": "untracked",
+        "bytes": 674,
+        "sha256": "e05c9611852c763f9e871c148bed76c81575ad2059a89ca166bb3307de9b3ce0"
+      },
+      {
+        "path": "artifacts/review/website-20261117/before.jpg",
+        "kind": "untracked",
+        "bytes": 104935,
+        "sha256": "25c4a60596f8a158c69ed5e3a86aee1597d9f90330f48f89f4d6a567932452c2"
+      },
+      {
+        "path": "artifacts/review/website-20261117/check.json",
+        "kind": "untracked",
+        "bytes": 303,
+        "sha256": "9426d744ea4cd08217377689f6a9dae6f30cb150dbb7fd262113efb3d497692e"
+      },
+      {
+        "path": "artifacts/review/website-20261117/index.html",
+        "kind": "untracked",
+        "bytes": 8557,
+        "sha256": "791c89c239ac7876d71c6be680e63b73d069fa0ef3bf11574ab7dee710164f75"
+      },
+      {
+        "path": "artifacts/review/website-20261117/latest-completed.png",
+        "kind": "untracked",
+        "bytes": 36028,
+        "sha256": "251e61f13062c1a16dbdcfc5fcd5a1f5ed440aecc426e1dd15626f479d2beb43"
+      },
+      {
+        "path": "artifacts/review/website-20261117/latest-pending.png",
+        "kind": "untracked",
+        "bytes": 37996,
+        "sha256": "1bb361ffb36d3676e604cbfc27fd2c7eefe0785ea7334b816051c0680ed87d8b"
+      },
+      {
+        "path": "artifacts/review/website-20261117/review-open.jpg",
+        "kind": "untracked",
+        "bytes": 74270,
+        "sha256": "307666103d8d89f1a3c69f02e87aeeaaf5b8c7d724ced096baf71380e0a6b597"
+      },
+      {
+        "path": "backend/nsysu/auth_bridge.py",
+        "kind": "untracked",
+        "bytes": 2232,
+        "sha256": "7dd32182f3088a027a26713e794dfdb5de757323844817e6f4012fb4594ace9c"
+      },
+      {
+        "path": "backend/nsysu/line_routes.py",
+        "kind": "untracked",
+        "bytes": 10338,
+        "sha256": "d2df0e2abebb26ea7b05b567cf91c3dbe2780aa2ed549474b032915255579d2d"
+      },
+      {
+        "path": "backend/nsysu/line_service.py",
+        "kind": "untracked",
+        "bytes": 17291,
+        "sha256": "39d927579890a0cde659064c4aca77885d4ca22b4842d8b3a7dc01ac29cfaf88"
+      },
+      {
+        "path": "docs/ACCEPTANCE_REPORT.md",
+        "kind": "untracked",
+        "bytes": 6305,
+        "sha256": "29bb3efee6b934a8e60e86f47f060f75546e8ba7105dbf31752b300fd46229c4"
+      },
+      {
+        "path": "docs/EGM_ACCEPTANCE_DESIGN.md",
+        "kind": "untracked",
+        "bytes": 10352,
+        "sha256": "eb95d4333075cd1d76a0b5715344fb5176bf9db5ca0dd81137a7b0140e66abf1"
+      },
+      {
+        "path": "docs/EGM_IMPLEMENTATION_REVIEW.md",
+        "kind": "untracked",
+        "bytes": 2258,
+        "sha256": "95f6df2f8296c6706e0d80b7e71a3a24336a6dbff426894dd5476588aecc7c2a"
+      },
+      {
+        "path": "docs/IMPLEMENTATION_PROGRESS.md",
+        "kind": "untracked",
+        "bytes": 14962,
+        "sha256": "ce14f0b735f269da53144baaa2691935e21ef35ec1b6ce1eab6b2d938370ba43"
+      },
+      {
+        "path": "docs/LINE_50_RECURRING_LOCAL.md",
+        "kind": "untracked",
+        "bytes": 5436,
+        "sha256": "11e5e9df86d99dd21e77e576cbf52ce4431c55fafcc534e2797512724fb20c18"
+      },
+      {
+        "path": "docs/LINE_50_SUBJECT_FLOW.md",
+        "kind": "untracked",
+        "bytes": 7055,
+        "sha256": "635367db5f930faae91e14c6250b7cd768804216edfcf6943304d9f6ff21d979"
+      },
+      {
+        "path": "docs/LINE_LOCAL_50_ACCOUNTS.md",
+        "kind": "untracked",
+        "bytes": 4818,
+        "sha256": "ef7160b2091dcdebb8769735e6af1a5551338823019094e41a06b2847fe946dd"
+      },
+      {
+        "path": "docs/LINE_LOCAL_PERSONAL_TEST.md",
+        "kind": "untracked",
+        "bytes": 6940,
+        "sha256": "19d2bcc33a225567c233b1380587e8b68648af5ab85ff0f29b4930b939f55651"
+      },
+      {
+        "path": "docs/LINE_ONE_MESSAGE_TEST.md",
+        "kind": "untracked",
+        "bytes": 9358,
+        "sha256": "af15108ae8dc56e611521eab7357ad981d736cf7aa988b788a402d3b9cf6926d"
+      },
+      {
+        "path": "docs/LINE_PERSONAL_50_TEST.md",
+        "kind": "untracked",
+        "bytes": 4928,
+        "sha256": "2ccf087f725c1dcada8c4f22540cba0a9c0eff2e02d6e04990410d191ee021ab"
+      },
+      {
+        "path": "docs/LINE_PORTAL_UX_REVIEW.md",
+        "kind": "untracked",
+        "bytes": 3648,
+        "sha256": "e512c0f44fa8fb1985fb4791bbeac96c08ec4bc14a125bb0693713e165dc17d1"
+      },
+      {
+        "path": "docs/LINE_SETUP.md",
+        "kind": "untracked",
+        "bytes": 8825,
+        "sha256": "9402a8ba1837f85274731c8c13cb0c0b53c2cdb980b5e93b094a1e83c96835cc"
+      },
+      {
+        "path": "docs/LOCAL_PREVIEW.md",
+        "kind": "untracked",
+        "bytes": 3316,
+        "sha256": "98a9698a52e73799e5f165400283760eaa4181398dfe3ca25978b01ff2fc500c"
+      },
+      {
+        "path": "docs/RESEARCH_WORKSPACE_DELIVERY.md",
+        "kind": "untracked",
+        "bytes": 11492,
+        "sha256": "f9fe2e77d060cad3edebdb1980d24342645000350d55102ec86eb03b6d890c0c"
+      },
+      {
+        "path": "docs/SKILLS_SETUP.md",
+        "kind": "untracked",
+        "bytes": 4883,
+        "sha256": "61dae43fa1e6ffb1b7905c18f9e5d830fc61b82a17b91b7295ec126a89296ffb"
+      },
+      {
+        "path": "docs/research-validation.json",
+        "kind": "untracked",
+        "bytes": 1624,
+        "sha256": "4b6d4536fb5dbf69dad02be9a4b4e129d98f35bad21c209f9e7244645ec035a2"
+      },
+      {
+        "path": "docs/rollback_research_plans_line.sql",
+        "kind": "untracked",
+        "bytes": 2172,
+        "sha256": "a5adffddc900fe51927e5cbf8af8ec31d7f620ba8dcefedad8ae94e1c4fe3179"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/analysis-handoff.png",
+        "kind": "untracked",
+        "bytes": 88717,
+        "sha256": "bff03307fd8a8f6433200918f8eeb567ecbb2efac9ac00a63fb2ed64df725fe5"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/line-admin-mock.png",
+        "kind": "untracked",
+        "bytes": 49423,
+        "sha256": "73a97d53956a7c590dadbf92f91a2d863a6532e6a97269bbaf5b66c617d7d545"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/line-subject-mock.png",
+        "kind": "untracked",
+        "bytes": 41551,
+        "sha256": "e988891a17e4d37083f5040792e4bec233bfa19bff3c3034a8964f5989020a63"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/line-unconfigured.png",
+        "kind": "untracked",
+        "bytes": 16145,
+        "sha256": "038f8e6a248d10507210c25b6b334c5bc69bccf8fc7f0e570d66a3a0862d56d8"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/login-desktop.png",
+        "kind": "untracked",
+        "bytes": 50184,
+        "sha256": "8f303df358859070954d1955176737b4c415e89e31bbf5de383b3ea1b14f887b"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/permission-denied.png",
+        "kind": "untracked",
+        "bytes": 35100,
+        "sha256": "338bfa0fb480e4e9a7ac1e7ac6ce007905118a96d5e912799ee6f4002919f03f"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/revoked-link.png",
+        "kind": "untracked",
+        "bytes": 47016,
+        "sha256": "2c495b18da31423ba5adccd9f43ede7bdf3ee341ee214f3b1df914ca2edf29c1"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/subject-period-mobile.png",
+        "kind": "untracked",
+        "bytes": 69477,
+        "sha256": "060fef285b0cd42e847bb337b14915668601da3a9f850f4841f241060b0dff34"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/workspace-desktop.png",
+        "kind": "untracked",
+        "bytes": 174549,
+        "sha256": "3986f5e15d809cac013780942a57717a3ec1e4259a0a210f50da4545dd10f377"
+      },
+      {
+        "path": "docs/screenshots/research-20261116/workspace-mobile.png",
+        "kind": "untracked",
+        "bytes": 168058,
+        "sha256": "c7289cfe5208e4b15ff7a5cf50932651f829c90bf882cd571316c1203d81ad9c"
+      },
+      {
+        "path": "docs/skills-recognition.json",
+        "kind": "untracked",
+        "bytes": 1102,
+        "sha256": "ddf37f7c91596abed40d1e43c790232e295ca1e59562ccf3af481a3b4ae858ce"
+      },
+      {
+        "path": "docs/skills-sources.json",
+        "kind": "untracked",
+        "bytes": 1734,
+        "sha256": "67f0e0f67c1e0f7bd89582fe5aa79dab1f29b9d204ee78fae797e437d357f0f4"
+      },
+      {
+        "path": "frontend/auth_bridge/index.html",
+        "kind": "untracked",
+        "bytes": 3135,
+        "sha256": "65c78b230759745378e2d53037a0e21e65491f80b20681ddb384553b3f040c41"
+      },
+      {
+        "path": "frontend/cohort-preview/cohort-preview.css",
+        "kind": "untracked",
+        "bytes": 2335,
+        "sha256": "640edeb6bb274a47c50c6f5730b927e62e4b06d44ab994f52e6f05328e37aa73"
+      },
+      {
+        "path": "frontend/cohort-preview/cohort-preview.js",
+        "kind": "untracked",
+        "bytes": 6548,
+        "sha256": "6807b87914f28d6cda4bfac73a56b6ef2c2112d0d34336faa0c6792bc4345b60"
+      },
+      {
+        "path": "frontend/cohort-preview/index.html",
+        "kind": "untracked",
+        "bytes": 4039,
+        "sha256": "2f4b696db9dda4853fc9f2002bd4185761bba35210b14d796a8888b7df1cbd87"
+      },
+      {
+        "path": "frontend/line-local/index.html",
+        "kind": "untracked",
+        "bytes": 13041,
+        "sha256": "ff4b2ddc318ae32c8ec82fcdfaf1a3ba168ae44cc2bfe1fc37d871a52bcdef6e"
+      },
+      {
+        "path": "frontend/line-local/line-local.js",
+        "kind": "untracked",
+        "bytes": 9716,
+        "sha256": "3c15fdb3fc79fcc65263821a58eeec06c7972c615eba3bffb30df7f0f40c8e49"
+      },
+      {
+        "path": "frontend/line/index.html",
+        "kind": "untracked",
+        "bytes": 4598,
+        "sha256": "c5c329f77090ff300402eec7f991bf3ca9841e548f9ff8ef6812743d1bc47db4"
+      },
+      {
+        "path": "frontend/web/line-portal.js",
+        "kind": "untracked",
+        "bytes": 9494,
+        "sha256": "0b413fc49f2c5956fb15b48691818e28d362109bea8f525367fc6919b3c6b8aa"
+      },
+      {
+        "path": "frontend/web/preview-line.html",
+        "kind": "untracked",
+        "bytes": 2047,
+        "sha256": "ce688ec3cfe3c8f767ef98864bd659a1f00a34f3f6232e068c122399bd26f3cb"
+      },
+      {
+        "path": "frontend/web/preview-line.js",
+        "kind": "untracked",
+        "bytes": 5325,
+        "sha256": "7593192c0775114aa51b4feb4c113d67b7f262dfa6e7e956554dd10f4bbbdaf6"
+      },
+      {
+        "path": "frontend/web/workspace.css",
+        "kind": "untracked",
+        "bytes": 5433,
+        "sha256": "e89f18688d0bb9992db1d90fd44ffc0270fa15b431e64e713d524527e95f0572"
+      },
+      {
+        "path": "frontend/web/workspace.html",
+        "kind": "untracked",
+        "bytes": 7736,
+        "sha256": "088f48e63c09c3c20c4e2ef3650f43bdf6606015792e85b8974a5f42db520b93"
+      },
+      {
+        "path": "frontend/web/workspace.js",
+        "kind": "untracked",
+        "bytes": 19687,
+        "sha256": "37bcf9048c5883229481996a9227626bdda9a4455790d0d470efffc8cdfe3192"
+      },
+      {
+        "path": "requirements-line.txt",
+        "kind": "untracked",
+        "bytes": 44,
+        "sha256": "b9f6a18e38f861aa8703f6dc7aca53dee5fbee8e87c36f7910d88e7069299635"
+      },
+      {
+        "path": "supabase/migrations/20261116091759_research_plans_line.sql",
+        "kind": "untracked",
+        "bytes": 21339,
+        "sha256": "ab4f125574d63bfa3aea636cbf8f0b0606a735cbdd3ef8ac826b75100e7f8981"
+      },
+      {
+        "path": "tests/web_platform/conftest.py",
+        "kind": "untracked",
+        "bytes": 392,
+        "sha256": "ff1682e8e72c4dafda7355600865f1dbe64da95af4b2f4acd373c605f0f4eca3"
+      },
+      {
+        "path": "tests/web_platform/fixtures/research_browser_app.py",
+        "kind": "untracked",
+        "bytes": 1251,
+        "sha256": "3c1e6bce19255a97f37aeb39a459b6d2b3bfe73e52de69f062beded73fd4b150"
+      },
+      {
+        "path": "tests/web_platform/session_refresh.test.cjs",
+        "kind": "untracked",
+        "bytes": 1839,
+        "sha256": "b286395e46793510320f78e88b77062de247d136650c84542cd35a71f72f3690"
+      },
+      {
+        "path": "tests/web_platform/test_auth_bridge.py",
+        "kind": "untracked",
+        "bytes": 2639,
+        "sha256": "8520c2706d8274348bb504c4bba77db0386436014da1504a7a884a5226011046"
+      },
+      {
+        "path": "tests/web_platform/test_line50_daily.py",
+        "kind": "untracked",
+        "bytes": 7991,
+        "sha256": "e0baf7d105c3319cc2849b9dc42c4ba64aa10d45bb34534a0a91697736f6d0e9"
+      },
+      {
+        "path": "tests/web_platform/test_line50_personal.py",
+        "kind": "untracked",
+        "bytes": 9513,
+        "sha256": "353369053fa33fbafbfb87e24f5099afdd52d111c60fcdef040d7fd47d2f0c51"
+      },
+      {
+        "path": "tests/web_platform/test_line_account_preview.py",
+        "kind": "untracked",
+        "bytes": 12623,
+        "sha256": "802e4e68a2ba555cf3835960ee696adb74f0534359d5ebe6c3cc63a48d1f1d5d"
+      },
+      {
+        "path": "tests/web_platform/test_line_auth_browser.py",
+        "kind": "untracked",
+        "bytes": 6231,
+        "sha256": "39ca755c3541f775accf36020a1765948af8ce2ee42de3929b2ed3642e89b12a"
+      },
+      {
+        "path": "tests/web_platform/test_line_cohort.py",
+        "kind": "untracked",
+        "bytes": 11601,
+        "sha256": "76e2a9aeaabe5b62d658b76a5fbbc232ebf2ad71203d25ef6e74692dae2de997"
+      },
+      {
+        "path": "tests/web_platform/test_line_local_test.py",
+        "kind": "untracked",
+        "bytes": 9673,
+        "sha256": "85a9d467d300f7a507be4a96af9b70d06038738e998d81b41033e1e761d7700a"
+      },
+      {
+        "path": "tests/web_platform/test_line_once_test.py",
+        "kind": "untracked",
+        "bytes": 5500,
+        "sha256": "b1f1e2d355a1686bbd647e5ab7fdee8f4cdb3279c0d4a3247c9df70f03e8a90c"
+      },
+      {
+        "path": "tests/web_platform/test_line_portal_design.py",
+        "kind": "untracked",
+        "bytes": 6899,
+        "sha256": "a3b732964919522fccd235d71bdf2ae83cbc21c2819fdfbc2614beea41a2157c"
+      },
+      {
+        "path": "tests/web_platform/test_line_reminders.py",
+        "kind": "untracked",
+        "bytes": 10243,
+        "sha256": "aef9de015499c4333dd6cf39aa9bfc82dac0894a44586423d11a7f18656f0b00"
+      },
+      {
+        "path": "tests/web_platform/test_local_preview.py",
+        "kind": "untracked",
+        "bytes": 10583,
+        "sha256": "395e91493b2382f76c7fe77482e077470b214d83e2f3208708dfbc76a632e533"
+      },
+      {
+        "path": "tests/web_platform/test_subject_start_entry.py",
+        "kind": "untracked",
+        "bytes": 5733,
+        "sha256": "18df264a04fb8cf193ebfeb63578f5ce4369dcf6d938c1df928f8a5c6eb009de"
+      },
+      {
+        "path": "tools/accept_research_preview.py",
+        "kind": "untracked",
+        "bytes": 12864,
+        "sha256": "7a4613d1c0549d677efa9432e861ff64a8549a41a535eff8b8cf791146f53b54"
+      },
+      {
+        "path": "tools/browser_research.py",
+        "kind": "untracked",
+        "bytes": 22318,
+        "sha256": "49b527f84a21bd44b495ff8d06a44c0f1a503ba3067a1e239229598d819da7c7"
+      },
+      {
+        "path": "tools/configure_line_local.py",
+        "kind": "untracked",
+        "bytes": 1502,
+        "sha256": "78f5ad7fca3d83ac6302c7825bcfa982d1517ad9b044896c8343cc7f3a9a2b7a"
+      },
+      {
+        "path": "tools/line50_daily.py",
+        "kind": "untracked",
+        "bytes": 9817,
+        "sha256": "ec236cba0cc2df24c668d390406722e6935e297f4afb5df49bb404b279f8ac6f"
+      },
+      {
+        "path": "tools/line50_personal.py",
+        "kind": "untracked",
+        "bytes": 6693,
+        "sha256": "ab27e551c08f7fc671953903832b7355c38dd5db9ad7b64209a6df0792f10338"
+      },
+      {
+        "path": "tools/line_local_test.py",
+        "kind": "untracked",
+        "bytes": 23519,
+        "sha256": "594cf4d50f72270ed784a12226ef318e6f3524e99739353c0ce1c974b8996bea"
+      },
+      {
+        "path": "tools/line_once_test.py",
+        "kind": "untracked",
+        "bytes": 10469,
+        "sha256": "e7b4d157be9868b2067d51ec97cd629cd1c8c1917cad67ad06f98464ceccada3"
+      },
+      {
+        "path": "tools/line_reminders.py",
+        "kind": "untracked",
+        "bytes": 772,
+        "sha256": "3043e0aacc468ecba384d7bf8c9d90b2a0055a9cfb88a8c0aa3e81bc3d761390"
+      },
+      {
+        "path": "tools/preview_line.py",
+        "kind": "untracked",
+        "bytes": 7489,
+        "sha256": "55bc0c49bbc066e895d5e83c4ab08954ae57b65704308ce0342b527ee5d7db0a"
+      },
+      {
+        "path": "tools/preview_line_accounts.py",
+        "kind": "untracked",
+        "bytes": 14637,
+        "sha256": "ded9cbdd7c525ee2d761ac38f58ac58956fae8d3ee1cc0d74832da1924743d8d"
+      },
+      {
+        "path": "tools/preview_research.py",
+        "kind": "untracked",
+        "bytes": 22006,
+        "sha256": "52b784436daadfce57e3311c92bf23d87d2d7d4c3a6723ad3393a2d8356fbe13"
+      }
+    ]
+  },
+  "NSYSU_line_acceptance": {
+    "path": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance",
+    "branch": "codex/line-diary-acceptance-20261117",
+    "head": "35e6802d0acb173bdabf3821a5778ba2269088bf",
+    "files": [
+      {
+        "path": "README.md",
+        "kind": "tracked change",
+        "bytes": 7381,
+        "sha256": "07ceb9aed0b448ba2502044c414cdd23701dc17e7aae61d9bcc49a51d7e3007e"
+      },
+      {
+        "path": "backend/nsysu/acceptance_adapter.py",
+        "kind": "tracked change",
+        "bytes": 15918,
+        "sha256": "2dad0de2e5f1819d3116cb276dd25d3fae1de367df7fbbbc3d225fffb85539b0"
+      },
+      {
+        "path": "backend/nsysu/apple_theme.py",
+        "kind": "tracked change",
+        "bytes": 457,
+        "sha256": "f92516d79068fda51722fb45a324fccdcea560cfe03a32b6ef493f7266542ac4"
+      },
+      {
+        "path": "backend/nsysu/cloud.py",
+        "kind": "tracked change",
+        "bytes": 8071,
+        "sha256": "978f8054ff7603581b9f05d16657f3e564f72d5196773e6402a241e80a32269f"
+      },
+      {
+        "path": "backend/nsysu/cloud_line_page.py",
+        "kind": "tracked change",
+        "bytes": 5913,
+        "sha256": "3eb0d963252fa04d98c3d61ad9cbdd210fbfca10ae103582ab018e5e08bb333a"
+      },
+      {
+        "path": "backend/nsysu/dashboard_flow.py",
+        "kind": "tracked change",
+        "bytes": 30704,
+        "sha256": "bd61ee3e06086086fa5062ed8b0882a4b774d3455c62eb46d15e33908c8b04cc"
+      },
+      {
+        "path": "backend/nsysu/dashboard_summary.py",
+        "kind": "tracked change",
+        "bytes": 14818,
+        "sha256": "775fd5e561f8a945a3b1b39b8264a4b6e9327946a08d1d814f904728ece1430c"
+      },
+      {
+        "path": "backend/nsysu/reminder_routes.py",
+        "kind": "tracked change",
+        "bytes": 4646,
+        "sha256": "a90406c9554bcc5356efd7bbc1022db0393c53e2257f38b3a7503747bf47f749"
+      },
+      {
+        "path": "backend/nsysu/reminders.py",
+        "kind": "tracked change",
+        "bytes": 32100,
+        "sha256": "dd2cb0150cb0c2b7a38ce7f7789e0b25a89ac915aa7b27da60bcf4ed682b4420"
+      },
+      {
+        "path": "backend/nsysu/server.py",
+        "kind": "tracked change",
+        "bytes": 12495,
+        "sha256": "d87d5a13db3a844761758ff3c0bcb26f6cef9d84afaa5f04d6627951f90ad28f"
+      },
+      {
+        "path": "frontend/line/index.html",
+        "kind": "tracked change",
+        "bytes": 1694,
+        "sha256": "ec10ba1fb09a22d3f33f7c5bc797d73f72f30b531645e53858679fd266026311"
+      },
+      {
+        "path": "frontend/source/睡眠日誌表單.html",
+        "kind": "tracked change",
+        "bytes": 26874,
+        "sha256": "650509a5f867f04810b3c0c19713611f4119aa620b33225e3b7f20e16bee997c"
+      },
+      {
+        "path": "frontend/web/cloud-transport.js",
+        "kind": "tracked change",
+        "bytes": 4994,
+        "sha256": "8e63c68c67c594531d82dcf6f562adf3e9d81c4c2df9ec79c981fe7f0313fadf"
+      },
+      {
+        "path": "frontend/web/diary.js",
+        "kind": "tracked change",
+        "bytes": 29500,
+        "sha256": "7323f9a4efce22e21bc8f34a6353e71342ae9f764dc35b3d4d288484807f4efd"
+      },
+      {
+        "path": "frontend/web/history.js",
+        "kind": "tracked change",
+        "bytes": 3251,
+        "sha256": "47b8d7d74f9cf69584b86b725173987a6b1aaf53b3a6aaecdac549c0e730d8a4"
+      },
+      {
+        "path": "frontend/web/invitations.js",
+        "kind": "tracked change",
+        "bytes": 3368,
+        "sha256": "e1d902811ea881165441927e5daea3b6f777be4095d66277b494811760f0ee6a"
+      },
+      {
+        "path": "frontend/web/participants.js",
+        "kind": "tracked change",
+        "bytes": 11672,
+        "sha256": "a2248c6af04c4d736b41b82edc33843967814a67a6940ffd5205ed783538277e"
+      },
+      {
+        "path": "frontend/web/responsive-dashboard.css",
+        "kind": "tracked change",
+        "bytes": 4315,
+        "sha256": "bf8d1d8f7cb0943e8f17be3eb9b998956e7f302aff55c58c64f68201ff2d789b"
+      },
+      {
+        "path": "frontend/web/responsive.css",
+        "kind": "tracked change",
+        "bytes": 6719,
+        "sha256": "18e54eed870d36a2343756d11d1a51670e6f58457ae9a5e3d07ae4025f774c66"
+      },
+      {
+        "path": "frontend/web/workspace.js",
+        "kind": "tracked change",
+        "bytes": 1261,
+        "sha256": "0c2b04a7840450423d9ee5fd9a9689824dd419e1322110f16d5b11e7243e725f"
+      },
+      {
+        "path": "package-lock.json",
+        "kind": "tracked change",
+        "bytes": 76388,
+        "sha256": "01b02e4b2e59c7dc34fbbbb444f2b78c64ec87db7fbdbc3103033d0c3a74dda2"
+      },
+      {
+        "path": "package.json",
+        "kind": "tracked change",
+        "bytes": 728,
+        "sha256": "fae9981fdbcd8a12bd6ae2a6d5a2332c70218c51aa505440236430b5f1312f6d"
+      },
+      {
+        "path": "supabase/functions/nsysu-line/gateway.mjs",
+        "kind": "tracked change",
+        "bytes": 9601,
+        "sha256": "ff38dd7d41bc6c35d57745f5facc2f7c7c4419df8889ee1550fa089ace2728ed"
+      },
+      {
+        "path": "supabase/functions/nsysu-line/index.ts",
+        "kind": "tracked change",
+        "bytes": 1468,
+        "sha256": "0d048da838c0acbdc373cae0c222e7ce0f0c794ed7597f60f2f866f1c8358951"
+      },
+      {
+        "path": "supabase/functions/nsysu-line/store.mjs",
+        "kind": "tracked change",
+        "bytes": 24923,
+        "sha256": "3371b5eee23f95ea16b990d7255cd078e007f9965a22fd6deb4aea10ea4c7b04"
+      },
+      {
+        "path": "tests/web_platform/auth_return.test.cjs",
+        "kind": "tracked change",
+        "bytes": 3744,
+        "sha256": "e672d370912b05ef42125dda484fd56f1af7a61900475ff09b530968b8742e96"
+      },
+      {
+        "path": "tests/web_platform/cloud_line.test.cjs",
+        "kind": "tracked change",
+        "bytes": 38971,
+        "sha256": "3a3e4c1668539d5b11a1ef323cb74003bc26360cbe8907e021995f2d77484c1a"
+      },
+      {
+        "path": "tests/web_platform/cloud_transport.test.cjs",
+        "kind": "tracked change",
+        "bytes": 4864,
+        "sha256": "c7c1ae18751e73573e8f7deefcb3b3ff7d15f63ddc004261b2fa22cf2bf75e94"
+      },
+      {
+        "path": "tests/web_platform/session_continuity.test.cjs",
+        "kind": "tracked change",
+        "bytes": 2135,
+        "sha256": "9dd3e2d8a9f070c063894ea606d84a8f73b648227eefeddd1c71d0d39293bd2d"
+      },
+      {
+        "path": "tests/web_platform/test_api_and_ui.py",
+        "kind": "tracked change",
+        "bytes": 12263,
+        "sha256": "273b0e0177e6bdf67e48d4c35e0f1fa6d0854c058101806573e14b5177d1268b"
+      },
+      {
+        "path": "tests/web_platform/test_binding_management.py",
+        "kind": "tracked change",
+        "bytes": 8857,
+        "sha256": "9f54fa7449a5d4b14bfea04e219adbeeebec7858ce9b3969a653ea84615f3708"
+      },
+      {
+        "path": "tests/web_platform/test_cloud.py",
+        "kind": "tracked change",
+        "bytes": 5572,
+        "sha256": "b9b72278c12747f40fd51fa3a2e31d099cbe470be9e19fe485f0f3cf52589af2"
+      },
+      {
+        "path": "tests/web_platform/test_cloud_line_page.py",
+        "kind": "tracked change",
+        "bytes": 6256,
+        "sha256": "67386db27a697d6cf44a8b098a749f44c2aa60afa784d589eac2a9eca8975d11"
+      },
+      {
+        "path": "tests/web_platform/test_dashboard_summary.py",
+        "kind": "tracked change",
+        "bytes": 4483,
+        "sha256": "fcdbdbdc9b44c371b9b06e6ff688fc5f52b23daa81e82f95ecfee96f1681f44d"
+      },
+      {
+        "path": "tests/web_platform/test_immediate_line.py",
+        "kind": "tracked change",
+        "bytes": 5628,
+        "sha256": "9d49cc44c27f303d86623bc22e745702ee8ca84ffb5abdf0b1649aa686f81fb0"
+      },
+      {
+        "path": "tests/web_platform/test_live_demo.py",
+        "kind": "tracked change",
+        "bytes": 9329,
+        "sha256": "e39093f55df52888b0286d19dd74693a016254eb1e82ebf0383a184913d88ec8"
+      },
+      {
+        "path": "tests/web_platform/test_platform_all_data.py",
+        "kind": "tracked change",
+        "bytes": 11712,
+        "sha256": "1fa6b90ceaf65be603734d28858ce58e877dd38d067716ab919dcfea1738ee3d"
+      },
+      {
+        "path": "tests/web_platform/test_reminder_flow.py",
+        "kind": "tracked change",
+        "bytes": 17253,
+        "sha256": "678ee7d34c99c39d4e28daf6db25ed6ba6feb0de5b7108f9b809119a3337aaab"
+      },
+      {
+        "path": "tests/web_platform/test_sleep_presentation.py",
+        "kind": "tracked change",
+        "bytes": 3934,
+        "sha256": "8c036eb444d3c9ca5745675a509ab4e326a7db2747ee7973b0f1b0eb2e8c588f"
+      },
+      {
+        "path": "tools/pg_integration.mjs",
+        "kind": "tracked change",
+        "bytes": 37635,
+        "sha256": "b618754bd32717f4d333d16758d339a7f73c7b6c9628de17e87228ed989590e5"
+      },
+      {
+        "path": ".agents/skills/nsysu-web-design-flow/SKILL.md",
+        "kind": "untracked",
+        "bytes": 7679,
+        "sha256": "e2cb9479b258ce6e0178ea815f56a32033812b8c3432468bc6333284e003fb0d"
+      },
+      {
+        "path": ".agents/skills/nsysu-web-design-flow/references/upstream-sources.json",
+        "kind": "untracked",
+        "bytes": 8029,
+        "sha256": "77fe17155c68b8cf260a897402f8ed39d4f88838b4f85a087090a284aa5f31fa"
+      },
+      {
+        "path": ".hallmark/.gitignore",
+        "kind": "untracked",
+        "bytes": 51,
+        "sha256": "5a324f18e7f30bc84b6a6a182aab706755509102fa89af4345efa210bb97143d"
+      },
+      {
+        "path": "AGENTS.md",
+        "kind": "untracked",
+        "bytes": 2723,
+        "sha256": "bb7b8594f6a94a6556966f4793fb3e773fd68d56ae1e9ba91983a490ec0f6e0f"
+      },
+      {
+        "path": "backend/nsysu/line_management.py",
+        "kind": "untracked",
+        "bytes": 5755,
+        "sha256": "1cfd87ce44f3a5f619d755b4462a3f887cb082dfe6e9646a6cc592a234a0a79c"
+      },
+      {
+        "path": "backend/nsysu/line_messages.py",
+        "kind": "untracked",
+        "bytes": 489,
+        "sha256": "b44b2b86a4ac90ee9cb3aefb958414ebed04c43906d41148f073d86968ae06c9"
+      },
+      {
+        "path": "backend/nsysu/request_feedback.py",
+        "kind": "untracked",
+        "bytes": 1828,
+        "sha256": "e833dbc57f550e09afff1c3b7a86617be7e5ecd704f1bc808c247d8cdf038105"
+      },
+      {
+        "path": "backend/nsysu/research_navigation.py",
+        "kind": "untracked",
+        "bytes": 1085,
+        "sha256": "34ce48612b66849595fd77801ce31009540b99218109ef5852221e25b043bff6"
+      },
+      {
+        "path": "docs/DESIGN.md",
+        "kind": "untracked",
+        "bytes": 13897,
+        "sha256": "b11014462f7efd484f737931f4575503f8df900db79eebdac82dcacc32b2a3b1"
+      },
+      {
+        "path": "docs/LINE_ADMIN_MANAGEMENT.md",
+        "kind": "untracked",
+        "bytes": 5330,
+        "sha256": "787a7474c411227542b6c693755a152617f6de488d83cb8cef9d1234c3b759c0"
+      },
+      {
+        "path": "docs/LINE_MESSAGE_COPY.md",
+        "kind": "untracked",
+        "bytes": 4866,
+        "sha256": "eec69dd59e0a1fb635b9421719dc1d77371df5523294815825937022ce2ffbbc"
+      },
+      {
+        "path": "docs/REAL_DEVICE_ACCEPTANCE.md",
+        "kind": "untracked",
+        "bytes": 3638,
+        "sha256": "4972ddc27ce039ab5ceaf6447dabfe944cb0b9f0514f48291bdd2383f36147ce"
+      },
+      {
+        "path": "docs/REQUEST_FEEDBACK_AND_LINE_HANDOFF.md",
+        "kind": "untracked",
+        "bytes": 5166,
+        "sha256": "1dad2620d6116decc43875e34a41f237b491448d75cdb6a449baa502c03c5766"
+      },
+      {
+        "path": "docs/RESEARCH_UX_LOCAL_ACCEPTANCE.md",
+        "kind": "untracked",
+        "bytes": 13968,
+        "sha256": "af1773d80f1205fe5b5f6fd3edb99cde7b4ea8fadc911ebd67987351ec88fc6d"
+      },
+      {
+        "path": "docs/RESPONSIVE_DESIGN.md",
+        "kind": "untracked",
+        "bytes": 3727,
+        "sha256": "ac239f78e539188d45b494204a817e940b2561d48af021a482983c281eb6e15b"
+      },
+      {
+        "path": "docs/SITE_WIDE_REQUEST_FEEDBACK.md",
+        "kind": "untracked",
+        "bytes": 4284,
+        "sha256": "e739ad577e45b3ade7517898c081dce835faa01bbca4f25f5dccf1ccdfd4fa82"
+      },
+      {
+        "path": "docs/SKILL_TRACKING.md",
+        "kind": "untracked",
+        "bytes": 6380,
+        "sha256": "f566c73b5f3291841282fc7102ebc352af45543d71dbe1fd6e50887365cd5417"
+      },
+      {
+        "path": "docs/USER_FLOW.md",
+        "kind": "untracked",
+        "bytes": 1704,
+        "sha256": "47511e6f50990f39b91dade40ca925d4d7eefc41c22a04ac4bfdc951f1c69f7a"
+      },
+      {
+        "path": "docs/WEB_ACCEPTANCE.md",
+        "kind": "untracked",
+        "bytes": 6331,
+        "sha256": "3ab78bd45925cc89cac36f0f94ec3c3a1e4dd2e4ba78765902fd454eb5e6774f"
+      },
+      {
+        "path": "docs/WEB_DESIGN_DELIVERY.md",
+        "kind": "untracked",
+        "bytes": 9620,
+        "sha256": "f81261093f5380a402d11e4dc47b32846e60fe61cd1061830bddf93cadf62457"
+      },
+      {
+        "path": "docs/WEB_DESIGN_SCREENSHOTS.md",
+        "kind": "untracked",
+        "bytes": 1958,
+        "sha256": "7824e210aefd4f45d83a52e9d55210dc1c9c13b7fe65391e1a298da3b4ad9403"
+      },
+      {
+        "path": "docs/WEB_DESIGN_TOOLS.md",
+        "kind": "untracked",
+        "bytes": 9490,
+        "sha256": "d512c26dbc543cff3ec3ef551ed460bd5b245a52be3840282534b8ead2322422"
+      },
+      {
+        "path": "docs/designs/nsysu-web-design-flow.md",
+        "kind": "untracked",
+        "bytes": 1905,
+        "sha256": "a9fd37a550e366fa68e2015471fab935366fcfc9ae66840de40308c8c9fe21a1"
+      },
+      {
+        "path": "frontend/streamlit_shell/index.html",
+        "kind": "untracked",
+        "bytes": 1974,
+        "sha256": "e76d995cd7da9fcf861b7292f8a9b3c7395516a667c475e0c00dcbcf8671ba0b"
+      },
+      {
+        "path": "frontend/web/academic-dashboard.css",
+        "kind": "untracked",
+        "bytes": 3560,
+        "sha256": "2c4d8031685b43652a38cca8338d77ea914f4a4e8a72d9e1f502f598377d42f4"
+      },
+      {
+        "path": "frontend/web/academic-research.css",
+        "kind": "untracked",
+        "bytes": 18265,
+        "sha256": "4c9469cc920adc51e97085882f37b3732cbf30c9ca761e4f233c49d388a5c7ff"
+      },
+      {
+        "path": "frontend/web/embed-layout.js",
+        "kind": "untracked",
+        "bytes": 827,
+        "sha256": "14e79b6ad835694e83547cb5243f4a18a8b6b201c922389cf5e829d4b8ca72b4"
+      },
+      {
+        "path": "frontend/web/page-feedback.js",
+        "kind": "untracked",
+        "bytes": 5271,
+        "sha256": "1913899410227dba4c4fb76ebef999096d7affd9b950b5a14b61c2994d497ba4"
+      },
+      {
+        "path": "frontend/web/request-status.js",
+        "kind": "untracked",
+        "bytes": 2265,
+        "sha256": "26a2fae341eae17f4febe602a69c7c39b0745a7ccf9f1a3febd53901a5c5b82d"
+      },
+      {
+        "path": "frontend/web/research-entry.css",
+        "kind": "untracked",
+        "bytes": 1496,
+        "sha256": "1d21af782f4f5960bbdc5098d8619de58450e9eb4b87daef325243722512dd44"
+      },
+      {
+        "path": "supabase/functions/nsysu-line/messages.json",
+        "kind": "untracked",
+        "bytes": 3525,
+        "sha256": "7df2b6ef09503e5eef8aeea743488475a9bd6bf26d4e005d495dd2c5b8954a7d"
+      },
+      {
+        "path": "supabase/functions/nsysu-line/messages.mjs",
+        "kind": "untracked",
+        "bytes": 732,
+        "sha256": "4d249ea97e38772218717716abd2d624906ae5b3638fd9ac7a836f7d33515329"
+      },
+      {
+        "path": "supabase/migrations/20261118181231_research_directory_requires_staff.sql",
+        "kind": "untracked",
+        "bytes": 792,
+        "sha256": "697e4e5cc8a9b5f1195f8e25ee9777a61fa62d7b5af489a0a2cbc574ccba1ee9"
+      },
+      {
+        "path": "supabase/migrations/20261120075341_line_staff_management.sql",
+        "kind": "untracked",
+        "bytes": 1206,
+        "sha256": "5545e80ed0aa02226dc184f9e0908534d1a3e23209de682aa5b179eb9214b62c"
+      },
+      {
+        "path": "tests/web_platform/line_admin.test.cjs",
+        "kind": "untracked",
+        "bytes": 10294,
+        "sha256": "eb3b7153ed27a577383fdfeda0d31b20a9eb68d4b910573dd9a381d6ecb47c61"
+      },
+      {
+        "path": "tests/web_platform/page_feedback.test.cjs",
+        "kind": "untracked",
+        "bytes": 5004,
+        "sha256": "3c1d8166b16a54161af37b98c197057aa438175586e9d6087ed7b8273c1481b9"
+      },
+      {
+        "path": "tests/web_platform/request_status.test.cjs",
+        "kind": "untracked",
+        "bytes": 3584,
+        "sha256": "6d612fc7638054650273c1ddf8760f4a99797fdff73cc25d8536b4894f3533c6"
+      },
+      {
+        "path": "tests/web_platform/test_academic_states.py",
+        "kind": "untracked",
+        "bytes": 1302,
+        "sha256": "7b3dcf46da564af4e9f501fee6f56f1f16bdb11aae842839f53744d31572251c"
+      },
+      {
+        "path": "tests/web_platform/test_line_management.py",
+        "kind": "untracked",
+        "bytes": 2684,
+        "sha256": "bcb0f9be766c121badf99381b46a14c058e1cc52614a2c3071c024cecc7f439b"
+      },
+      {
+        "path": "tests/web_platform/test_request_feedback.py",
+        "kind": "untracked",
+        "bytes": 1197,
+        "sha256": "73fddbf2c94bb510b095b035b74c372d34fb9b6603c45faa8b4a7e370ac2b3c5"
+      },
+      {
+        "path": "tests/web_platform/test_research_navigation.py",
+        "kind": "untracked",
+        "bytes": 6635,
+        "sha256": "09d8600c547d0c6e644458ac2cf09df39d35f130644428ac1ce0cab7e7c534de"
+      },
+      {
+        "path": "tests/web_platform/test_skill_audit.py",
+        "kind": "untracked",
+        "bytes": 5651,
+        "sha256": "b60484a5a6e5a780707fa40936078dc8eaf4a0fa0dc89fcbb8ce27802fab06e3"
+      },
+      {
+        "path": "tools/line_management_preview.py",
+        "kind": "untracked",
+        "bytes": 3139,
+        "sha256": "347c9ca6146dbd3804336b79c34990efd0d8f7a8a4b072e0ad1f430679d6fdfb"
+      },
+      {
+        "path": "tools/preview_line_handoff.py",
+        "kind": "untracked",
+        "bytes": 2897,
+        "sha256": "449582d0680dda97eb3c7e2cbbb55011ebbfa31049ab564fef8c2559efe9fc24"
+      },
+      {
+        "path": "tools/preview_research_ux.py",
+        "kind": "untracked",
+        "bytes": 5278,
+        "sha256": "58122f8c62acc557a97bd73fa370e37c676fbbf2ecd37b8778d14f1e42c3060c"
+      },
+      {
+        "path": "tools/research_ux_streamlit.py",
+        "kind": "untracked",
+        "bytes": 2006,
+        "sha256": "ede4a1ac06b657deb0820147332b4e381beb0b98877f07eea5d8eadc2e25ba76"
+      },
+      {
+        "path": "tools/skill_audit.py",
+        "kind": "untracked",
+        "bytes": 10773,
+        "sha256": "0c1063a9c1e0cb081af2ce21ab3cb3a096e2ade5a14b0d5b3c19a3445ee31c12"
+      },
+      {
+        "path": "tools/web_design_acceptance.py",
+        "kind": "untracked",
+        "bytes": 13653,
+        "sha256": "60b6829fa0c97573f5540eab40208db7e7ec27d4eee0bcc5ca2bc04b136c74c3"
+      },
+      {
+        "path": "tools/web_design_scenarios.py",
+        "kind": "untracked",
+        "bytes": 6869,
+        "sha256": "73602a2aadd165c92daf9b37a54da660940f308b2a9435c062fbbd061486fe54"
+      }
+    ]
+  },
+  "NSYSU_line_copy_publish": {
+    "path": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_copy_publish",
+    "branch": "codex/request-feedback-line-handoff-20261119",
+    "head": "faa25f5fc10107184ddf6b9bff6107090a948935",
+    "files": []
+  }
+}

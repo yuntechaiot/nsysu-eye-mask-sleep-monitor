@@ -38,6 +38,9 @@ def diary_url(member=None, history=False):
 
 
 def clear_workspace():
+    for key in list(st.session_state):
+        if isinstance(key, str) and key.startswith('line_admin_'):
+            st.session_state.pop(key, None)
     for key in ("dashboard_data", "flow_platform_members", "platform_connection_error", "dashboard_tabs", "measurement_category"):
         st.session_state.pop(key, None)
 
@@ -99,11 +102,11 @@ def connected(mode):
 
 def login_panel(mode):
     st.subheader("管理者登入")
-    st.write("使用 DocterCloud 研究管理者帳號登入，即可產生日誌 QR Code、查看日誌與手錶研究資料。")
-    with st.form("research_login"):
+    st.write("請使用 DocterCloud 研究管理者帳號。登入後直接查看睡眠日誌與穿戴量測資料。")
+    with st.form("research_login", clear_on_submit=True):
         account = st.text_input("管理者帳號")
         password = st.text_input("管理者密碼", type="password")
-        submitted = st.form_submit_button("登入管理工作區", type="primary")
+        submitted = st.form_submit_button("登入並查看研究資料", type="primary")
     if submitted:
         if not account.strip() or not password:
             st.error("請填寫帳號與密碼。")
@@ -116,8 +119,10 @@ def login_panel(mode):
                 research_store()
             clear_workspace()
             st.rerun()
+        except StoreError as error:
+            st.error({401: '管理者帳號或密碼不正確，請重新輸入。', 403: '此帳號尚未取得研究管理權限，請聯絡研究團隊。', 429: '登入嘗試較多，請稍後再試。'}.get(error.status, 'DocterCloud 登入服務暫時無法連線，請稍後再試。'))
         except Exception:
-            st.error("登入未成功，請確認帳密、管理權限與連線。")
+            st.error('登入服務暫時無法使用，請稍後再試。')
     st.caption("管理者帳號就是 DocterCloud 研究管理者帳號，不需要另外連接或重複輸入密碼。")
 
 
@@ -321,6 +326,12 @@ def data_manager(data, store):
 def main(configure_page=True):
     if configure_page:
         st.set_page_config(page_title="睡眠與生理研究", page_icon="🌙", layout="wide")
+    from .request_feedback import page_request_feedback
+    with page_request_feedback():
+        _render()
+
+
+def _render():
     st.markdown("""<style>
     .stApp{background:#f5f7fb}h1,h2,h3{color:#213e53}
     .block-container{max-width:1520px;padding-top:1.6rem}
@@ -340,19 +351,32 @@ def main(configure_page=True):
     </style>""", unsafe_allow_html=True)
     from .apple_theme import apply as apply_apple_theme
     apply_apple_theme()
-    from .auth_bridge import home_link, synchronize
-    if not synchronize(diary_url()):
-        return
+    # Native Streamlit session is the management authority; no browser token storage.
+    if st.session_state.get('_research_isolated'):
+        st.caption('隔離驗收：合成研究資料；DocterCloud 與 LINE 外部請求停用。')
     st.title("睡眠與生理研究")
     st.caption("受試者健康總覽 · 生理量測 · 睡眠分析")
-    st.sidebar.title("研究工作區")
-    with st.sidebar:
-        home_link(diary_url())
-    mode = st.sidebar.radio("我要查看", [RESEARCH, PLATFORM], index=0, key="flow_mode")
-    workspace = st.sidebar.radio("功能", ["查看資料", "資料管理"], key="workspace_page")
     if not connected(RESEARCH):
+        if st.button('返回研究首頁', key='login_home'):
+            st.query_params.clear()
+            st.rerun()
         login_panel(RESEARCH)
         return
+    st.sidebar.header("研究工作區")
+    with st.sidebar:
+        if st.button('返回研究首頁', key='research_home'):
+            st.query_params.clear()
+            st.rerun()
+    line_management = st.query_params.get('view') == 'line-members'
+    mode = RESEARCH if line_management else st.sidebar.radio("我要查看", [RESEARCH, PLATFORM], index=0, key="flow_mode")
+    workspace = 'LINE 綁定管理' if line_management else st.sidebar.radio("功能", ["查看資料", "資料管理"], key="workspace_page")
+    with st.sidebar:
+        for label, view in [('查看研究資料', 'dashboard'), ('LINE 綁定管理', 'line-members'), ('日誌管理', 'history'), ('受試者管理', 'members'), ('受試者日誌連結／QR Code', 'qr')]:
+            if view == 'dashboard' and not line_management:
+                continue
+            if st.button(label, key='nav_' + view):
+                st.query_params['view'] = view
+                st.rerun()
     st.sidebar.success("管理者已登入")
     if st.sidebar.button("登出管理者帳號"):
         st.session_state["_auth_clear"] = True
@@ -366,6 +390,10 @@ def main(configure_page=True):
         st.rerun()
     try:
         store = research_store()
+        if line_management:
+            from .line_management import render
+            render(store)
+            return
         if mode == PLATFORM and not connected(PLATFORM):
             st.error(st.session_state.get('platform_connection_error') or '手錶資料暫時無法讀取，請稍後重新整理。')
             return
@@ -379,46 +407,67 @@ def main(configure_page=True):
         st.info("目前帳號尚未取得受試者資料。請聯絡研究團隊確認授權。")
         return
     choices = {member_key(row): row for row in participants}
+    # Distinguish browser Back/direct-link context from a widget's own rerun.
+    query_context = {key: st.query_params.get(key) for key in ('member', 'period', 'start', 'end')}
+    previous_query = st.session_state.get('_research_last_query')
+    if previous_query is not None and query_context != previous_query:
+        if query_context['member'] in choices:
+            st.session_state['subject_' + mode] = query_context['member']
+        if query_context['period'] in ('近 7 天', '近 30 天', '自訂'):
+            st.session_state['research_period'] = query_context['period']
+        for key in ('start', 'end'):
+            try:
+                st.session_state['research_' + key] = date.fromisoformat(query_context[key] or '')
+            except (ValueError, TypeError):
+                pass
     st.markdown("##### 選擇受試者與查詢日期")
     cols = st.columns([1.3, 1])
     selected_key = "subject_" + mode
-    incoming = st.query_params.get('member')
+    retained = st.session_state.get('_research_context', {})
+    incoming = st.query_params.get('member', retained.get('member'))
     if selected_key not in st.session_state and incoming in choices:
         st.session_state[selected_key] = incoming
     member = cols[0].selectbox("選擇受試者", list(choices), index=0 if len(choices) == 1 else None, format_func=lambda key: member_label(choices[key]), placeholder="輸入或選擇受試者編號", key="subject_" + mode)
-    retained = st.session_state.get('_research_context', {})
     if member:
         st.query_params['member'] = member
     periods = ["近 7 天", "近 30 天", "自訂"]
-    period = cols[1].radio("日期範圍", periods, index=periods.index(retained.get('period', '近 7 天')), horizontal=True)
+    incoming_period = st.query_params.get('period', retained.get('period', '近 7 天'))
+    period = cols[1].radio("日期範圍", periods, index=periods.index(incoming_period) if incoming_period in periods else 0, horizontal=True, key='research_period')
     today = datetime.now(TZ).date()
     if period == "自訂":
         cols = st.columns(2)
-        start = cols[0].date_input("開始日期", today - timedelta(days=6))
-        end = cols[1].date_input("結束日期", today)
+        def context_date(key, fallback):
+            try:
+                return date.fromisoformat(st.query_params.get(key, retained.get(key, str(fallback))))
+            except ValueError:
+                return fallback
+        start = cols[0].date_input("開始日期", context_date('start', today - timedelta(days=6)), key='research_start')
+        end = cols[1].date_input("結束日期", context_date('end', today), key='research_end')
     else:
         end, start = today, today - timedelta(days=6 if period == "近 7 天" else 29)
         st.caption(f"{start} 至 {end} · 台灣時間")
     st.session_state['_research_context'] = {'member': member, 'period': period, 'start': str(start), 'end': str(end)}
+    st.query_params.update({'period': period, 'start': str(start), 'end': str(end)})
+    st.session_state['_research_last_query'] = {key: st.query_params.get(key) for key in ('member', 'period', 'start', 'end')}
     if end < start:
         st.error("結束日期不能早於開始日期。")
         return
-    requested = st.button("開啟資料管理" if workspace == "資料管理" else "查看資料", type="primary", disabled=member is None)
+    requested = st.button("重新載入資料", disabled=member is None)
     data = st.session_state.get("dashboard_data")
     context = (mode, member, str(start), str(end))
     matched = data and (data["mode"], data["member"], data["start"], data["end"]) == context and (workspace == "資料管理" or data.get("analysis_loaded", True))
-    if requested:
+    if member and (requested or not matched):
         try:
             with st.spinner("正在載入資料…"):
                 data = ({"mode": mode, "member": member, "label": member_label(choices[member]), "start": str(start), "end": str(end), "loaded_at": datetime.now(TZ).isoformat(), "analysis_loaded": False} if workspace == "資料管理" else load_records(mode, choices[member], start, end, store))
             st.session_state.dashboard_data = data
             st.session_state.dashboard_tabs = '健康總覽'
             matched = True
-        except Exception as error:
-            st.error(f"這次資料尚未載入：{error}")
+        except Exception:
+            st.error("這次資料尚未載入，請確認資料來源與連線，再按「重新載入資料」。")
             return
     if not matched or data is None:
-        st.info("選好受試者與日期後，按「查看資料」。" if data is None else "選項已變更，按「查看資料」更新結果。")
+        st.info("請選擇受試者；選擇或變更日期後會自動載入資料。")
         return
     st.markdown('#### ' + data["label"])
     st.caption(f"目前顯示：{data['start']} 至 {data['end']} · {mode} · 更新於 {datetime.fromisoformat(data['loaded_at']).astimezone(TZ).strftime('%H:%M')}")

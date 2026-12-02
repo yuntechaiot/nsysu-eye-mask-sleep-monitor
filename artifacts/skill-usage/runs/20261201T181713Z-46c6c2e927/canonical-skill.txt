@@ -1,0 +1,7 @@
+Agent runner capture of actual subprocess output; not a platform-native transcript.
+Command: python C:/Users/User/.codex/skills/.system/skill-creator/scripts/quick_validate.py .agents/skills/nsysu-web-design-flow
+Exit code: 1
+Traceback (most recent call last):
+  File "C:\Users\User\.codex\skills\.system\skill-creator\scripts\quick_validate.py", line 10, in <module>
+    import yaml
+ModuleNotFoundError: No module named 'yaml'

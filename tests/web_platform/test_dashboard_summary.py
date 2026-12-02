@@ -63,7 +63,7 @@ def test_overview_card_opens_matching_category_and_switches_to_readable_table(mo
     app = AppTest.from_file(str(dashboard), default_timeout=30)
     app.session_state['supabase_session'] = {'access_token': 'SYNTHETIC', 'expires_at': datetime(2030, 1, 1, tzinfo=TZ).timestamp()}
     app.run()
-    next(b for b in app.button if b.label == '查看資料').click().run()
+    next(b for b in app.button if b.label == '重新載入資料').click().run()
     assert not app.exception and app.session_state['dashboard_tabs'] == '健康總覽'
     assert any(m.label == '血壓（收縮壓／舒張壓）' and m.value == '120 / 80 mmHg' for m in app.metric)
     next(b for b in app.button if b.label == '查看血壓').click().run()

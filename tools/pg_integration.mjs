@@ -408,5 +408,19 @@ await check('private LINE migration rollback preserves diary data',async()=>{
  assert.ok((await db.query('select count(*)::int n from public.sleep_logs')).rows[0].n>0);
 });
 
+await db.exec('reset role');
+await db.exec(await fs.readFile(new URL('../supabase/migrations/20261118181231_research_directory_requires_staff.sql',import.meta.url),'utf8'));
+await check('anonymous directory is denied; current staff sees only RLS-authorized codes',async()=>{
+ await role('anon');await assert.rejects(db.query('select member_id from public.participant_invites'));
+ await role('authenticated',outsider);assert.equal((await db.query('select member_id from public.participant_invites')).rows.length,0);
+ await role('authenticated',a);
+ const codes=(await db.query('select member_id from public.participant_invites')).rows;
+ assert.ok(codes.some(row=>row.member_id==='ycc00000001'));
+});
+await check('staff-only directory does not block a valid anonymous personal diary capability',async()=>{
+ await role('authenticated',a);const personal=await fixed('ycc00000001');
+ await role('anon');assert.equal(await valid('ycc00000001',personal.invite),true);
+ assert.equal(await valid('ycc00000050',personal.invite),false);
+});
 await db.close();
 await fs.mkdir('test-results',{recursive:true});await fs.writeFile('test-results/postgres.json',JSON.stringify(results,null,2));

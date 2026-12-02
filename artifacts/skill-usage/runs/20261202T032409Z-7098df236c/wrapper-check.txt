@@ -1,0 +1,1 @@
+Documented wrapper compiled and executed with subprocess.run mocked only for this verification. 5 command invocations captured; inherited LINE/NSYSU sentinel variables absent from child env; CI synthetic marker present; caller process environment preserved. PASS. No actual test run claimed by this wrapper-only check. Full real test runs recorded separately.

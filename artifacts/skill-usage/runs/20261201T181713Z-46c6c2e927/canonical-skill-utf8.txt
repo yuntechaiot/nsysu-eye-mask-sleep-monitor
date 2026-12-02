@@ -1,0 +1,4 @@
+Actual subprocess capture; agent runner, not native transcript.
+Command: C:/Python314/python.exe -X utf8 C:/Users/User/.codex/skills/.system/skill-creator/scripts/quick_validate.py .agents/skills/nsysu-web-design-flow
+Exit code: 0
+Skill is valid!

@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>研究平台頁面</title>
+<style>html,body{margin:0}iframe{display:block;width:100%;border:0}</style>
+<iframe title="睡眠研究平台" id="content"></iframe><script>
+'use strict';
+const frame=document.getElementById('content');let initialized=false,revision=null,lastQuery=null,pending=null;
+const send=(type,extra={})=>parent.postMessage({isStreamlitMessage:true,type,...extra},location.origin);
+addEventListener('message',event=>{
+ if(event.source===frame.contentWindow&&event.origin===location.origin){
+  if(event.data?.type==='nsysu:busy'&&typeof event.data.active==='boolean')parent.postMessage({type:'nsysu:busy',active:event.data.active,scope:event.data.scope},location.origin);
+  if(event.data?.type==='nsysu:height'&&Number.isFinite(event.data.height)&&event.data.height>0){frame.style.height=event.data.height+'px';send('streamlit:setFrameHeight',{height:event.data.height});}
+  if(event.data?.type==='nsysu:route'&&typeof event.data.query==='string'&&event.data.query.length<1000){lastQuery=event.data.query;pending=event.data.id;send('streamlit:setComponentValue',{value:{query:event.data.query,id:event.data.id},dataType:'json'});}
+  return;
+ }
+ if(event.source!==parent||event.origin!==location.origin||event.data?.type!=='streamlit:render')return;
+ const args=event.data.args;
+ if(!initialized||revision!==args.revision){parent.postMessage({type:'nsysu:busy',active:false},location.origin);initialized=true;revision=args.revision;lastQuery=args.query;frame.srcdoc=args.document;}
+ else if(!pending||args.handled_event===pending){if(pending)frame.contentWindow.postMessage({type:'nsysu:navigation-complete'},location.origin);pending=null;if(lastQuery!==args.query){lastQuery=args.query;frame.contentWindow.postMessage({type:'nsysu:query',query:args.query},location.origin);}}
+});
+send('streamlit:componentReady',{apiVersion:1});send('streamlit:setFrameHeight',{height:400});
+</script></html>

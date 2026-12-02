@@ -1,0 +1,37 @@
+[
+  {
+    "check": "pytest",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\pytest.txt"
+  },
+  {
+    "check": "ruff",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\ruff.txt"
+  },
+  {
+    "check": "canonical-skill",
+    "exit_code": 1,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\canonical-skill.txt"
+  },
+  {
+    "check": "routing-skill",
+    "exit_code": 1,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\routing-skill.txt"
+  },
+  {
+    "check": "canonical-skill-retry",
+    "exit_code": 1,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\canonical-skill-retry.txt"
+  },
+  {
+    "check": "canonical-skill-utf8",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\canonical-skill-utf8.txt"
+  },
+  {
+    "check": "routing-skill-utf8",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261201T181713Z-46c6c2e927\\routing-skill-utf8.txt"
+  }
+]

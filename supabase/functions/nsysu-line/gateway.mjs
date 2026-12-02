@@ -1,3 +1,5 @@
+import {lineText} from './messages.mjs';
+import {claims,StaffError} from '../nsysu-staff-auth/gateway.mjs';
 import {FlowError,buttons,cancelAction,digest,normalizeEvent,randomToken,validAccount,verifyPassword,verifySignature} from './protocol.mjs';
 
 const jsonResponse=(value,status=200,origin=null)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(origin?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})}});
@@ -7,6 +9,15 @@ async function parallel(items,work,width=4){
 }
 export class LineTransport {
  constructor(token,request=fetch){this.token=token;this.request=request;}
+ async profile(identity){
+  try{
+   const response=await this.request('https://api.line.me/v2/bot/profile/'+encodeURIComponent(identity),
+    {method:'GET',headers:{Authorization:'Bearer '+this.token},signal:AbortSignal.timeout(10000),redirect:'error'});
+   if(!response.ok)return null;
+   const name=(await response.json()).displayName;
+   return typeof name==='string'&&name.trim()?name.slice(0,200):null;
+  }catch{return null;}
+ }
  async call(path,payload,headers={}){
   return this.request('https://api.line.me/v2/bot/'+path,{method:'POST',headers:{Authorization:'Bearer '+this.token,'Content-Type':'application/json',...headers},body:JSON.stringify(payload),signal:AbortSignal.timeout(10000),redirect:'error'});
  }
@@ -40,7 +51,7 @@ export class LineTransport {
  }
 }
 
-export function createGateway({store,line,secret,bindingURL,waitUntil=promise=>promise.catch(()=>{})}){
+export function createGateway({store,line,secret,bindingURL,staffAuth,waitUntil=promise=>promise.catch(()=>{})}){
  const allowedOrigin=new URL(bindingURL).origin;
  async function finish(record){
   const result=record.result;
@@ -75,6 +86,22 @@ export function createGateway({store,line,secret,bindingURL,waitUntil=promise=>p
    if(Number(request.headers.get('content-length')||0)>65536)return response({error:'Request too large'},413);
    const rawBytes=new Uint8Array(await request.arrayBuffer());
    if(rawBytes.length>65536)return response({error:'Request too large'},413);
+   if(route==='admin-members'||route==='admin-unbind'){
+    if(origin&&origin!==allowedOrigin)return response({error:'Invalid origin'},403);
+    const authorization=request.headers.get('authorization')||'';
+    if(!/^Bearer \S+$/.test(authorization)||authorization.length>16384)throw new FlowError('請先以管理者帳號登入。',401);
+    if(!staffAuth)throw new FlowError('管理服務暫時無法使用。',503);
+    const token=authorization.slice(7),user=await staffAuth.user(token),data=claims(token);
+    if(user.id!==data.sub||user.app_metadata?.diary_staff!==true)throw new FlowError('此帳號沒有管理權限。',403);
+    const actor={user:data.sub,session:data.session_id};
+    if(route==='admin-unbind')return response(await store.adminUnbind(actor,JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(rawBytes))));
+    const members=await store.adminMembers(actor);
+    await parallel(members,async row=>{
+     row.nickname=await line.profile(row.line_user);
+     row.line_reference=row.line_user.slice(0,5)+'…'+row.line_user.slice(-4);
+    });
+    return response({members,checked_at:new Date().toISOString()});
+   }
    if(route==='webhook'){
     if(!await verifySignature(rawBytes,request.headers.get('x-line-signature'),secret))return response({error:'Invalid signature'},401);
     const raw=new TextDecoder('utf-8',{fatal:true}).decode(rawBytes);
@@ -100,10 +127,10 @@ export function createGateway({store,line,secret,bindingURL,waitUntil=promise=>p
    if(route==='prepare-link'){
     const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(rawBytes));
     if(!input||Array.isArray(input)||typeof input!=='object')throw new FlowError('請提供研究帳號與密碼。');
-    if(typeof input.link_token!=='string'||!input.link_token||input.link_token.length>1000)throw new FlowError('請從 LINE 重新開啟「開始綁定」。',401);
+    if(typeof input.link_token!=='string'||!input.link_token||input.link_token.length>1000)throw new FlowError(lineText('link_expired'),401);
     const hash=await digest(String(input.account));
     const account=await store.credentials(await digest(input.link_token),hash,await digest(input.link_token));
-    if(!validAccount(input.account)||!account||!await verifyPassword(input.password,account.password_hash))throw new FlowError('研究帳號或密碼不正確，請核對研究團隊配發的資料。',401);
+    if(!validAccount(input.account)||!account||!await verifyPassword(input.password,account.password_hash))throw new FlowError(lineText('bad_credentials'),401);
     const nonce=randomToken();
     await store.prepareProof(await digest(input.link_token),hash,await digest(nonce));
     const url=new URL('https://access.line.me/dialog/bot/accountLink');
@@ -112,16 +139,16 @@ export function createGateway({store,line,secret,bindingURL,waitUntil=promise=>p
    }
    if(route==='diary-access'){
     const input=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(rawBytes));
-    if(!input||!validAccount(input.account))throw new FlowError('研究帳號或密碼不正確，請核對研究團隊配發的資料。',401);
+    if(!input||!validAccount(input.account))throw new FlowError(lineText('bad_credentials'),401);
     const accountHash=await digest(input.account),registered=await store.qrCredentials(accountHash);
-    if(!registered||!await verifyPassword(input.password,registered.password_hash))throw new FlowError('研究帳號或密碼不正確，請核對研究團隊配發的資料。',401);
+    if(!registered||!await verifyPassword(input.password,registered.password_hash))throw new FlowError(lineText('bad_credentials'),401);
     return response({status:'verified_research_account',...await store.qrLink(accountHash)});
    }
    return response({error:'Not found'},404);
   }catch(error){
-   if(error instanceof FlowError)return response({error:error.message},error.status);
+   if(error instanceof FlowError||error instanceof StaffError)return response({error:error.message},error.status);
    if(error instanceof SyntaxError)return response({error:'Invalid JSON'},400);
-   return response({error:'服務暫時無法完成操作，請回到 LINE 稍後重試。'},503);
+   return response({error:lineText('unavailable')},503);
   }
  };
 }

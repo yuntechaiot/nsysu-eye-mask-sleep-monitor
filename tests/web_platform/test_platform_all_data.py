@@ -172,11 +172,11 @@ def test_docter_management_login_automatically_recovers_platform_data_without_a_
     app = AppTest.from_file(DASHBOARD, default_timeout=30).run()
     app.text_input[0].set_value('RESEARCH_TEST')
     app.text_input[1].set_value('SYNTHETIC')
-    next(b for b in app.button if b.label == '登入管理工作區').click().run()
-    assert calls == []
+    next(b for b in app.button if b.label == '登入並查看研究資料').click().run()
+    assert calls
     assert 'platform_token' in app.session_state and not app.exception
     assert not app.text_input
-    next(b for b in app.button if b.label == '查看資料').click().run()
+    next(b for b in app.button if b.label == '重新載入資料').click().run()
     assert len(app.tabs) == 8 and not app.exception
     assert {kind for action, kind in calls if action == 'fetch'} == set(KINDS)
     assert any('原始筆數' in frame.value.columns for frame in app.dataframe)
@@ -221,7 +221,7 @@ def test_platform_connection_failure_preserves_working_diary_login(monkeypatch):
     app = AppTest.from_file(DASHBOARD, default_timeout=30).run()
     app.text_input[0].set_value('RESEARCH_TEST')
     app.text_input[1].set_value('SYNTHETIC')
-    next(b for b in app.button if b.label == '登入管理工作區').click().run()
+    next(b for b in app.button if b.label == '登入並查看研究資料').click().run()
     assert 'supabase_session' in app.session_state and 'platform_token' not in app.session_state
     assert not app.exception and not app.text_input
     assert not any('重新連接' in item.label for item in app.expander)

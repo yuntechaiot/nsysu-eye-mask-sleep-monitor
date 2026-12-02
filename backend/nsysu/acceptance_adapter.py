@@ -69,7 +69,7 @@ def attach(app, service, access_file):
     def offline_providers():
         if request.remote_addr not in ('127.0.0.1', '::1') or request.host.split(':')[0] not in ('localhost', '127.0.0.1'):
             return jsonify(error='隔離驗收只接受本機連線'), 403
-        if request.method != 'GET' and request.headers.get('Origin') and request.headers['Origin'] != request.host_url.rstrip('/'):
+        if request.method != 'GET' and request.headers.get('Origin') and request.headers['Origin'] not in (request.host_url.rstrip('/'), *app.config.get('ACCEPTANCE_ORIGINS', ())):
             return jsonify(error='Invalid origin'), 403
         token = request.headers.get('Authorization', '').removeprefix('Bearer ')
         path = request.path
@@ -99,7 +99,7 @@ def attach(app, service, access_file):
                 return jsonify(status='verified_research_account', member_id=account['member'],
                                diary_url=service.base_url + '?' + urlencode({'member': account['member'], 'invite': invite['invite']}))
             if path == '/api/participants':
-                current = user(token) if token else None
+                current = user(token)
                 with service.state.connect() as db:
                     rows = db.execute('select member from accounts where active=1 order by member').fetchall()
                 return jsonify(participants=[{'member_id': r['member'], 'display_name': '合成受試者' if current else None} for r in rows], can_manage=bool(current))
@@ -164,7 +164,19 @@ def attach(app, service, access_file):
                         query = db.execute('select * from acceptance_logs' + (' where member=?' if member else ''), (member,) if member else ())
                         return jsonify([dict(json.loads(r['entry']), id=r['id']) for r in query])
                 if name in ('sleep_sessions', 'physiological_metrics'):
-                    return jsonify(synthetic_research_records(name, member))
+                    if member == 'ycc00000003':
+                        raise FlowError('合成資料來源暫時無法連線', 503)
+                    rows = [] if member == 'ycc00000002' else synthetic_research_records(name, member)
+                    for field in ('sleep_date', 'measured_at'):
+                        lower = request.args.get(field, '')
+                        if lower.startswith('gte.'):
+                            rows = [row for row in rows if row.get(field, '') >= lower[4:]]
+                        upper = request.args.get('and', '').strip('()')
+                        if upper.startswith(field + '.lt.'):
+                            rows = [row for row in rows if row.get(field, '') < upper[len(field) + 4:]]
+                        if upper.startswith(field + '.lte.'):
+                            rows = [row for row in rows if row.get(field, '') <= upper[len(field) + 5:]]
+                    return jsonify(rows)
                 return jsonify([])
             if path.startswith('/api/') and not path.startswith('/api/line/'):
                 return jsonify(error='隔離驗收：未連接正式資料或外部寫入'), 403
@@ -223,12 +235,13 @@ def synthetic_research_records(table, member):
     """Labelled sample measurements for the existing research renderer only."""
     day = str(datetime.now(TZ).date())
     if table == 'physiological_metrics':
+        shift = 9 if member == 'ycc00000050' else 0
         return [{'id': str(index), 'member_id': member, 'external_record_id': 'SYNTHETIC_' + str(index),
                  'metric': metric, 'value': value, 'unit': unit, 'measured_at': day + 'T07:00:00+08:00',
                  'source': 'SYNTHETIC', 'signal_type': 'PPG', 'algorithm_version': 'synthetic-demo',
                  'quality_status': 'valid', 'device_external_id': 'SYNTHETIC_DEVICE'}
-                for index, (metric, value, unit) in enumerate([('HR', 63, 'bpm'), ('SDNN', 42, 'ms'),
-                    ('RMSSD', 32, 'ms'), ('LF/HF', 1.2, 'ratio'), ('SpO2', 98, '%')])]
+                for index, (metric, value, unit) in enumerate([('HR', 63 + shift, 'bpm'), ('SDNN', 42 + shift, 'ms'),
+                    ('RMSSD', 32 + shift, 'ms'), ('LF/HF', 1.2, 'ratio'), ('SpO2', 98, '%')])]
     previous = str((datetime.now(TZ) - timedelta(days=1)).date())
     return [{'id': 'SYNTHETIC_SLEEP', 'member_id': member, 'external_session_id': 'SYNTHETIC_SLEEP',
              'sleep_date': day, 'source': 'SYNTHETIC', 'start_at': previous + 'T23:00:00+08:00',

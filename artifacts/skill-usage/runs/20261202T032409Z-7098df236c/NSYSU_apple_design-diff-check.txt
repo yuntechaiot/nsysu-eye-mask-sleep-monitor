@@ -1,0 +1,2 @@
+Actual git staged whitespace check; not a secrets scan.
+Exit code: 0

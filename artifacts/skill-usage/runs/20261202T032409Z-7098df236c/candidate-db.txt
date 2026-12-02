@@ -1,0 +1,63 @@
+Actual subprocess capture; agent runner, not native transcript.
+Exit code: 0
+PASS legacy rows retained, NULL lights, conflicting AMPM retained
+PASS subject A cannot read subject B
+PASS authorized legacy update and tri-state booleans
+PASS cannot update an unauthorized diary
+PASS cannot self-grant participant access
+PASS ordinary account cannot register subject through RPC or direct insert
+PASS user_metadata cannot self-promote to participant administrator
+PASS cannot reassign diary member
+PASS transactional importer and repeated upsert no duplicates
+PASS cannot import other subject
+PASS invalid batch rolls back partial insert
+PASS fatigue/stress platform values persist with unknown scale
+PASS subject B cannot read subject A sessions, metrics or import payloads
+PASS administrator registers subject, public invitation and own write grant atomically
+PASS duplicate subject does not replace name or create another grant
+PASS administrator metadata role does not expose existing unauthorized clinical data
+PASS another logged-in subject cannot read new participant name
+PASS public directory provides all invitation codes but no names or platform identifiers
+PASS anonymous INSERT without AMPM works with explicit Taiwan dates
+PASS anonymous cannot read sleep, drugs, metrics, imports
+PASS anonymous cannot invoke importer
+PASS timezone mismatch fails new diary validation
+PASS all original AMPM raw records unchanged
+PASS authorized writer issues scoped 30-day random invitation
+PASS anonymous direct INSERT and invite issuance are blocked
+PASS invitation is valid only for its exact subject and random token
+PASS invite submission is write-only and retries do not duplicate data
+PASS invite cannot set IDs or timestamps, bypass chronology or forge numeric ranges
+PASS five successful submissions per hour are enforced on server
+PASS rotation immediately invalidates old token and preserves rate limit
+PASS writer can revoke invitation without deleting any diary
+PASS expired invitation cannot submit or authenticate
+PASS rolling 24-hour limit also blocks bursts spread across hours
+PASS stored invitations are hashes and original research values remain unchanged
+PASS unprovisioned identities and user-editable metadata cannot access management
+PASS each enabled staff account can access all current subjects
+PASS each enabled staff account can access all current subjects
+PASS each enabled staff account can access all current subjects
+PASS new website subjects automatically grant all three staff accounts
+PASS staff can update names while invalid operations and identifiers fail
+PASS removing a subject preserves diaries and invalidates issued QR links
+PASS restoring a subject never reactivates an old bearer link
+PASS staff can delete a single diary without affecting other records
+PASS actual browser time fields submit through a new subject QR exactly once
+PASS derived browser fields cannot override validated database times or review status
+PASS staff removal takes effect even with a previously issued JWT
+PASS fixed QR is stable across staff accounts and former rotation endpoint
+PASS fixed QR and previous unexpired QR can both submit without exposing history
+PASS public and staff clients cannot read Vault secrets or private token metadata
+PASS fixed QR does not expire at 30 days while legacy expiration remains enforced
+PASS archiving suspends the fixed QR and restoring keeps exactly the same QR
+PASS server-side emergency revocation is not undone by opening the fixed QR screen
+PASS removed staff cannot recover fixed QR secrets with an old JWT
+PASS fixed QR changes preserve pre-existing diary values
+PASS Dashboard verifies current staff state instead of trusting an old JWT
+PASS active staff session continues, revoked session and spoofed metadata fail closed
+PASS session migration rollback restores baseline role behavior
+PASS LINE snapshot is private, enrolled, exact-date and read-only
+PASS private LINE migration rollback preserves diary data
+PASS anonymous directory is denied; current staff sees only RLS-authorized codes
+PASS staff-only directory does not block a valid anonymous personal diary capability

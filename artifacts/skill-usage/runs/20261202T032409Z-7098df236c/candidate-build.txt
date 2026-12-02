@@ -1,0 +1,7 @@
+Actual subprocess capture; agent runner, not native transcript.
+Exit code: 0
+
+> nsysu-sleep-research@2.0.0 build
+> node tools/build_web.mjs
+
+Built diary + 27 web assets; runtime /api/config is served by Flask.

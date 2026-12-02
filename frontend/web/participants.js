@@ -18,6 +18,7 @@ function setDirectoryStatus(message,failed=false){
  ['directory-retry','admin-directory-retry'].forEach(id=>el(id).hidden=!failed);
 }
 async function loadParticipants(){
+ if(!session){participants=[];directoryLoaded=false;return false;}
  const requestId=++directoryRequest,generation=authGeneration;
  setDirectoryStatus('正在載入受試者清單…');
  try{
@@ -38,8 +39,8 @@ async function loadParticipants(){
 }
 function clearParticipantSelection(){selectedParticipant=null;el('participant-share').hidden=true;el('selected-member-label').textContent='';el('selected-qr').replaceChildren();el('participant-link').value='';el('qr-network-hint').hidden=true;}
 function clearParticipantNames(){
- directoryRequest++;canManageParticipants=false;participants=participants.map(p=>({member_id:p.member_id,display_name:null}));
- if(selectedParticipant){const mid=selectedParticipant.member_id;selectParticipant(mid,false);}
+ directoryRequest++;canManageParticipants=false;participants=[];directoryLoaded=false;
+ clearParticipantSelection();
  renderParticipantOptions();buildAdminGrid();el('new-member-name').value='';closeParticipantDialog();
 }
 function searchParticipants(){clearParticipantSelection();el('entry-error').hidden=true;openParticipantOptions();}

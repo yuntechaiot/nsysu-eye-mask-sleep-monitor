@@ -6,5 +6,5 @@ def apply():
     import streamlit as st
     web = Path(__file__).resolve().parents[2] / 'frontend/web'
     css = '\n'.join((web / name).read_text(encoding='utf-8')
-                    for name in ['apple-dashboard.css', 'responsive-dashboard.css'])
+                    for name in ['apple-dashboard.css', 'responsive-dashboard.css', 'academic-dashboard.css'])
     st.markdown('<style>' + css + '</style>', unsafe_allow_html=True)

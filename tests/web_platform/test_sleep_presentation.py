@@ -71,7 +71,7 @@ def test_sleep_analysis_uses_portal_summary_and_readable_table(monkeypatch):
     app = AppTest.from_file(str(path), default_timeout=30)
     app.session_state['supabase_session'] = {'access_token': 'SYNTHETIC', 'expires_at': 2000000000}
     app.run()
-    next(b for b in app.button if b.label == '查看資料').click().run()
+    next(b for b in app.button if b.label == '重新載入資料').click().run()
     assert not app.exception
     assert any(m.label == '睡眠總時數（TST）' and m.value == '8 小時 1 分鐘' for m in app.metric)
     assert any(m.label == '清醒時間' and m.value == '29 分鐘' for m in app.metric)

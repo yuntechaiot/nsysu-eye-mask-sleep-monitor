@@ -14,20 +14,19 @@ test('cloud homepage exposes only public configuration without HTTP localhost',a
  const {window,calls}=browser(()=>assert.fail('no network expected'));
  const result=await window.fetch('/api/config');assert.equal((await result.json()).publishable_key,'sb_publishable_TEST');assert.equal(calls.length,0);
 });
-test('anonymous directory never requests private participant names',async()=>{
- const {window,calls}=browser(url=>{assert(url.includes('/participant_invites?'));return ok([{member_id:'ycc00000051'}]);});
- const data=await(await window.fetch('/api/participants')).json();
- assert.deepEqual(data,{participants:[{member_id:'ycc00000051',display_name:null}],can_manage:false});
- assert.equal(calls.length,1);
+test('anonymous directory requires login before any participant query',async()=>{
+ const {window,calls}=browser(()=>assert.fail('No anonymous directory query'));
+ assert.equal((await window.fetch('/api/participants')).status,401);assert.equal(calls.length,0);
 });
+
 test('verified caller JWT is used for RLS queries and names',async()=>{
  const {window,calls}=browser((url,options)=>{
   assert.equal(options.headers.Authorization,'Bearer VERIFIED');
-  if(url.endsWith('/auth/v1/user'))return ok({app_metadata:{participant_admin:true}});
+  if(url.endsWith('/auth/v1/user'))return ok({app_metadata:{diary_staff:true,participant_admin:true}});
   return ok(url.includes('/participant_invites?')?[{member_id:'ycc00000051'}]:[{member_id:'ycc00000051',display_name:'SYNTHETIC'}]);
  });
  const data=await(await window.fetch('/api/participants',{headers:{Authorization:'Bearer VERIFIED'}})).json();
- assert.equal(data.can_manage,true);assert.equal(data.participants[0].display_name,'SYNTHETIC');assert.equal(calls.length,3);
+ assert.equal(data.can_manage,true);assert.equal(data.participants[0].display_name,'SYNTHETIC');assert.equal(calls.length,2);
 });
 test('user_metadata cannot grant administrator permission',async()=>{
  const {window,calls}=browser(url=>{assert(url.endsWith('/auth/v1/user'));return ok({app_metadata:{},user_metadata:{participant_admin:true}});});
@@ -36,7 +35,7 @@ test('user_metadata cannot grant administrator permission',async()=>{
 });
 test('administrator registration uses existing caller-authorized RPC',async()=>{
  const {window,calls}=browser((url,options)=>{
-  if(url.endsWith('/auth/v1/user'))return ok({app_metadata:{participant_admin:true}});
+  if(url.endsWith('/auth/v1/user'))return ok({app_metadata:{diary_staff:true,participant_admin:true}});
   assert(url.endsWith('/rest/v1/rpc/register_participant'));assert.equal(options.headers.Authorization,'Bearer VERIFIED');
   assert.deepEqual(JSON.parse(options.body),{p_member_id:'ycc00000051',p_display_name:'SYNTHETIC'});return ok({member_id:'ycc00000051'});
  });

@@ -148,6 +148,11 @@ def test_shared_binding_diary_submission_and_stop_flow(runtime, monkeypatch):
     local = controller_app(runtime).test_client()
     raw, signature = signed(runtime)
     assert public.post('/api/line/webhook', data=raw, headers={'X-Line-Signature': signature, 'Content-Type': 'application/json'}).status_code == 200
+    # The webhook intentionally dispatches on a worker. Join that mocked worker
+    # before asserting delivery; a concurrent tick can find its job leased.
+    executor = public.application.extensions.get('line_interaction_executor')
+    if executor:
+        executor.shutdown(wait=True)
     runtime.tick(send=True)
     assert len(calls) == 1
     assert calls[0][0]['messages'][0]['template']['text'].startswith('【本機 Demo】')

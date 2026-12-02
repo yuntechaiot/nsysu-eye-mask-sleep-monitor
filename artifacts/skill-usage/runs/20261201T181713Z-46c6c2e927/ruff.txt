@@ -1,0 +1,4 @@
+Agent runner capture of actual subprocess output; not a platform-native transcript.
+Command: C:\Users\User\Desktop\yuntech\HRV_Smart_EyeMask\NSYSU_apple_design\.venv\Scripts\python.exe -m ruff check tools/skill_audit.py tests/web_platform/test_skill_audit.py
+Exit code: 0
+All checks passed!

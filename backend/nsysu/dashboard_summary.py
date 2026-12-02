@@ -113,60 +113,64 @@ def open_category(category):
     st.session_state['measurement_category'] = category
 
 
-def metric_card(metrics, name, category, key):
+def metric_card(metrics, name, category, key, incomplete=False):
     rows = latest_series(metrics, name)
-    with st.container(border=True, key='summary-' + key):
+    with st.container(border=False, key='summary-' + key):
         if rows:
             latest = rows[-1]
             delta = float(latest['value']) - float(rows[-2]['value']) if len(rows) > 1 else None
-            st.metric(NAMES[name], value_label(latest), delta=f'較前次 {delta:+.2f}' if delta is not None else None, delta_color='off')
+            label = NAMES[name]
+            if name in ('SDNN', 'RMSSD'):
+                label = {'PPG': '脈搏變異 ' + name + '（PRV）', 'ECG': '心率變異 ' + name + '（HRV）'}.get(latest.get('signal_type'), name + '（訊號未確認）')
+                st.caption('演算法版本：' + str(latest.get('algorithm_version') or '未提供'))
+            st.metric(label, value_label(latest), delta=f'較前次 {delta:+.2f}' if delta is not None else None, delta_color='off')
             st.caption(measured(latest).strftime('最後量測 %m/%d %H:%M') + ' · ' + source_label(latest))
             if not latest.get('unit'):
                 st.caption('單位未確認')
         else:
             st.metric(NAMES[name], '—')
-            st.caption('所選期間無可顯示的量測')
+            st.caption('部分來源未完整取得，請查看來源狀態' if incomplete else '所選期間無可顯示的量測')
         st.button('查看' + category, key='open-' + key, on_click=open_category, args=(category,), width='stretch')
 
 
 def overview_view(sessions, metrics, diaries, bundle=None):
     from .observation_views import presentation_control, render_observations
     st.subheader('健康總覽')
-    st.caption('以下為所選日期內的最後一次量測，並非即時監測。點卡片下方按鈕查看趨勢或量測表。')
+    st.caption('所選期間的最近量測；選擇項目可查看趨勢與明細。')
     failed = [k for k, v in (bundle or {}).get('statuses', {}).items() if v['state'] != 'success']
     if failed:
         st.warning('部分平台資料尚未讀取完成；請到「原始資料／下載」查看連線狀態。未載入的類別不代表沒有紀錄。')
     cols = st.columns(4)
     with cols[0]:
-        metric_card(metrics, 'HR', '心率', 'hr')
+        metric_card(metrics, 'HR', '心率', 'hr', bool(failed))
     with cols[1]:
-        with st.container(border=True, key='summary-bp'):
+        with st.container(border=False, key='summary-bp'):
             pair = blood_pressure_pair(metrics)
             st.metric('血壓（收縮壓／舒張壓）', f"{pair['SBP']['value']:g} / {pair['DBP']['value']:g} mmHg" if pair else '—')
-            st.caption(measured(pair['SBP']).strftime('最後量測 %m/%d %H:%M') if pair else '所選期間無完整的同次血壓量測')
+            st.caption(measured(pair['SBP']).strftime('最後量測 %m/%d %H:%M') if pair else '部分來源未完整取得，請查看來源狀態' if failed else '所選期間無完整的同次血壓量測')
             if pair:
                 st.caption(source_label(pair['SBP']))
             st.button('查看血壓', key='open-bp', on_click=open_category, args=('血壓',), width='stretch')
     with cols[2]:
-        metric_card(metrics, 'SpO2', '血氧', 'oxygen')
+        metric_card(metrics, 'SpO2', '血氧', 'oxygen', bool(failed))
     with cols[3]:
-        metric_card(metrics, 'Temperature', '體溫', 'temperature')
+        metric_card(metrics, 'Temperature', '體溫', 'temperature', bool(failed))
     cols = st.columns(4)
     with cols[0]:
-        with st.container(border=True, key='summary-sleep'):
+        with st.container(border=False, key='summary-sleep'):
             latest = max(sessions, key=lambda s: (s['sleep_date'], s.get('sleep_onset_at') or '')) if sessions else None
             st.metric('睡眠時長', duration_label(sleep_display_summary(latest)['total_minutes']) if latest else '—')
-            st.caption('最近睡眠 ' + latest['sleep_date'] if latest else '所選期間無手錶睡眠紀錄')
+            st.caption('最近睡眠 ' + latest['sleep_date'] if latest else '部分來源未完整取得，請查看來源狀態' if failed else '所選期間無手錶睡眠紀錄')
             if latest:
                 st.caption(source_label(latest))
             st.button('查看睡眠分析', key='open-sleep', on_click=lambda: st.session_state.update(dashboard_tabs='睡眠分析'), width='stretch')
     with cols[1]:
-        metric_card(metrics, 'SDNN', 'HRV', 'sdnn')
+        metric_card(metrics, 'SDNN', 'HRV', 'sdnn', bool(failed))
     with cols[2]:
-        metric_card(metrics, 'stress', '壓力與疲倦', 'stress')
+        metric_card(metrics, 'stress', '壓力與疲倦', 'stress', bool(failed))
     with cols[3]:
-        metric_card(metrics, 'fatigue', '壓力與疲倦', 'fatigue')
-    st.caption(f'期間內共有 {len(sessions)} 份手錶睡眠紀錄、{len(diaries)} 份睡眠日誌。壓力、疲倦及 HRV 沿用來源數值，不套用未定義的正常範圍。')
+        metric_card(metrics, 'fatigue', '壓力與疲倦', 'fatigue', bool(failed))
+    st.caption(f'目前已取得 {len(sessions)} 份手錶睡眠紀錄、{len(diaries)} 份睡眠日誌；部分來源尚未完整，不能據此判定總筆數。' if failed else f'期間內共有 {len(sessions)} 份手錶睡眠紀錄、{len(diaries)} 份睡眠日誌。壓力、疲倦及 HRV 沿用來源數值，不套用未定義的正常範圍。')
     st.subheader('常用量測趨勢')
     st.caption('先看分布，再點按查看量測細節；可用圖例隱藏個別系列。')
     presentation = presentation_control('overview')
@@ -183,7 +187,7 @@ def overview_view(sessions, metrics, diaries, bundle=None):
                     rows = [r for r in metrics if r['metric'] in names and r.get('unit') == chosen[-1].get('unit')]
                     render_observations(rows, names, key='overview-' + names[0], presentation=presentation, tools=tools)
                 else:
-                    st.info('所選期間無可顯示的量測')
+                    st.info('部分來源未完整取得，請查看來源狀態' if failed else '所選期間無可顯示的量測')
 
 
 def category_view(metrics):

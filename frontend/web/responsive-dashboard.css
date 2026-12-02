@@ -1,4 +1,7 @@
 /* Mobile defaults; Streamlit supplies native desktop columns and sidebar state. */
+/* Research navigation is compact enough to leave room for measurements. */
+[data-testid='stSidebar'] h1{font-size:1.5rem!important;line-height:1.4!important}
+[data-testid='stSidebar'] [data-testid='stVerticalBlock']{gap:.75rem}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 .block-container{padding:calc(3.5rem + env(safe-area-inset-top,0px)) max(1.25rem,env(safe-area-inset-right,0px)) calc(3rem + env(safe-area-inset-bottom,0px)) max(1.25rem,env(safe-area-inset-left,0px))!important;min-width:0;container:dashboard / inline-size}
 h1{font-size:1.8rem!important}

@@ -50,15 +50,19 @@ def create_app():
         # Public invitations expose codes only. Names require the caller's RLS grant.
         auth = request.headers.get("Authorization", "")
         token = auth[7:] if auth.startswith("Bearer ") else None
+        if not token:
+            return jsonify(error='請先登入 DocterCloud 管理者帳號'), 401
         store = Store(token)
         try:
-            user = store.user() if token else {}
+            user = store.user()
+            if store.request('POST', '/rest/v1/rpc/diary_staff_status', {}) is not True:
+                return jsonify(error='此帳號沒有研究管理權限'), 403
         except ValueError:
             return jsonify(error="登入已到期，請重新登入"), 401
         except RequestException:
             return jsonify(error="暫時無法驗證登入，請稍後重試"), 503
         try:
-            codes = store.rows("participant_invites", select="member_id")
+            codes: list[dict] = []
             names = store.rows("research_participants", select="member_id,display_name,archived_at") if token else []
             labels = {row["member_id"]: row.get("display_name") for row in names}
             directory = [row for row in names if request.args.get('include_archived') == '1' or not row.get('archived_at')] if token else [{"member_id": row["member_id"], "display_name": labels.get(row["member_id"])} for row in codes]

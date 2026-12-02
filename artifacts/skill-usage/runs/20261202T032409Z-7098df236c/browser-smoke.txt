@@ -1,0 +1,4 @@
+Actual subprocess capture; isolated app only.
+Exit code: 0
+chromium (390, 844) passed
+chromium (1440, 900) passed

@@ -1,0 +1,7 @@
+Actual subprocess capture; agent runner, not native transcript.
+Exit code: 0
+
+> nsysu-sleep-research@2.0.0 lint
+> node tools/check_frontend.mjs
+
+Frontend JavaScript syntax passed

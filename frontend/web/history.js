@@ -20,6 +20,7 @@ function clearHistoryDirectory(){
  el('history-member-select').disabled=true;el('history-directory-status').textContent='';el('history-directory-retry').hidden=true;
 }
 async function loadHistoryParticipants(){
+ if(!session){clearHistoryDirectory();return;}
  const request=++historyDirectoryRequest,generation=authGeneration;
  el('history-member-select').disabled=true;el('history-directory-status').textContent='正在載入受試者清單…';el('history-directory-retry').hidden=true;
  try{

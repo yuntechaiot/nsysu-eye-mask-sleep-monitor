@@ -1,0 +1,27 @@
+[
+  {
+    "name": "candidate-pytest",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261202T032409Z-7098df236c\\candidate-pytest.txt"
+  },
+  {
+    "name": "candidate-node",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261202T032409Z-7098df236c\\candidate-node.txt"
+  },
+  {
+    "name": "candidate-db",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261202T032409Z-7098df236c\\candidate-db.txt"
+  },
+  {
+    "name": "candidate-build",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261202T032409Z-7098df236c\\candidate-build.txt"
+  },
+  {
+    "name": "candidate-lint",
+    "exit_code": 0,
+    "output": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\artifacts\\skill-usage\\runs\\20261202T032409Z-7098df236c\\candidate-lint.txt"
+  }
+]

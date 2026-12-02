@@ -1,0 +1,649 @@
+Actual subprocess capture; agent runner, not native transcript.
+Exit code: 0
+TAP version 13
+# Subtest: completed management handoff is not emitted again by the fallback timer
+ok 1 - completed management handoff is not emitted again by the fallback timer
+  ---
+  duration_ms: 4.1551
+  type: 'test'
+  ...
+# Subtest: unanswered handoff falls back once and rejects its late response
+ok 2 - unanswered handoff falls back once and rejects its late response
+  ---
+  duration_ms: 0.9801
+  type: 'test'
+  ...
+# Subtest: handoff ignores responses from a different origin or window
+ok 3 - handoff ignores responses from a different origin or window
+  ---
+  duration_ms: 0.9509
+  type: 'test'
+  ...
+# Subtest: return component rotation and explicit logout update the Python research session
+ok 4 - return component rotation and explicit logout update the Python research session
+  ---
+  duration_ms: 1.8341
+  type: 'test'
+  ...
+# Subtest: research bridge finds the original diary opener through the hosted cloud wrapper
+ok 5 - research bridge finds the original diary opener through the hosted cloud wrapper
+  ---
+  duration_ms: 0.8649
+  type: 'test'
+  ...
+# Subtest: same-session bridge rejects foreign origins/windows before accepting a diary route
+ok 6 - same-session bridge rejects foreign origins/windows before accepting a diary route
+  ---
+  duration_ms: 1.948
+  type: 'test'
+  ...
+# Subtest: route updates preserve the form and browser Back supplies the actual query
+ok 7 - route updates preserve the form and browser Back supplies the actual query
+  ---
+  duration_ms: 0.9103
+  type: 'test'
+  ...
+# Subtest: old Streamlit render before route acknowledgement cannot replace a submission receipt
+ok 8 - old Streamlit render before route acknowledgement cannot replace a submission receipt
+  ---
+  duration_ms: 0.8079
+  type: 'test'
+  ...
+# Subtest: content height grows and shrinks without a fixed inner scroll viewport
+ok 9 - content height grows and shrinks without a fixed inner scroll viewport
+  ---
+  duration_ms: 2.2298
+  type: 'test'
+  ...
+# Subtest: cloud exact account grammar and PBKDF2 verification
+ok 10 - cloud exact account grammar and PBKDF2 verification
+  ---
+  duration_ms: 261.3151
+  type: 'test'
+  ...
+# Subtest: cloud schema denies browser roles and backend cannot read Vault or diaries directly
+ok 11 - cloud schema denies browser roles and backend cannot read Vault or diaries directly
+  ---
+  duration_ms: 1304.6292
+  type: 'test'
+  ...
+# Subtest: signed menu replies without timer; duplicate, forged and other-recipient events do not send
+ok 12 - signed menu replies without timer; duplicate, forged and other-recipient events do not send
+  ---
+  duration_ms: 709.0974
+  type: 'test'
+  ...
+# Subtest: verified active friend events synchronize the shared menu; forged, excluded and unfollow events do not
+ok 13 - verified active friend events synchronize the shared menu; forged, excluded and unfollow events do not
+  ---
+  duration_ms: 716.6286
+  type: 'test'
+  ...
+# Subtest: menu synchronization failure does not block binding replies or the personal diary test
+ok 14 - menu synchronization failure does not block binding replies or the personal diary test
+  ---
+  duration_ms: 744.3858
+  type: 'test'
+  ...
+# Subtest: LINE menu transport uses the current default and only pinned authenticated API paths
+ok 15 - LINE menu transport uses the current default and only pinned authenticated API paths
+  ---
+  duration_ms: 2.0494
+  type: 'test'
+  ...
+# Subtest: official account link is pending until verified callback; nonce owner, replay and original dates
+ok 16 - official account link is pending until verified callback; nonce owner, replay and original dates
+  ---
+  duration_ms: 946.2014
+  type: 'test'
+  ...
+# Subtest: verified binding immediately sends each recipient their own diary test link before next-day reminders
+ok 17 - verified binding immediately sends each recipient their own diary test link before next-day reminders
+  ---
+  duration_ms: 913.5862
+  type: 'test'
+  ...
+# Subtest: open enrollment still requires registered credentials and a verified callback before the new recipient gets a test
+ok 18 - open enrollment still requires registered credentials and a verified callback before the new recipient gets a test
+  ---
+  duration_ms: 786.8223
+  type: 'test'
+  ...
+# Subtest: binding callback redelivery and proof replay do not repeat test; intentional same-account rebind does
+ok 19 - binding callback redelivery and proof replay do not repeat test; intentional same-account rebind does
+  ---
+  duration_ms: 925.2681
+  type: 'test'
+  ...
+# Subtest: cancel before binding-test event recovery suppresses the old account link after switching accounts
+ok 20 - cancel before binding-test event recovery suppresses the old account link after switching accounts
+  ---
+  duration_ms: 744.069
+  type: 'test'
+  ...
+# Subtest: pending binding-test retry is cancelled on unbind and cannot send after a new binding
+ok 21 - pending binding-test retry is cancelled on unbind and cannot send after a new binding
+  ---
+  duration_ms: 845.317
+  type: 'test'
+  ...
+# Subtest: binding test revalidates invitation and account before dispatch; unavailable invite has no test URL
+ok 22 - binding test revalidates invitation and account before dispatch; unavailable invite has no test URL
+  ---
+  duration_ms: 808.6533
+  type: 'test'
+  ...
+# Subtest: binding test respects future study start and remains available for a completed date without adding reminders
+ok 23 - binding test respects future study start and remains available for a completed date without adding reminders
+  ---
+  duration_ms: 614.9237
+  type: 'test'
+  ...
+# Subtest: wrong credentials, inactive account and another LINE binding cannot overwrite
+ok 24 - wrong credentials, inactive account and another LINE binding cannot overwrite
+  ---
+  duration_ms: 781.1313
+  type: 'test'
+  ...
+# Subtest: two LINE confirmations for the same research account leave one owner and one diary test
+ok 25 - two LINE confirmations for the same research account leave one owner and one diary test
+  ---
+  duration_ms: 690.8879
+  type: 'test'
+  ...
+# Subtest: database rejects a second LINE for an account and a second account for a LINE
+ok 26 - database rejects a second LINE for an account and a second account for a LINE
+  ---
+  duration_ms: 586.5331
+  type: 'test'
+  ...
+# Subtest: only confirmed cancellation releases an account for another LINE; previous LINE gets no later diary
+ok 27 - only confirmed cancellation releases an account for another LINE; previous LINE gets no later diary
+  ---
+  duration_ms: 979.1031
+  type: 'test'
+  ...
+# Subtest: cancel requires confirmation, preserves diary, releases account, invalidates stale confirmation
+ok 28 - cancel requires confirmation, preserves diary, releases account, invalidates stale confirmation
+  ---
+  duration_ms: 777.3572
+  type: 'test'
+  ...
+# Subtest: Taipei next day first reminder, same-slot dedupe, open versus saved completion and next-day reset
+ok 29 - Taipei next day first reminder, same-slot dedupe, open versus saved completion and next-day reset
+  ---
+  duration_ms: 621.8709
+  type: 'test'
+  ...
+# Subtest: all seven daily slots, wrong date/member/draft do not stop target reminder
+ok 30 - all seven daily slots, wrong date/member/draft do not stop target reminder
+  ---
+  duration_ms: 783.7563
+  type: 'test'
+  ...
+# Subtest: cancel keep/expiry, account link expiry, and disabled binding remain effective
+ok 31 - cancel keep/expiry, account link expiry, and disabled binding remain effective
+  ---
+  duration_ms: 806.7681
+  type: 'test'
+  ...
+# Subtest: stopped/blocked/revoked invites and grace prevent any later diary dispatch
+ok 32 - stopped/blocked/revoked invites and grace prevent any later diary dispatch
+  ---
+  duration_ms: 652.8864
+  type: 'test'
+  ...
+# Subtest: unfinished event recovers without applying cancellation again and disabled settings never send
+ok 33 - unfinished event recovers without applying cancellation again and disabled settings never send
+  ---
+  duration_ms: 639.78
+  type: 'test'
+  ...
+# Subtest: credential limits persist after wrong passwords and arbitrary endpoints expose no management data
+ok 34 - credential limits persist after wrong passwords and arbitrary endpoints expose no management data
+  ---
+  duration_ms: 918.3337
+  type: 'test'
+  ...
+# Subtest: migration rollback removes only new line schema and preserves original diary
+ok 35 - migration rollback removes only new line schema and preserves original diary
+  ---
+  duration_ms: 519.0552
+  type: 'test'
+  ...
+# Subtest: durable uncertain attempt, concurrent dispatch and restart keep original retry identity
+ok 36 - durable uncertain attempt, concurrent dispatch and restart keep original retry identity
+  ---
+  duration_ms: 655.9092
+  type: 'test'
+  ...
+# Subtest: process crash after external call keeps durable attempts and never exceeds three
+ok 37 - process crash after external call keeps durable attempts and never exceeds three
+  ---
+  duration_ms: 675.7113
+  type: 'test'
+  ...
+# Subtest: Cron tickets are one-time, expire, and are required before the worker runs
+ok 38 - Cron tickets are one-time, expire, and are required before the worker runs
+  ---
+  duration_ms: 530.0523
+  type: 'test'
+  ...
+# Subtest: cloud scheduler SQL is inactive, uses one-time tickets, and is not executable by backend/browser roles
+ok 39 - cloud scheduler SQL is inactive, uses one-time tickets, and is not executable by backend/browser roles
+  ---
+  duration_ms: 516.188
+  type: 'test'
+  ...
+# Subtest: expired or no-longer-allowed interrupted events retire without calling LINE again
+ok 40 - expired or no-longer-allowed interrupted events retire without calling LINE again
+  ---
+  duration_ms: 488.7509
+  type: 'test'
+  ...
+# Subtest: personal QR credentials return only the matching fixed diary capability without LINE binding or admin access
+ok 41 - personal QR credentials return only the matching fixed diary capability without LINE binding or admin access
+  ---
+  duration_ms: 773.5962
+  type: 'test'
+  ...
+# Subtest: personal QR rejects bad passwords, inactive/revoked enrollment and foreign origins
+ok 42 - personal QR rejects bad passwords, inactive/revoked enrollment and foreign origins
+  ---
+  duration_ms: 673.3899
+  type: 'test'
+  ...
+# Subtest: personal QR errors preserve allowed CORS and repeated password guessing is throttled
+ok 43 - personal QR errors preserve allowed CORS and repeated password guessing is throttled
+  ---
+  duration_ms: 934.7453
+  type: 'test'
+  ...
+# Subtest: friendly binding and cancellation copy keeps account context and confirmation actions
+ok 44 - friendly binding and cancellation copy keeps account context and confirmation actions
+  ---
+  duration_ms: 735.1365
+  type: 'test'
+  ...
+# Subtest: friendly credential and service errors remain distinct without creating a binding
+ok 45 - friendly credential and service errors remain distinct without creating a binding
+  ---
+  duration_ms: 609.502
+  type: 'test'
+  ...
+# Subtest: cloud homepage exposes only public configuration without HTTP localhost
+ok 46 - cloud homepage exposes only public configuration without HTTP localhost
+  ---
+  duration_ms: 60.3185
+  type: 'test'
+  ...
+# Subtest: anonymous directory requires login before any participant query
+ok 47 - anonymous directory requires login before any participant query
+  ---
+  duration_ms: 1.349
+  type: 'test'
+  ...
+# Subtest: verified caller JWT is used for RLS queries and names
+ok 48 - verified caller JWT is used for RLS queries and names
+  ---
+  duration_ms: 1.7096
+  type: 'test'
+  ...
+# Subtest: user_metadata cannot grant administrator permission
+ok 49 - user_metadata cannot grant administrator permission
+  ---
+  duration_ms: 1.185
+  type: 'test'
+  ...
+# Subtest: administrator registration uses existing caller-authorized RPC
+ok 50 - administrator registration uses existing caller-authorized RPC
+  ---
+  duration_ms: 2.4058
+  type: 'test'
+  ...
+# Subtest: expired identity does not query participant data
+ok 51 - expired identity does not query participant data
+  ---
+  duration_ms: 1.0229
+  type: 'test'
+  ...
+# Subtest: management password is submitted only to the pinned cloud identity broker
+ok 52 - management password is submitted only to the pinned cloud identity broker
+  ---
+  duration_ms: 1.314
+  type: 'test'
+  ...
+# Subtest: personal diary credentials use the dedicated project endpoint without an admin JWT
+ok 53 - personal diary credentials use the dedicated project endpoint without an admin JWT
+  ---
+  duration_ms: 0.7077
+  type: 'test'
+  ...
+# Subtest: 24-hour input is explicit and rejects AMPM
+ok 54 - 24-hour input is explicit and rejects AMPM
+  ---
+  duration_ms: 1.409
+  type: 'test'
+  ...
+# Subtest: tri-state preserves false separately from null
+ok 55 - tri-state preserves false separately from null
+  ---
+  duration_ms: 0.2484
+  type: 'test'
+  ...
+# Subtest: bed/lights/onset crossing midnight gives SOL=15
+ok 56 - bed/lights/onset crossing midnight gives SOL=15
+  ---
+  duration_ms: 78.9851
+  type: 'test'
+  ...
+# Subtest: blank attempt time stays null
+ok 57 - blank attempt time stays null
+  ---
+  duration_ms: 0.386
+  type: 'test'
+  ...
+# Subtest: chronology rejects reverse order
+ok 58 - chronology rejects reverse order
+  ---
+  duration_ms: 0.573
+  type: 'test'
+  ...
+# Subtest: 390-minute stage ratios preserve missing stages
+ok 59 - 390-minute stage ratios preserve missing stages
+  ---
+  duration_ms: 0.6726
+  type: 'test'
+  ...
+# Subtest: history escapes participant supplied HTML
+ok 60 - history escapes participant supplied HTML
+  ---
+  duration_ms: 0.1926
+  type: 'test'
+  ...
+# Subtest: participant search accepts partial IDs and authorized names
+ok 61 - participant search accepts partial IDs and authorized names
+  ---
+  duration_ms: 0.3062
+  type: 'test'
+  ...
+# Subtest: QR links prefer deployed URL, retain LAN host, and omit names
+ok 62 - QR links prefer deployed URL, retain LAN host, and omit names
+  ---
+  duration_ms: 0.4412
+  type: 'test'
+  ...
+# Subtest: network retry keeps the same idempotency identifier
+ok 63 - network retry keeps the same idempotency identifier
+  ---
+  duration_ms: 30.5496
+  type: 'test'
+  ...
+# Subtest: changed payload after a failed request gets a different identifier
+ok 64 - changed payload after a failed request gets a different identifier
+  ---
+  duration_ms: 1.1709
+  type: 'test'
+  ...
+# Subtest: a subject code alone cannot submit and tokens cannot be used for another subject
+ok 65 - a subject code alone cannot submit and tokens cannot be used for another subject
+  ---
+  duration_ms: 0.7229
+  type: 'test'
+  ...
+# Subtest: server throttling and revoked links show actionable errors
+ok 66 - server throttling and revoked links show actionable errors
+  ---
+  duration_ms: 1.9572
+  type: 'test'
+  ...
+# Subtest: concurrent fixed QR lookups share a single authenticated request
+ok 67 - concurrent fixed QR lookups share a single authenticated request
+  ---
+  duration_ms: 1.1173
+  type: 'test'
+  ...
+# Subtest: an outstanding QR lookup cannot cache a secret after logout
+ok 68 - an outstanding QR lookup cannot cache a secret after logout
+  ---
+  duration_ms: 1.0903
+  type: 'test'
+  ...
+# Subtest: staff LINE directory and atomic forced unbinding use isolated Postgres only
+    # Subtest: unauthenticated, ordinary users, foreign origin and forged JWT cannot read or modify
+    ok 1 - unauthenticated, ordinary users, foreign origin and forged JWT cannot read or modify
+      ---
+      duration_ms: 27.4712
+      type: 'test'
+      ...
+    # Subtest: list includes bound/unbound and unavailable nicknames without credentials or diary links
+    ok 2 - list includes bound/unbound and unavailable nicknames without credentials or diary links
+      ---
+      duration_ms: 11.2043
+      type: 'test'
+      ...
+    # Subtest: expired provider sessions and revoked admin rights deny both operations
+    ok 3 - expired provider sessions and revoked admin rights deny both operations
+      ---
+      duration_ms: 28.147
+      type: 'test'
+      ...
+    # Subtest: confirmation and the exact binding version are required
+    ok 4 - confirmation and the exact binding version are required
+      ---
+      duration_ms: 12.902
+      type: 'test'
+      ...
+    # Subtest: an audit failure rolls back binding history, proof invalidation and release together
+    ok 5 - an audit failure rolls back binding history, proof invalidation and release together
+      ---
+      duration_ms: 17.9145
+      type: 'test'
+      ...
+    # Subtest: forced release cancels queued/retry/uncertain work and proofs, audits actor, preserves diaries
+    ok 6 - forced release cancels queued/retry/uncertain work and proofs, audits actor, preserves diaries
+      ---
+      duration_ms: 26.9687
+      type: 'test'
+      ...
+    # Subtest: released account can bind to another LINE; stale admin confirmation cannot remove it
+    ok 7 - released account can bind to another LINE; stale admin confirmation cannot remove it
+      ---
+      duration_ms: 6.3121
+      type: 'test'
+      ...
+    # Subtest: public roles cannot read private memberships or invoke the authorization bridge
+    ok 8 - public roles cannot read private memberships or invoke the authorization bridge
+      ---
+      duration_ms: 2.7872
+      type: 'test'
+      ...
+    # Subtest: LINE profile requests are read-only, use private headers and handle failure
+    ok 9 - LINE profile requests are read-only, use private headers and handle failure
+      ---
+      duration_ms: 1.2724
+      type: 'test'
+      ...
+    1..9
+ok 69 - staff LINE directory and atomic forced unbinding use isolated Postgres only
+  ---
+  duration_ms: 1452.7245
+  type: 'test'
+  ...
+# Subtest: the wait dialog prevents a second submit/click and restores interaction after the final request
+ok 70 - the wait dialog prevents a second submit/click and restores interaction after the final request
+  ---
+  duration_ms: 3.3743
+  type: 'test'
+  ...
+# Subtest: native Streamlit submit is locked immediately; server completion releases it without changing widget permissions
+ok 71 - native Streamlit submit is locked immediately; server completion releases it without changing widget permissions
+  ---
+  duration_ms: 1.8778
+  type: 'test'
+  ...
+# Subtest: only an actual same-origin child frame may control the parent wait state; removing it releases the lock
+ok 72 - only an actual same-origin child frame may control the parent wait state; removing it releases the lock
+  ---
+  duration_ms: 2.1359
+  type: 'test'
+  ...
+# Subtest: a late completion from a previous iframe document cannot unlock the new document request
+ok 73 - a late completion from a previous iframe document cannot unlock the new document request
+  ---
+  duration_ms: 1.0209
+  type: 'test'
+  ...
+# Subtest: subject entry needs no admin session and displays only its corresponding QR and fixed link
+ok 74 - subject entry needs no admin session and displays only its corresponding QR and fixed link
+  ---
+  duration_ms: 4.1263
+  type: 'test'
+  ...
+# Subtest: a response cannot display another account or an external destination
+ok 75 - a response cannot display another account or an external destination
+  ---
+  duration_ms: 2.7518
+  type: 'test'
+  ...
+# Subtest: closing the subject dialog discards a late response and does not restore its link
+ok 76 - closing the subject dialog discards a late response and does not restore its link
+  ---
+  duration_ms: 1.0706
+  type: 'test'
+  ...
+# Subtest: a late response from the previous attempt cannot erase a newly entered password
+ok 77 - a late response from the previous attempt cannot erase a newly entered password
+  ---
+  duration_ms: 0.8727
+  type: 'test'
+  ...
+# Subtest: request feedback appears immediately, preserves the response and clears only after all concurrent requests
+ok 78 - request feedback appears immediately, preserves the response and clears only after all concurrent requests
+  ---
+  duration_ms: 2.0113
+  type: 'test'
+  ...
+# Subtest: slow request explains the delay without retrying; rejection keeps the error and releases the wait state
+ok 79 - slow request explains the delay without retrying; rejection keeps the error and releases the wait state
+  ---
+  duration_ms: 1.2712
+  type: 'test'
+  ...
+# Subtest: receiving headers does not unlock the page while a JSON response body is still loading
+ok 80 - receiving headers does not unlock the page while a JSON response body is still loading
+  ---
+  duration_ms: 2.0111
+  type: 'test'
+  ...
+# Subtest: body parsing failure preserves the original error and releases feedback without retrying
+ok 81 - body parsing failure preserves the original error and releases feedback without retrying
+  ---
+  duration_ms: 1.0342
+  type: 'test'
+  ...
+# Subtest: export response arriving after actual local logout cannot restore private data or reopen dialog
+ok 82 - export response arriving after actual local logout cannot restore private data or reopen dialog
+  ---
+  duration_ms: 2.9065
+  type: 'test'
+  ...
+# Subtest: authorized completed export still opens with its records
+ok 83 - authorized completed export still opens with its records
+  ---
+  duration_ms: 2.2031
+  type: 'test'
+  ...
+# Subtest: Docter researcher is the sole password verifier and only an internal session reaches the browser
+ok 84 - Docter researcher is the sole password verifier and only an internal session reaches the browser
+  ---
+  duration_ms: 1301.9219
+  type: 'test'
+  ...
+# Subtest: unregistered and disabled accounts cannot acquire project privileges
+ok 85 - unregistered and disabled accounts cannot acquire project privileges
+  ---
+  duration_ms: 570.134
+  type: 'test'
+  ...
+# Subtest: failed Docter verification never creates an internal auth session or stores a token
+ok 86 - failed Docter verification never creates an internal auth session or stores a token
+  ---
+  duration_ms: 583.7922
+  type: 'test'
+  ...
+# Subtest: mismatched internal identity and invalid sessions fail closed
+ok 87 - mismatched internal identity and invalid sessions fail closed
+  ---
+  duration_ms: 515.0856
+  type: 'test'
+  ...
+# Subtest: private schema and auth tables are not readable by browser or backend roles
+ok 88 - private schema and auth tables are not readable by browser or backend roles
+  ---
+  duration_ms: 514.763
+  type: 'test'
+  ...
+# Subtest: Docter-backed RLS can reject legacy sessions and respects revocation
+ok 89 - Docter-backed RLS can reject legacy sessions and respects revocation
+  ---
+  duration_ms: 458.9509
+  type: 'test'
+  ...
+# Subtest: another authenticated user or tampered encrypted token cannot recover a Docter token
+ok 90 - another authenticated user or tampered encrypted token cannot recover a Docter token
+  ---
+  duration_ms: 535.2123
+  type: 'test'
+  ...
+# Subtest: provider expiry and current project-role revocation stop recovery
+ok 91 - provider expiry and current project-role revocation stop recovery
+  ---
+  duration_ms: 570.4759
+  type: 'test'
+  ...
+# Subtest: login attempt limits survive gateway/store reconstruction
+ok 92 - login attempt limits survive gateway/store reconstruction
+  ---
+  duration_ms: 508.1436
+  type: 'test'
+  ...
+# Subtest: foreign origins, malformed requests and unknown routes do not invoke credentials
+ok 93 - foreign origins, malformed requests and unknown routes do not invoke credentials
+  ---
+  duration_ms: 511.3813
+  type: 'test'
+  ...
+# Subtest: provider transport pins the documented researcher endpoint and sends no database keys
+ok 94 - provider transport pins the documented researcher endpoint and sends no database keys
+  ---
+  duration_ms: 1.1143
+  type: 'test'
+  ...
+# Subtest: internal broker uses generated one-time proof without sending an email or rechecking a website password
+ok 95 - internal broker uses generated one-time proof without sending an email or rechecking a website password
+  ---
+  duration_ms: 0.7477
+  type: 'test'
+  ...
+# Subtest: rollback preserves existing auth identities, sessions and research diary rows
+ok 96 - rollback preserves existing auth identities, sessions and research diary rows
+  ---
+  duration_ms: 591.925
+  type: 'test'
+  ...
+# Subtest: account aliases normalize without publishing a credential list
+ok 97 - account aliases normalize without publishing a credential list
+  ---
+  duration_ms: 0.785
+  type: 'test'
+  ...
+1..97
+# tests 106
+# suites 0
+# pass 106
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26390.1103

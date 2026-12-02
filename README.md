@@ -1,5 +1,19 @@
 # nsysu-eye-mask-sleep-monitor · 深睡體驗營
 
+## EGM Web Design Flow 本機候選版（2026-12-01）
+
+網頁／表單修改依 [專案 Skill](.agents/skills/nsysu-web-design-flow/SKILL.md) 與 [AGENTS.md](AGENTS.md) 執行。設計依據為 [DESIGN.md](docs/DESIGN.md)；本輪 [完整交付與限制](docs/WEB_DESIGN_DELIVERY.md) 包含各裝置截圖、45個瀏覽器／尺寸案例、axe及Lighthouse原始結果。人工作業與實機驗收仍待完成，不代表已授權發布。沿用下方隔離預覽啟動方式。
+
+## 本機驗收候選版（2026-11-19，尚未發布）
+
+2026-11-20 另新增管理者「LINE 綁定管理」：可查看暱稱／Docter+ 帳號／狀態、搜尋與重新整理，並經確認強制解除綁定及停止後續提醒。先於本機隔離資料驗收：`http://127.0.0.1:64711/?view=line-members`；尚未部署正式站、函式或新權限 migration。詳見 [操作、權限及驗收紀錄](docs/LINE_ADMIN_MANAGEMENT.md)。
+
+公開首頁改為唯一「查看研究資料」入口；管理者從既有 Streamlit 表單登入並查看資料，受試者繼續由 LINE 個人連結直接填寫。舊版首頁本人 QR Code／LINE／重複管理入口的規格由本次需求取代。研究計算、資料來源與 LINE 提醒規則保留。
+
+在 `NSYSU_line_acceptance` 工作目錄執行 `..\NSYSU_apple_design\.venv\Scripts\python.exe tools/preview_research_ux.py`，即可啟動同一應用的隔離資料驗收：網站 `http://127.0.0.1:64711/`，本機隨機測試帳密與個人日誌入口 `http://127.0.0.1:64710/review`。目前已啟動，不必重複執行；此模式不連真實 DocterCloud、不寫正式紀錄、不發 LINE。管理者憑證保留在伺服器工作階段，不寫瀏覽器儲存空間；完整重新整理研究頁需再登入，網址保留查詢上下文。
+
+詳見 [本機交付、改善對照與逐項驗收](docs/RESEARCH_UX_LOCAL_ACCEPTANCE.md)。本次程式與新名冊權限 SQL 都只留在本機；須使用者明確回覆「驗收通過，可以推送 GitHub」才可發布。以下 11/18 的段落記錄當時版本，不代表本次首頁或驗收結果。
+
 ## 雲端 LINE 與帳號入口（2026-11-18）
 
 最新架構使用既有 Supabase 與 Streamlit 雲端：受試者從 LINE 選單綁定、隔日 09:00 開始收到個人日誌連結，未填每兩小時提醒，正式提交後停止當日提醒。真實 LINE 本機後端與 Windows Demo 工作已停用，正式運作不依賴使用者電腦；使用者另行手動啟動的隔離網頁驗收只模擬 LINE。

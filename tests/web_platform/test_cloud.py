@@ -64,8 +64,8 @@ def test_streamlit_home_renders_without_running_flask_or_querying_research_data(
     monkeypatch.setattr(requests, 'request', lambda *a, **k: pytest.fail('首頁不應由伺服器查詢研究資料'))
     app = AppTest.from_file(str(ROOT / 'streamlit_app.py')).run()
     assert not app.exception
-    assert len(app.get('iframe')) == 1
-    assert '填寫睡眠日誌' in app.get('iframe')[0].proto.srcdoc
+    assert len(app.get('component_instance')) == 1
+    assert not app.text_input and not app.selectbox
 
 
 def test_cloud_dashboard_uses_one_docter_management_login_for_both_views(cloud_config):
@@ -74,20 +74,18 @@ def test_cloud_dashboard_uses_one_docter_management_login_for_both_views(cloud_c
     app.run()
     assert not app.exception
     assert [field.label for field in app.text_input] == ['管理者帳號', '管理者密碼']
-    next(r for r in app.radio if r.label == '我要查看').set_value('手錶平台').run()
+    assert not app.radio
     assert [field.label for field in app.text_input] == ['管理者帳號', '管理者密碼']
     assert all('127.0.0.1:8000' not in button.proto.url for button in app.get('link_button'))
 
 
-def test_dashboard_home_link_uses_browser_handoff_without_credentials(cloud_config, monkeypatch):
-    from nsysu import auth_bridge
-    calls = []
-    monkeypatch.setattr(auth_bridge, '_home_component', lambda **args: calls.append(args))
+def test_dashboard_home_return_uses_same_streamlit_session(cloud_config):
     app = AppTest.from_file(str(ROOT / 'streamlit_app.py'))
     app.query_params['view'] = 'dashboard'
     app.run()
-    assert not app.exception
-    assert calls == [{'diary_url': 'https://research.example.org/', 'key': 'research_home_link', 'default': None}]
+    next(b for b in app.button if b.label == '返回研究首頁').click().run()
+    assert not app.exception and not app.query_params
+    assert len(app.get('component_instance')) == 1
 
 
 def test_invalid_member_shows_error(cloud_config):
@@ -96,7 +94,13 @@ def test_invalid_member_shows_error(cloud_config):
     app.run()
     assert not app.exception
     assert len(app.error) == 1
-    assert not app.get('iframe')
+    assert all('NSYSU page feedback host' in frame.proto.srcdoc for frame in app.get('iframe'))
+
+
+@pytest.mark.parametrize('day', ['2026-02-30', '20261119', 'not-a-date'])
+def test_invalid_personal_date_shows_actionable_chinese_message(cloud_config, day):
+    with pytest.raises(ValueError, match='日誌日期格式不正確'):
+        diary_document(cloud_config, {'member': 'ycc00000050', 'date': day})
 
 
 def test_secrets_take_priority_and_private_key_is_rejected(monkeypatch):

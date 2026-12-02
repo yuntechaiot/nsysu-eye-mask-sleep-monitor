@@ -1,0 +1,799 @@
+{
+  "run_id": "20261201T181713Z-46c6c2e927",
+  "task": "Skill Tracking and Execution Audit integration; local tooling only",
+  "created_at": "2026-12-01T18:17:13.268915+00:00",
+  "catalog_provenance": "Agent-captured complete 53-entry host catalog from current developer-provided Available skills, 2026-12-02. Not a native export. Versions unknown unless separately verified; directory numbers are not proof.",
+  "record_provenance": "agent-authored local ledger; NOT a platform-native tool-call export",
+  "skills": [
+    {
+      "name": "imagegen",
+      "path": "C:/Users/User/.codex/skills/.system/imagegen/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/skills/.system",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4"
+    },
+    {
+      "name": "openai-docs",
+      "path": "C:/Users/User/.codex/skills/.system/openai-docs/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/skills/.system",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "60e2a9ae371c11b0686aa802ab19c542bb1bbaf360dab0d7fc0cd495748178e6"
+    },
+    {
+      "name": "skill-creator",
+      "path": "C:/Users/User/.codex/skills/.system/skill-creator/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/skills/.system",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288"
+    },
+    {
+      "name": "skill-installer",
+      "path": "C:/Users/User/.codex/skills/.system/skill-installer/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/skills/.system",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "2892d8b2fb11631132118f340aed80ae17e59d5a571fc2c4f4a4a7e73f139d52"
+    },
+    {
+      "name": "frontend-design",
+      "path": "C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills/frontend-design/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "name": "nsysu-web-design-flow",
+      "path": "C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills/nsysu-web-design-flow/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "db9261132eeaf973a45dd7ea1ea0adfef0baef6a944e5534eb48de75b00d3c33"
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": "C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills/web-design-guidelines/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/Desktop/yuntech/HRV_Smart_EyeMask/NSYSU_apple_design/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f"
+    },
+    {
+      "name": "Frontend Responsive Design Standards",
+      "path": "C:/Users/User/.agents/skills/frontend-responsive-design-standards/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "d72a56fa99d64b54c9af01037802006ebe9e1c711f4cfc75a2fb0f34a2904ec1"
+    },
+    {
+      "name": "academic-ppt-master:academic-ppt-master",
+      "path": "C:/Users/User/.codex/skills/academic-ppt-master/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "55d61a6a3dc6fae779646f16d5ceb5099c6f10c0261aa5e82989d1afc3d09e96"
+    },
+    {
+      "name": "apple-design",
+      "path": "C:/Users/User/.agents/skills/apple-design/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "bcab965ec01d05101b817714f8ccaf68632d1697b822f65718e811119a77c049"
+    },
+    {
+      "name": "cloud-environment:cloud-desktop",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/cloud-desktop/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "463d5099b416ed3ca4e0772d9d2f16edd3d0f8c8dd4141910c537f0f189e8d6e"
+    },
+    {
+      "name": "cloud-environment:cloud-environment-runtime",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills/runtime/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/cloud-environment/0.2.6/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "53babd4e1b04ead7372eaafbdbcd8e56b08408a7f3815dffbd6090a538edba5b"
+    },
+    {
+      "name": "computer-use:computer-use",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-bundled/computer-use/26.1120.50957/skills/computer-use/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-bundled",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "8211e4b11a19a0dc4f0ace91096c74c5b36037ca4cb2c8988f0f535bb209e951"
+    },
+    {
+      "name": "documents:documents",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/documents/26.1130.10127/skills/documents/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "d5c69a5e95a48264a4f610aed5f59fbfa733f66ce4067d3d7db1555c7addeef7"
+    },
+    {
+      "name": "egm:egm-bootstrap",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-bootstrap/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "846de5dbf0c086eb056393bf446091e215d9a5e5b7c4e1bed637f142cd54bde0"
+    },
+    {
+      "name": "egm:egm-brainstorm",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-brainstorm/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "1e90933b9989e6b3ed5bd786d99a8eb8fd60ac080de58b40e244277a71589384"
+    },
+    {
+      "name": "egm:egm-draft",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-draft/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "eb7e499fcdeeffa45ec832ab74aa36e37fb0bcc7a9fd16bba6ea90dbd1b4667c"
+    },
+    {
+      "name": "egm:egm-drift-report",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-drift-report/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "574f1ed358033dd21f0fa602fd5e4ceb4c0d36268918bda9ae5eab758a62519e"
+    },
+    {
+      "name": "egm:egm-lite",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-lite/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "9921959f1eaa957001c07e51681b63cf711e134e7bdcfd47338f80e00b3bc33f"
+    },
+    {
+      "name": "egm:egm-resolve",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-resolve/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "c9492600ed2fcf8023ceb696d767b2b4e691a3d87725f9509415be5711d9da0f"
+    },
+    {
+      "name": "egm:egm-review",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-review/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "4ea26d1b3bed5f4592834fbe38541b70246d4cfcc2256c9ea6751dc3d918dffa"
+    },
+    {
+      "name": "egm:egm-review-loop",
+      "path": "C:/Users/User/.codex/plugins/cache/egm/egm/0.1.1/skills/egm-review-loop/SKILL.md",
+      "source": "Installed EGM plugin manifest: C:\\Users\\User\\.codex\\plugins\\cache\\egm\\egm\\0.1.1\\.claude-plugin\\plugin.json; source google/elephant-goldfish-model",
+      "version": "0.1.1",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "9e87cf19aed1c90bd679dd6b269f00e814c825e27fcc6a82be2d5e61ab5f5cea"
+    },
+    {
+      "name": "frontend-design",
+      "path": "C:/Users/User/.agents/skills/frontend-design/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "b8009ae690dfa69edc7f08bb8715f32db8817112cfa4388741dbaf876c237df8"
+    },
+    {
+      "name": "google-drive:google-docs",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills/google-docs/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "de0311d6f76d9a01f7b4696069ab641c88b77baefe94949ae6a4a5fcf5b7868d"
+    },
+    {
+      "name": "google-drive:google-drive",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills/google-drive/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "4ccaa253d8c698cb2126e1f96b506db2df222a00b88da29ae577c08524df1f86"
+    },
+    {
+      "name": "google-drive:google-drive-comments",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills/google-drive-comments/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "a3077375a8f7558b9e052c98047747b8a4a1a90a9a90b552009c28fcdadfe94a"
+    },
+    {
+      "name": "google-drive:google-sheets",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills/google-sheets/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "bf9c2ccb3723cbf254152d8491875c1f04c50f7564a1ca4fe7d4b841161b734c"
+    },
+    {
+      "name": "google-drive:google-slides",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills/google-slides/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/google-drive/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "f85bd1d7080becf8c043a3646b6c3a53fbcd6d2a77c62a15112b8d89e01a4b83"
+    },
+    {
+      "name": "impeccable",
+      "path": "C:/Users/User/.agents/skills/impeccable/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "dc7c49c1ad645d0ab8737e852419bba0a9db27cdceebad3630e88d5f772813be"
+    },
+    {
+      "name": "mobile-native",
+      "path": "C:/Users/User/.agents/skills/mobile-native/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "0952ba031c849ba11dcefa4755f178457b9bca6a794e9bb6fc725aa1c1cc0dea"
+    },
+    {
+      "name": "pages:maintain-space",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills/maintain-space/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "53570e6cb8663d370dce15ed0d67208876c3b13015832c352daa759213e7378e"
+    },
+    {
+      "name": "pages:manage-schedules",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills/manage-schedules/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "e0a464a83f15a6e896c5536cab775f667ebd0dd61eb64fe3c877a41935d64bd9"
+    },
+    {
+      "name": "pages:organize-space",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills/organize-space/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "fe553fb15809c972ae528d64917489e958f8cbf9432629caa79fd6da6b207da4"
+    },
+    {
+      "name": "pages:write-page",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills/write-page/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/pages/0.1.26/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "39cb2ab7aa056cd00a38067f833cf5a7f19206e104e58320fc113ba699c14493"
+    },
+    {
+      "name": "pdf:pdf",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/pdf/26.1130.10127/skills/pdf/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "96663ed757e9572fb408fec9c0a88281ae131a0c991d4e5543d7fa6a2d9f578b"
+    },
+    {
+      "name": "plugin-creator:create-plugin",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills/create-plugin/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "38007567f009bcf9356bcc90312b9f47a3f0e48f02e5cebd4679d9ae7d6e2454"
+    },
+    {
+      "name": "plugin-creator:prepare-plugin-submission",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills/prepare-plugin-submission/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "a393e017b0dcbd1446e76a4f292551015a8b504c4c89513b281a5e32da394576"
+    },
+    {
+      "name": "plugin-creator:update-plugin",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills/update-plugin/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-creator/0.1.28/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "21ed40e828dd60584f6c2c55b2ceada1a6e5a9a15646edb4220ee4ce4558d527"
+    },
+    {
+      "name": "plugin-management:plugin-management",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/plugin-management/0.1.0/skills/plugin-management/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "653841cc21205269f08b0ce135891e1518dac616a766bcfb0b57d788d3f68b10"
+    },
+    {
+      "name": "presentations:Presentations",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/presentations/26.1130.10127/skills/presentations/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "3af7167e061b811a0d3a06459af72be16a84a0a8d3500b71c4509bad090b5574"
+    },
+    {
+      "name": "sites:sites",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "b3b6c890c559c422387882e8b2324487b2dc179d9881b933c63043ef1eea1ed1"
+    },
+    {
+      "name": "sites:sites-remix",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills/sites-remix/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/sites/1.1.7/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "34a249750d98e38f676fa391819593ab5c14e5f46f9137832a8c49180d47022d"
+    },
+    {
+      "name": "spreadsheets:Spreadsheets",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1130.10127/skills/spreadsheets/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1130.10127/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "7e3c69d1441ae97c445a650772d875eb6fb0b84c3a629c1c49b242fc79a42500"
+    },
+    {
+      "name": "spreadsheets:excel-live-control",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1130.10127/skills/excel-live-control/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime/spreadsheets/26.1130.10127/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "55335802aeb641f8819f0020d4fa172b069376aaa00ab7934f3426d8a121509a"
+    },
+    {
+      "name": "supabase:supabase",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/supabase/1.0.0/skills/supabase/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/supabase/1.0.0/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "1171386737b231610fa42485707272765c3516a9bbc0bd2c6c161a8cee3d7d33"
+    },
+    {
+      "name": "supabase:supabase-postgres-best-practices",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/supabase/1.0.0/skills/supabase-postgres-best-practices/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/supabase/1.0.0/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "ccd6e4596bd51cf344fe76c464867c541ccc16b6d90ae7a9db449fb17588613b"
+    },
+    {
+      "name": "template-creator:template-creator",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-primary-runtime/template-creator/26.1130.10127/skills/template-creator/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-primary-runtime",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "244bfef01d3e17c6013952ccf34621a90ddfee9c7828058245c3c46f51114944"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "path": "C:/Users/User/.agents/skills/ui-ux-pro-max/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "bee6aa0382bc15099715ad8f0b11fdb224932eb516a4ea9134a2d7d38f5fcde4"
+    },
+    {
+      "name": "visualize:visualize",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/visualize/1.0.109/skills/visualize/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "4a24dd004e9a255b96ef03bfc854e0f0f74a0d8d9e7166b0f880658b47d8e7bb"
+    },
+    {
+      "name": "web-design-guidelines",
+      "path": "C:/Users/User/.agents/skills/web-design-guidelines/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.agents/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "17e48da905f83a19c174079b50760a98c069527ba50079239b3c187236627c29"
+    },
+    {
+      "name": "work-pets:create-pet",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/create-pet/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "841354fb8116f8fdfd3b643b30828f5180196c594d3fed9b669b948b88892af1"
+    },
+    {
+      "name": "work-pets:pets",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/pets/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "1bf5d45fd6a6390aab777229293fb05cef7cf898aac882f8955e40c378e52fcd"
+    },
+    {
+      "name": "work-pets:update-pet",
+      "path": "C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills/update-pet/SKILL.md",
+      "source": "Current host catalog; local installation under C:/Users/User/.codex/plugins/cache/openai-curated-remote/work-pets/0.1.6/skills",
+      "version": "unknown (installed release metadata not verified)",
+      "recognized": true,
+      "installed": true,
+      "status": "AVAILABLE",
+      "sha256": "c63c98d67b6ad781a72a8f9837ba1fb5e2d2a8054a2562e4025890a97d8a0e67"
+    },
+    {
+      "name": "create-statusline",
+      "path": "C:\\Users\\User\\.codex\\skills\\.system\\create-statusline\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "5fd8c685666fe64182b5531f26bebbab3722cae3acbbba93e4ff140af365d88f"
+    },
+    {
+      "name": "review-agent",
+      "path": "C:\\Users\\User\\.codex\\skills\\.system\\review-agent\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "bb46315f6bc4b7051c05f807d19b1689b20418ac6c42590406d805c10fa2fd1a"
+    },
+    {
+      "name": "plan",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-bundled\\plan\\0.42.1\\skills\\plan\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "75a572a12f42e2c7788f706da057166c1abe0a996f76066d1b5b4a4ae950079e"
+    },
+    {
+      "name": "visualize",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-bundled\\visualize\\1.0.114\\skills\\visualize\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "05af0c7753ee8bf5074905570d9cda9f51e1550b90c3ba816228c587c579ca56"
+    },
+    {
+      "name": "artifact-template-analytics-dashboard",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-analytics-dashboard\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "cf5360fd8b197673bb237c52c603c97fa319c875c3dfa2cd8efff52d4422f513"
+    },
+    {
+      "name": "artifact-template-business-review",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-business-review\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "27721fc1d67d1b41949caa75ac8f94f81952ff124406878af6524047929e60d2"
+    },
+    {
+      "name": "artifact-template-design-report",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-design-report\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "563722f53854e606f8a9f87e37e72d7ef70a22d46d5836b8e4d6abfb1b79e9e0"
+    },
+    {
+      "name": "artifact-template-experiment-analysis",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-experiment-analysis\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "0b05effc47df0a14f8e0c3e3597e6722224747435546385d38a2cae279bd20b9"
+    },
+    {
+      "name": "artifact-template-financial-budget",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-financial-budget\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "c0b6b7a62a15597aaf2b1ec679e21da48f533b756127f0aef957cdfe9f3da738"
+    },
+    {
+      "name": "artifact-template-investment-committee-memo",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-investment-committee-memo\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "68abd08cfe5e073e3c446a3f675f44c5bf98f57434dba679e8acd8a763379a8b"
+    },
+    {
+      "name": "artifact-template-legal-memorandum",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-legal-memorandum\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "51fb9d21baf6119c4ccb1903638a6bac0e859210de63460fffa7025d52e997e0"
+    },
+    {
+      "name": "artifact-template-market-trends-report",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-market-trends-report\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "d58d019b89cb6f292ac3ab991d561489eef477ff53ce05fb024a0c936f5af26a"
+    },
+    {
+      "name": "artifact-template-minimal-letterhead",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-minimal-letterhead\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "880ef094d4d0c89a7bde5ce9bbe4086625c186651e9e6efc8ba8bdd7cc77f9d5"
+    },
+    {
+      "name": "artifact-template-operating-calendar",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-operating-calendar\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "33bb660791a0b9a21628a42c34934932220203b6aabd84e98cb1b45327d0384c"
+    },
+    {
+      "name": "artifact-template-operating-review",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-operating-review\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "6d63c5cd025ffe936e7bab5db3023672bbaec26af55c2bb8b057d38c202c9c32"
+    },
+    {
+      "name": "artifact-template-project-kickoff",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-project-kickoff\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "aa893ebd89e7c8d1db4261d01cc2b1add35d78d00785871ccaaa5fc8db783ec9"
+    },
+    {
+      "name": "artifact-template-project-tracker",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-project-tracker\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "d97d5be20189b7f53dd269b6e1c5f694eaf53e5a72f6559fcb1578911b7cda82"
+    },
+    {
+      "name": "artifact-template-sales-pipeline",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-sales-pipeline\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "15cfeeedf440021f16ed3f3ad8c7c1ef6d48898b9447741e223d2fb41cfc9800"
+    },
+    {
+      "name": "artifact-template-simple-dark-mode",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-simple-dark-mode\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "b7c8d0c05f75878b9bc21e56a57c41ec1aa29700aca0a24822be0f9f1bd53207"
+    },
+    {
+      "name": "artifact-template-simple-light-mode",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-simple-light-mode\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "7c68430c6cf57b55b457d4735dbd1a46b889bef135a32222902dd0848b6e1752"
+    },
+    {
+      "name": "artifact-template-strategy-memorandum",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-strategy-memorandum\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "51d7882ac94e8e57b323394825728c33925af878806e37277217c2dc12a912e5"
+    },
+    {
+      "name": "artifact-template-system-design",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-system-design\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "87f7b7ed1b0d8410f5e5971cd7f7db9a4165e2f37069e97e52dbfb469b75a57c"
+    },
+    {
+      "name": "artifact-template-team-alignment",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-team-alignment\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "26d7cafdcd1899a937b325c5d02ac57c162d45002153be33a934d35f81eb6110"
+    },
+    {
+      "name": "artifact-template-three-statement-forecast",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\openai-templates\\0.1.1\\skills\\artifact-template-three-statement-forecast\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "74f4a5cccec0107b861548b157e04c51d9b58ec13a990c86394b4c529b8ecf41"
+    },
+    {
+      "name": "starter-workflow",
+      "path": "C:\\Users\\User\\.codex\\plugins\\cache\\openai-curated-remote\\plugin-creator\\0.1.28\\skills\\create-plugin\\assets\\starter-plugin\\skills\\starter-workflow\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "b69d712258ce8a88203e911fc762bbc376da38f34851f2fc18ee978cfe0fc32f"
+    },
+    {
+      "name": "nsysu-web-design-flow",
+      "path": "C:\\Users\\User\\Desktop\\yuntech\\HRV_Smart_EyeMask\\NSYSU_line_acceptance\\.agents\\skills\\nsysu-web-design-flow\\SKILL.md",
+      "recognized": false,
+      "source": "filesystem discovery; host recognition unverified",
+      "version": "unknown",
+      "installed": true,
+      "status": "SKIPPED",
+      "sha256": "e2cb9479b258ce6e0178ea815f56a32033812b8c3432468bc6333284e003fb0d"
+    }
+  ]
+}

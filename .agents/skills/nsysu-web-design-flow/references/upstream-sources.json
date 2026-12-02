@@ -1,0 +1,158 @@
+{
+  "verified_date": "2026-12-01",
+  "method": "GitHub API commit resolution, then raw official README fetched at immutable SHA; manifest source fetched at the same SHA where stated. No stars collected.",
+  "sources": [
+    {
+      "repo": "google/elephant-goldfish-model",
+      "sha": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+      "commit_date": "2026-12-01T02:19:00Z",
+      "verified_at_utc": "2026-12-01T11:17:40.141889+00:00",
+      "readme_url": "https://github.com/google/elephant-goldfish-model/blob/d306fb1fe813115d2ee5da11abb3fc949f4962ee/README.md",
+      "source_version": "0.1.1",
+      "readme_sha256": "2bd6e36f3f4fa64fffaf61dbef3b8fae9b8fe97bdba76c8d0f01cd75f85621c8",
+      "version_source": ".codex-plugin/plugin.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha": "a45cc5703bdfaa7899fa09143892b563eb1c7ccc",
+      "commit_date": "2026-12-01T10:11:00Z",
+      "verified_at_utc": "2026-12-01T11:17:40.649154+00:00",
+      "readme_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/a45cc5703bdfaa7899fa09143892b563eb1c7ccc/README.md",
+      "source_version": "2.5.0",
+      "readme_sha256": "78d4a720057020561e3463e40d125d006764f8e6030528395ff2f0b28db0a17d",
+      "version_source": "cli/package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "sha": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "commit_date": "2026-12-01T03:03:58Z",
+      "verified_at_utc": "2026-12-01T11:17:39.871100+00:00",
+      "readme_url": "https://github.com/pbakaus/impeccable/blob/d0a9235405a0e7878f6dc674679806d580fd5d8e/README.md",
+      "engines": {
+        "node": ">=18.19.0"
+      },
+      "readme_sha256": "5acdcf92d39b585e5978cfe096317a6d5b98e09f010a92cfe5b0da03fd699ab7",
+      "source_version": "4.12.1",
+      "version_source": "package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "nutlope/hallmark",
+      "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "commit_date": "2026-11-11T11:56:04Z",
+      "verified_at_utc": "2026-12-01T11:17:40.083130+00:00",
+      "readme_url": "https://github.com/nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/README.md",
+      "engines": null,
+      "readme_sha256": "d21933f906e8b9a2db0d32982b1523a679a89e97dc77a635e124c9a98ac3d8c5",
+      "source_version": "2.0.0",
+      "version_source": "skills/hallmark/SKILL.md",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "anthropics/skills",
+      "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit_date": "2026-11-16T14:22:47Z",
+      "verified_at_utc": "2026-12-01T11:17:40.005167+00:00",
+      "readme_url": "https://github.com/anthropics/skills/blob/e4bb5d960d87126ff3b3a8af1a104b7db67560ba/README.md",
+      "readme_sha256": "1fca448ca17ccf901bd068c661209b15300bc5be3f039ba1a616c3a13a374ccb",
+      "source_version": null,
+      "version_source": null,
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "commit_date": "2026-11-26T23:58:09Z",
+      "verified_at_utc": "2026-12-01T11:17:40.083361+00:00",
+      "readme_url": "https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/README.md",
+      "readme_sha256": "efa058312130b7a2d8de83a69ed52819aeb4901f9d95d61d116de8640147dafc",
+      "source_version": "2.5.1",
+      "version_source": "README.md",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "vercel-labs/agent-skills",
+      "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit_date": "2026-11-20T19:19:46Z",
+      "verified_at_utc": "2026-12-01T11:17:41.432773+00:00",
+      "readme_url": "https://github.com/vercel-labs/agent-skills/blob/5a37a6329fbad3666c3207392a6a7c0110e92efb/README.md",
+      "engines": null,
+      "readme_sha256": "9429e781e3fb2f005e619b96fe18cdc59f8db38b619a4c98f0c46c86357e56a0",
+      "source_version": null,
+      "version_source": null,
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "microsoft/playwright",
+      "sha": "f0d64ab8bfb9f6854bb26766d7b6d1beae705f0c",
+      "commit_date": "2026-11-30T23:36:01Z",
+      "verified_at_utc": "2026-12-01T11:17:41.432963+00:00",
+      "readme_url": "https://github.com/microsoft/playwright/blob/f0d64ab8bfb9f6854bb26766d7b6d1beae705f0c/README.md",
+      "engines": {
+        "node": ">=20"
+      },
+      "readme_sha256": "cf9e8876d1d9c833da7223883d0ac1d7301f9f11baeea084c39db70ef7850dc8",
+      "source_version": "1.66.0-next",
+      "version_source": "package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "microsoft/playwright-cli",
+      "sha": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+      "commit_date": "2026-11-30T22:36:14Z",
+      "verified_at_utc": "2026-12-01T11:17:41.596901+00:00",
+      "readme_url": "https://github.com/microsoft/playwright-cli/blob/bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2/README.md",
+      "engines": {
+        "node": ">=20"
+      },
+      "readme_sha256": "e9683a3618ce4be83bae2ec61748fe10c1de89c8190c170e4b20822bb1d7eeb6",
+      "source_version": "0.1.25",
+      "version_source": "package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "dequelabs/axe-core",
+      "sha": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+      "commit_date": "2026-11-23T18:13:33Z",
+      "verified_at_utc": "2026-12-01T11:17:41.486882+00:00",
+      "readme_url": "https://github.com/dequelabs/axe-core/blob/32d9bd503128d4b52d818ca89140c1debe5d70d5/README.md",
+      "engines": {
+        "node": ">=4"
+      },
+      "readme_sha256": "a30617a72b7ef077f74fc69afbbdc86ee00fc8c81ff8b6adbc18c746b6be9e73",
+      "source_version": "4.14.1",
+      "version_source": "package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    },
+    {
+      "repo": "GoogleChrome/lighthouse",
+      "sha": "ed5eb559f5bb2422df28ec5f80766909acc3a460",
+      "commit_date": "2026-11-25T13:52:43Z",
+      "verified_at_utc": "2026-12-01T11:18:15.189975+00:00",
+      "readme_url": "https://github.com/GoogleChrome/lighthouse/blob/ed5eb559f5bb2422df28ec5f80766909acc3a460/readme.md",
+      "engines": {
+        "node": ">=22.19"
+      },
+      "readme_sha256": "7fd6b8166368bc4ea076a796a63afa601aa87a7aa7ad74c6e0dec326991cdd89",
+      "source_version": "13.6.0",
+      "version_source": "package.json",
+      "version_scope": "Pinned repository source; not a claim about npm latest or installed version."
+    }
+  ],
+  "local_inventory": {
+    "node": "22.23.3",
+    "python": "3.12.16",
+    "python_playwright": "1.55.0",
+    "streamlit": "1.66.0",
+    "pytest": "9.1.1",
+    "egm_plugin_version": "0.1.1",
+    "egm_plugin_revision": "d306fb1fe813115d2ee5da11abb3fc949f4962ee",
+    "impeccable_skill_version": "4.10.0",
+    "ui_ux_pro_max_skill_version": "not declared",
+    "axe_core_requested_devdependency": "4.14.1",
+    "lighthouse_requested_devdependency": "13.6.0"
+  },
+  "installation_status": "This manifest records source research and observed existing skills. Project dependency install/runtime results are recorded separately in package-lock.json and current artifacts/web-design reports."
+}
