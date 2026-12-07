@@ -103,7 +103,9 @@ function publicPage(login = false, message = "", statusTone = "") {
     '<div class="home-grid"><article><h2>研究管理</h2><p>登入後查看已授權的研究資料。</p>' +
     '<a class="action" href="/?view=login">管理者登入</a></article>' +
     '<article><h2>官方 LINE</h2><p>@823bciot</p>' +
-    '<a class="quiet" rel="noreferrer" href="https://line.me/R/ti/p/%40823bciot">加入官方 LINE</a></article></div>' :
+    '<a class="quiet" rel="noreferrer" href="https://line.me/R/ti/p/%40823bciot">加入官方 LINE</a></article></div>' +
+    '<div id="operation-status" role="status"></div>' +
+    '<button id="retry-home" class="quiet" type="button" hidden>重新連線</button>' :
     heading("NSYSU 睡眠與生理研究平台") +
     '<div class="home-grid"><article><h2>研究管理</h2><p>使用研究管理者帳號查看已授權的研究資料。</p>' +
     '<a class="action" href="/?view=login">管理者登入</a></article><article><h2>受試者填寫</h2>' +
@@ -118,7 +120,8 @@ function publicPage(login = false, message = "", statusTone = "") {
   displayApp('<header class="health-chrome">' + logo + '</header><main id="main" tabindex="-1"' +
     (login ? ' class="auth-page"' : v9Home ? ' class="public-home"' : '') + '>' + main + '</main>');
   if (login) $("#login").addEventListener("submit", loginForm);
-  else if (!v9Home) {
+  else if (v9Home) $("#retry-home").addEventListener("click", boot);
+  else {
     const dialog = $("#self-qr-dialog");
     $("#self-qr").onclick = () => dialog.showModal();
     dialog.querySelector("[data-close]").onclick = () => dialog.close();
@@ -817,9 +820,11 @@ async function runMutation(button, message, action) {
 
 async function boot() {
   if (window.NSYSU_V9?.journal) return;
-  const node = $("#initial-status");
-  $("#retry-initial").hidden = true;
-  const finish = api.progress(node, "正在載入研究平台，請稍候。");
+  const publicHome = window.NSYSU_V9 && !selected.get("view");
+  if (publicHome && !$("#retry-home")) publicPage();
+  const retry = $(publicHome ? "#retry-home" : "#retry-initial");
+  retry.hidden = true;
+  const finish = api.progress(publicHome ? status() : $("#initial-status"), "正在載入研究平台，請稍候。");
   try {
     let auth;
     try {
@@ -838,17 +843,18 @@ async function boot() {
       }
       throw error;
     }
-    signedIn = auth.authenticated;
-    if (signedIn) {
+    if (auth.authenticated) {
       roster = (await api.request(endpoint + "roster")).rows;
+      signedIn = true;
       workspace();
-    } else {
+    } else if (!publicHome) {
       publicPage(["login", "dashboard", "members", "qr", "history", "workspace", "line-members", "reminders"].includes(selected.get("view")));
     }
     finish();
   } catch (error) {
-    finish(window.NSYSU_V9 ? api.error(error) : navigator.onLine ? "研究服務尚未就緒。請稍候再重新連線。" : api.error(error));
-    $("#retry-initial").hidden = false;
+    finish(publicHome && error.code === 403 ? "暫時無法確認登入狀態，請重新連線。" :
+      window.NSYSU_V9 ? api.error(error) : navigator.onLine ? "研究服務尚未就緒。請稍候再重新連線。" : api.error(error));
+    retry.hidden = false;
   }
 }
 
