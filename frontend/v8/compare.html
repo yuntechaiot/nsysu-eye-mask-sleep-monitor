@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="並列查看中山大學睡眠研究平台各版本的畫面。">
+<title>NSYSU 研究平台設計比較</title>
+<link rel="stylesheet" href="/v7/styles.css">
+<link rel="stylesheet" href="/v8/assets/compare.css">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · signature: aligned comparison */
+  html, body { overflow-x:clip; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  a:active { text-decoration:underline; }
+  button:disabled { opacity:.65; cursor:not-allowed; }
+</style>
+<script src="/v8/assets/compare.js" defer></script>
+</head>
+<body data-design="c">
+<a class="skip" href="#main">跳至主要內容</a>
+<header class="health-chrome"><a class="brand" href="/">NSYSU 睡眠與生理研究平台</a><a class="action" href="/">開啟 V8</a></header>
+<main id="main" tabindex="-1">
+  <h1>V6、V7 A、V7 C、V8 設計比較</h1>
+  <p>本機合成資料的瀏覽器截圖，點選圖像可開啟原圖。</p>
+  <div class="filters">
+    <label>畫面<select id="screen">
+      <option value="home">研究總覽</option><option value="health">每週睡眠健康</option>
+      <option value="reminders">人工提醒</option><option value="diary">早晨睡眠日誌</option>
+    </select></label>
+    <label>寬度<select id="width"><option>390</option><option>768</option><option selected>1440</option></select></label>
+  </div>
+  <div id="screens" role="region" aria-label="版本並列截圖" tabindex="0"></div>
+</main>
+</body>
+</html>

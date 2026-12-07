@@ -1,0 +1,109 @@
+/* Hallmark · NSYSU Clinical Research Ledger palette, applied to both V9 shells. */
+:root {
+  --ledger-paper:#F8F9FA;
+  --ledger-surface:#FFFFFF;
+  --ledger-ink:#18181B;
+  --ledger-line:#E2E8F0;
+  --ledger-muted:#475569;
+  --ledger-field:#64748B;
+  --ledger-teal:#0F766E;
+  --ledger-teal-wash:#F0FDFA;
+  --ledger-amber:#B45309;
+  --ledger-amber-wash:#FFFBEB;
+  --ledger-teal-hover:#115E59;
+}
+
+/* The desktop side rail keeps the A layout and uses the Ledger ink color. */
+body[data-design] {
+  --v8-paper:var(--ledger-paper);
+  --v8-surface:var(--ledger-surface);
+  --v8-ink:var(--ledger-ink);
+  --v8-line:var(--ledger-line);
+  --v8-muted:var(--ledger-muted);
+  --v8-field:var(--ledger-field);
+  --v8-teal:var(--ledger-teal);
+  --v8-teal-wash:var(--ledger-teal-wash);
+  --v8-amber:var(--ledger-amber);
+  --v8-amber-wash:var(--ledger-amber-wash);
+  --inverse:var(--ledger-surface);
+}
+
+/* The participant forms use the same colors through their existing CSS variables. */
+html[data-v9-journal] { background:var(--ledger-paper); }
+
+body[data-v9-journal] {
+  --paper:var(--ledger-paper);
+  --surface:var(--ledger-surface);
+  --ink:var(--ledger-ink);
+  --line:var(--ledger-line);
+  --txt:var(--ledger-ink);
+  --bg:var(--ledger-surface);
+  --bdr:var(--ledger-line);
+  --muted:var(--ledger-muted);
+  --subtle-ink:var(--ledger-muted);
+  --disabled-ink:var(--ledger-muted);
+  --notice-ink:var(--ledger-muted);
+  --field-border:var(--ledger-field);
+  --high-contrast-field:var(--ledger-field);
+  --button-border:var(--ledger-field);
+  --choice-border:var(--ledger-field);
+  --muted-surface:var(--ledger-paper);
+  --disabled-surface:var(--ledger-paper);
+  --selection:var(--ledger-teal-wash);
+  --pri:var(--ledger-teal);
+  --pri-d:var(--ledger-teal-hover);
+  --pri-l:var(--ledger-teal-wash);
+  --acc:var(--ledger-teal);
+  --success-ink:var(--ledger-teal);
+  --success-surface:var(--ledger-teal-wash);
+  --journal-focus:var(--ledger-teal);
+  --status-ink:var(--ledger-teal);
+  --status-surface:var(--ledger-teal-wash);
+  --err:var(--ledger-amber);
+  --error-ink:var(--ledger-amber);
+  --error-surface:var(--ledger-amber-wash);
+  --error-border:var(--ledger-amber);
+  --danger-border:var(--ledger-amber);
+  color:var(--ledger-ink);
+  accent-color:var(--ledger-teal);
+}
+
+body[data-v9-journal] .alertness-options label:has(:checked) {
+  color:var(--ledger-teal);
+}
+
+#app:has(> .public-home) {
+  --home-measure:60rem;
+  --home-gutter:clamp(1rem,4vw,2rem);
+}
+.health-chrome:has(+ .public-home) {
+  padding-inline:max(var(--home-gutter), calc((100% - var(--home-measure)) / 2 + var(--home-gutter)));
+}
+.public-home {
+  max-inline-size:var(--home-measure);
+  margin-inline:auto;
+  padding:clamp(2rem,6vw,4.5rem) var(--home-gutter) 2rem;
+}
+.public-home .page-title { margin-block-end:clamp(1.25rem,3vw,2rem); }
+.public-home .page-title h1 {
+  max-width:none;
+  font-size:clamp(1.8rem,4vw,3.15rem);
+  line-height:1.24;
+  text-wrap:balance;
+}
+.public-home .home-grid article {
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  justify-items:start;
+  min-inline-size:0;
+  gap:.65rem;
+  padding:clamp(1.15rem,3vw,1.75rem);
+}
+.public-home .home-grid p { margin:0 0 .35rem; color:var(--muted); }
+
+.public-home:focus-visible { outline:0; }
+.public-home:focus-visible h1 {
+  outline:3px solid var(--focus);
+  outline-offset:4px;
+  border-radius:4px;
+}

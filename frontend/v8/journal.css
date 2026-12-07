@@ -1,0 +1,75 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · signature: compact clinical journals */
+/* Critique: Preserve the four-step journey and give response status its own quiet region. */
+@import url("/v7/styles.css") layer(v8-prototype);
+
+@font-face {
+  font-family:"V8 Noto Sans TC";
+  src:local("Noto Sans TC"),url("fonts/NotoSansTC-v8.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+@font-face {
+  font-family:"JetBrains Mono";
+  src:local("JetBrains Mono"),url("fonts/JetBrainsMono-v8.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+
+:root {
+  --paper:#f8f9fa;
+  --surface:#fff;
+  --ink:#18181b;
+  --accent:#0f5f57;
+  --line:#e2e8f0;
+  --radius:12px;
+  --status-surface:#f0fdfa;
+  --status-ink:#134e4a;
+  --journal-focus:#0f766e;
+  --journal-hover:#115e59;
+  --journal-text:"V8 Noto Sans TC","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --journal-numeric:"JetBrains Mono",ui-monospace,monospace;
+}
+body[data-v8-journal] {
+  background:var(--paper);
+}
+body[data-v8-journal] #loading-screen {
+  min-height:75vh;
+  min-height:75dvh;
+  display:grid;
+  align-content:center;
+  gap:.6rem;
+  padding:1.25rem;
+  color:var(--ink);
+  text-align:center;
+}
+body[data-v8-journal] [hidden] { display:none!important; }
+body[data-v8-journal] #request-status { display:none!important; }
+body[data-v8-journal] #journal-status { padding:.85rem 1rem; margin:1rem auto; background:var(--status-surface); color:var(--status-ink); border-radius:var(--radius); max-width:32rem; }
+body[data-v8-journal] .site-header { background:var(--surface); border-block-end:1px solid var(--line); }
+body[data-v8-journal] .page-heading h1, body[data-v8-journal] .alertness-header h1 {
+  font-size:clamp(1.8rem,5vw,3rem); letter-spacing:-.04em;
+}
+body[data-v8-journal] :is(#member-page,#alertness-page,.link-state) { max-width:42rem; }
+body[data-v8-journal] .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:none; }
+body[data-v8-journal] :is(button,input,select,summary) { scroll-margin-block:5rem; }
+body[data-v8-journal] .alertness-options label { min-height:44px; }
+body[data-v8-journal] .alertness-options input { min-height:0; width:auto; }
+body[data-v8-journal] :focus-visible { outline:3px solid var(--journal-focus); outline-offset:2px; }
+body[data-v8-journal] #success-page { padding-bottom:max(2rem,env(safe-area-inset-bottom)); }
+@media(prefers-reduced-motion:reduce) {
+  body[data-v8-journal] *, body[data-v8-journal] *::before, body[data-v8-journal] *::after { animation-duration:.01ms!important; }
+}
+
+
+body[data-v9-journal] {
+  --pri:var(--journal-focus);
+  --pri-d:var(--journal-hover);
+  font-family:var(--journal-text);
+}
+body[data-v9-journal] .brand { white-space:normal; }
+body[data-v9-journal] .step-panel > .card { padding:clamp(.9rem,3.7vw,1.4rem); }
+body[data-v9-journal] .step-panel > .card + .card { margin-block-start:.75rem; }
+body[data-v9-journal] :is(input[type="date"],input[type="time"],input[type="number"],.step-num,.numeric) {
+  font-family:var(--journal-numeric);
+  font-variant-numeric:tabular-nums;
+}

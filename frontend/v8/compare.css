@@ -1,0 +1,10 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · signature: four aligned design captures */
+/* Critique: Keep comparison scroll local; each capture links to its original size. */
+h1 { text-wrap:balance; }
+main > p { margin-block:.8rem 1rem; }
+#screens { display:grid; grid-template-columns:repeat(4,minmax(16rem,1fr)); gap:1rem; overflow:auto; padding:4px; }
+figure { border:1px solid var(--line); border-radius:var(--radius); padding:.75rem; background:var(--surface); min-width:0; }
+figure a, figure img { display:block; }
+figure img { width:100%; height:auto; }
+figcaption { font-weight:700; margin-bottom:.65rem; }
+@media(max-width:620px) { .health-chrome { align-items:start; flex-direction:column; } }

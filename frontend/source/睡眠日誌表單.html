@@ -1,7 +1,21 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f5f5f7"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><title>深睡體驗營｜睡眠日誌與研究資料</title><link rel="stylesheet" href="/web/app.css"><link rel="stylesheet" href="/web/apple.css"><link rel="stylesheet" href="/web/responsive.css"><link rel="stylesheet" href="/web/research-entry.css"><link rel="stylesheet" href="/web/academic-research.css"><script src="/web/core.js" defer></script><script src="/web/page-feedback.js" defer></script><script src="/web/request-status.js" defer></script><script src="/web/participants.js" defer></script><script src="/web/invitations.js" defer></script><script src="/web/management.js" defer></script><script src="/web/history.js" defer></script><script src="/web/workspace.js" defer></script><script src="/web/diary.js" defer></script><script src="/web/apple-motion.js" defer></script><script src="/web/mobile-ui.js" defer></script><script src="/web/participant-entry.js" defer></script><script src="/web/embed-layout.js" defer></script><script src="/web/bootstrap.js" defer></script></head><body><div id="request-status" class="request-status" role="status" aria-live="polite" aria-atomic="true" hidden><span class="request-spinner" aria-hidden="true"></span><span data-request-message>正在處理，請稍候…</span></div>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#f5f5f7"><meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer"><title>深睡體驗營｜睡眠日誌與研究資料</title><link rel="stylesheet" href="/web/app.css"><link rel="stylesheet" href="/web/apple.css"><link rel="stylesheet" href="/web/responsive.css"><link rel="stylesheet" href="/web/research-entry.css"><link rel="stylesheet" href="/web/academic-research.css"><script src="/web/core.js" defer></script><script src="/web/page-feedback.js" defer></script><script src="/web/request-status.js" defer></script><script src="/web/participants.js" defer></script><script src="/web/invitations.js" defer></script><script src="/web/management.js" defer></script><script src="/web/history.js" defer></script><script src="/web/workspace.js" defer></script><script src="/web/diary.js" defer></script><script src="/web/alertness.js" defer></script><script src="/web/apple-motion.js" defer></script><script src="/web/mobile-ui.js" defer></script><script src="/web/participant-entry.js" defer></script><script src="/web/embed-layout.js" defer></script><script src="/web/bootstrap.js" defer></script></head><body><div id="request-status" class="request-status" role="status" aria-live="polite" aria-atomic="true" hidden><span class="request-spinner" aria-hidden="true"></span><span data-request-message>正在處理，請稍候…</span></div>
 <a class="skip-link" href="#main">跳至主要內容</a><header class="site-header"><div class="header-inner"><a class="brand" href="/" onclick="goHome(event)"><span class="brand-symbol">☾</span>深睡體驗營</a><nav id="main-navigation" class="header-nav" aria-label="登入後導覽" hidden><a href="?view=dashboard" id="dashboard-link" onclick="goWorkspace(event)">研究資料</a><a href="?view=history" onclick="showHistory(event)">日誌管理</a><a href="?view=members" onclick="goAdmin(event)">受試者管理</a><span class="account-chip" id="account-chip"></span><button class="btn btn-text" id="signout-btn" onclick="signOut()" hidden>登出</button></nav></div></header>
 <div id="loading-screen" role="status"><span>☾</span><p>正在準備頁面…</p></div><main id="main">
-<section id="home-page" class="page container research-home"><div class="research-intro"><h1>NSYSU 睡眠與生理研究</h1><p>深睡體驗營 · 眼罩睡眠監測</p></div><article class="research-entry"><h2>查看研究資料</h2><p>供研究人員與管理者查看受試者的睡眠日誌及穿戴量測資料。</p><button class="btn btn-primary" id="home-dashboard-link" onclick="goWorkspace(event)">查看研究資料</button></article></section>
+<section id="home-page" class="page container research-home">
+  <div class="research-intro"><h1>NSYSU 睡眠研究平台</h1></div>
+  <div class="research-home-tasks">
+    <article class="research-entry">
+      <h2>研究管理</h2>
+      <button class="btn btn-primary" id="home-dashboard-link" onclick="goWorkspace(event)">管理者登入</button>
+      <p>使用 DocterCloud 研究管理者帳號。</p>
+    </article>
+    <article class="research-entry">
+      <h2>受試者填寫</h2>
+      <a id="home-line-link" href="https://line.me/R/ti/p/%40823bciot" target="_top">加入官方 LINE <span id="home-line-id">@823bciot</span></a>
+      <p>在 LINE 綁定 Docter+ 帳號，再從個人連結填寫日誌或晚間評估。</p>
+    </article>
+  </div>
+</section>
 <section id="link-state-page" class="page container narrow link-state"><h1 id="link-state-title">請使用個人日誌連結</h1><p id="link-state-description" role="status">請從官方 LINE 的個人日誌連結開啟。</p><a class="btn" id="line-return-link" href="https://line.me/R/ti/p/%40823bciot" target="_top">返回官方 LINE</a><button class="btn btn-text" onclick="goHome()">返回研究首頁</button></section>
 <section id="workspace-page" class="page container"><div class="breadcrumb"><a href="/" onclick="goHome(event)">首頁</a><span>／</span><span>管理工作區</span></div><div class="page-heading"><div><h1>管理工作區</h1><p>選擇這次要進行的研究工作。</p></div></div><div class="task-grid"><article class="task-card"><h2>產生受試者日誌 QR Code</h2><p>選擇受試者，提供睡眠日誌填寫入口與可複製連結。</p><button class="btn btn-primary" onclick="goQR(event)">產生受試者日誌 QR Code</button></article><article class="task-card"><h2>查看研究資料</h2><p>查看已授權的睡眠日誌、HRV 與研究分析。</p><button class="btn btn-primary" onclick="openResearch(event)">查看研究資料</button></article></div><div class="helper-row"><a href="/?view=members" onclick="goAdmin(event)">受試者與日誌管理</a></div></section><section id="entry-page" class="page container narrow">
   <div class="breadcrumb"><a href="/" onclick="goHome(event)">首頁</a><span>／</span><span id="entry-purpose">填寫睡眠日誌</span></div>
@@ -23,7 +37,36 @@
     <div class="entry-actions"><button class="btn btn-primary" id="entry-submit" type="submit">在這台裝置填寫 →</button><button class="btn" type="button" id="directory-retry" onclick="loadParticipants()" hidden>重新載入清單</button></div>
   </form>
 </section>
-<section id="member-page" class="page container narrow"><div class="breadcrumb"><a href="/" onclick="goHome(event)">首頁</a><span>／</span><span>睡眠日誌</span></div><div class="page-heading"><div><h1 id="diary-heading">記錄昨晚的睡眠</h1><p>每一步只需完成一小部分，最後確認後再送出。</p></div><span class="member-chip" id="member-chip"></span></div><ol class="stepper" aria-label="填寫進度"><li data-step-marker="0"><span class="step-number">1</span>基本資料</li><li data-step-marker="1"><span class="step-number">2</span>睡眠時間</li><li data-step-marker="2"><span class="step-number">3</span>夜間狀況</li><li data-step-marker="3"><span class="step-number">4</span>確認送出</li></ol><div id="form-error" class="field-error" role="alert" hidden></div><form id="diary-form" novalidate onsubmit="handleDiarySubmit(event)"><section class="step-panel" data-step="0"><h2 tabindex="-1">先記下基本資料</h2><p class="step-description">記錄最後醒來的日期；研究問項可以保留未填。</p><div class="card">
+<section id="alertness-page" class="page container narrow">
+  <header class="alertness-header"><h1>日間警覺程度</h1></header>
+  <form id="alertness-form" onsubmit="submitAlertness(event)">
+    <label class="alertness-date-label" for="alertness-date">評估日期</label>
+    <input id="alertness-date" type="date" name="assessment-date" aria-describedby="alertness-date-help" required>
+    <p id="alertness-date-help" class="help">補填時，請依所選日期回答。</p>
+    <fieldset class="alertness-options">
+      <legend>請問您今天甦醒後，整體日間警覺程度為何？</legend>
+      <label><input type="radio" name="alertness" value="1" required>1　完全不警覺</label>
+      <label><input type="radio" name="alertness" value="2" required>2　不太警覺</label>
+      <label><input type="radio" name="alertness" value="3" required>3　普通</label>
+      <label><input type="radio" name="alertness" value="4" required>4　警覺</label>
+      <label><input type="radio" name="alertness" value="5" required>5　非常警覺</label>
+    </fieldset>
+    <p id="alertness-error" role="alert"></p>
+    <button type="submit" id="alertness-submit" class="btn btn-primary">送出評估</button>
+  </form>
+  <p id="alertness-receipt" role="status" tabindex="-1" hidden></p>
+</section>
+<section id="member-page" class="page container narrow">
+  <div class="breadcrumb"><a href="/" onclick="goHome(event)">首頁</a><span>／</span><span>睡眠日誌</span></div>
+  <div class="page-heading"><div><h1 id="diary-heading">記錄昨晚的睡眠</h1></div><span class="member-chip" id="member-chip"></span></div>
+  <ol class="stepper" aria-label="填寫進度">
+    <li data-step-marker="0"><span class="step-number" aria-hidden="true">1</span><span class="step-name">基本資料</span></li>
+    <li data-step-marker="1"><span class="step-number" aria-hidden="true">2</span><span class="step-name">睡眠時間</span></li>
+    <li data-step-marker="2"><span class="step-number" aria-hidden="true">3</span><span class="step-name">夜間狀況</span></li>
+    <li data-step-marker="3"><span class="step-number" aria-hidden="true">4</span><span class="step-name">確認送出</span></li>
+  </ol>
+  <div id="form-error" class="field-error" role="alert" hidden></div>
+  <form id="diary-form" novalidate onsubmit="handleDiarySubmit(event)"><section class="step-panel" data-step="0"><h2 tabindex="-1">先記下基本資料</h2><p class="step-description">記錄最後醒來的日期；研究問項可以保留未填。</p><div class="card">
       <div class="card-title">基本資料</div>
       <div class="form-row">
         <label class="lbl" for="f-name">姓名 <span class="req">*</span></label>

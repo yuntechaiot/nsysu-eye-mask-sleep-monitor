@@ -7,6 +7,7 @@ async function diaryRPC(name,payload){
  const response=await fetch(config.supabase_url+'/rest/v1/rpc/'+name,{method:'POST',headers:await authHeaders(),body:JSON.stringify(payload)});
  if(!response.ok){
   if(response.status===429)throw Error('這個填寫連結已達提交次數上限，請稍後再試；每小時最多 5 筆、24 小時最多 10 筆。');
+  if(response.status===422&&name==='submit_invited_alertness')throw Error('這個日期尚未開放晚間評估，或日期超出研究期間。');
   if(response.status===401)throw Error('登入已到期，請重新登入。');
   if(response.status===403)throw Error(['get_fixed_diary_invitation','issue_diary_invitation','manage_research_participant'].includes(name)?'這個帳號沒有此受試者的寫入授權，或受試者已移除／連結已停用。':'填寫連結已失效，請向研究團隊取得新的專屬連結。');
   throw Error(response.status>=500?'日誌服務暫時無法連線，請稍後重試。':'操作未完成，請核對填寫內容與連線後重試。');
